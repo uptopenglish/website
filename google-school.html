@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google School — UP TOP English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071936;
+      --navy: #0D254C;
+      --navy-blue: #123E7C;
+      --yellow-bright: #FFEA00;
+      --yellow-gold: #FBC02D;
+      --yellow-warm: #FCC934;
+      --white: #FFFFFF;
+      --off-white: #F8FAFC;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: rgba(13, 37, 76, 0.12);
+      --shadow-sm: 0 4px 14px rgba(13, 37, 76, 0.08);
+      --shadow-md: 0 14px 34px rgba(13, 37, 76, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-w: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 37, 76, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--yellow-gold);
+      box-shadow: 0 4px 20px rgba(7, 25, 54, 0.22);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-link:hover .brand-logo {
+      transform: scale(1.04);
+    }
+
+    .brand-name {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: var(--yellow-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      color: var(--yellow-gold);
+      background: rgba(251, 192, 45, 0.14);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      padding: 8px 14px;
+      margin-left: 4px;
+      box-shadow: 0 2px 10px rgba(251, 192, 45, 0.3);
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #FFD54F;
+      transform: translateY(-1px);
+    }
+
+    /* Language Switcher */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .lang-btn.active {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .flag-svg {
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      background-color: var(--navy-dark);
+      background-image: url('https://uptopenglish.github.io/website/banner-google.jfif');
+      background-size: cover;
+      background-position: center 32%;
+      padding: 64px 24px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(7, 25, 54, 0.86) 0%,
+        rgba(13, 37, 76, 0.62) 55%,
+        rgba(7, 25, 54, 0.36) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeUp 0.55s ease-out;
+    }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .google-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .google-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 1.7vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 590px;
+      font-weight: 500;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SHARED CONTAINERS ================= */
+    .section {
+      padding: 68px 24px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ================= SECTION 1: WHY GOOGLE SCHOOL (GOLD) ================= */
+    .section-why {
+      background: linear-gradient(135deg, #FBC02D 0%, #FFD54F 100%);
+      padding: 60px 24px;
+    }
+
+    .why-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .why-tag {
+      display: inline-block;
+      background: rgba(13, 37, 76, 0.12);
+      color: var(--navy-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .why-wrap h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.22;
+      margin-bottom: 18px;
+    }
+
+    .why-wrap p {
+      font-size: 1.06rem;
+      color: #1E293B;
+      font-weight: 500;
+      line-height: 1.74;
+    }
+
+    /* ================= SECTION 2: 3 TOOLS (OFF-WHITE) ================= */
+    .section-tools {
+      background: var(--off-white);
+      padding: 74px 24px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .tool-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px 34px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card.accent-gold {
+      border-top-color: var(--yellow-gold);
+    }
+
+    .tool-icon-box {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .tool-icon-box svg {
+      height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    .tool-icon-box img {
+      max-height: 54px;
+      max-width: 175px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .tool-card h3 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .tool-card p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ================= SECTION 3: HUMAN FOCUS + CTA (NAVY) ================= */
+    .section-human {
+      background: linear-gradient(180deg, #0D254C 0%, #091B3A 100%);
+      color: var(--white);
+      padding: 74px 24px 62px;
+      border-top: 4px solid var(--yellow-gold);
+    }
+
+    .human-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+
+    .human-tag {
+      display: inline-block;
+      background: rgba(251, 192, 45, 0.16);
+      color: var(--yellow-gold);
+      border: 1px solid rgba(251, 192, 45, 0.42);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .human-text h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.35rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .human-text p {
+      font-size: 1.03rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.72;
+      margin-bottom: 26px;
+    }
+
+    .human-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+      border: 3px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .human-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .human-photo:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Bottom Action Row */
+    .bottom-cta-wrap {
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-cta-buttons {
+      flex: 1 1 540px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: 11px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-white:hover {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(251, 192, 45, 0.28);
+    }
+
+    .btn-gold {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      box-shadow: 0 6px 18px rgba(251, 192, 45, 0.24);
+    }
+
+    .btn-gold:hover {
+      background: #FFD54F;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(251, 192, 45, 0.34);
+    }
+
+    .social-cluster {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .social-whatsapp { background: linear-gradient(145deg, #25D366, #16A34A); }
+    .social-linkedin { background: linear-gradient(145deg, #0A66C2, #004182); }
+    .social-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+    .social-link svg {
+      width: 25px;
+      height: 25px;
+      fill: currentColor;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.86);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+
+    .site-footer a {
+      color: var(--yellow-gold);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover {
+      color: #FFE082;
+    }
+
+    .footer-sep {
+      opacity: 0.4;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy-dark);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px 20px;
+        gap: 8px;
+        border-bottom: 3px solid var(--yellow-gold);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px 14px;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a.nav-cta {
+        margin-left: 0;
+        margin-top: 4px;
+        text-align: center;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .human-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .bottom-cta-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-container {
+        padding: 10px 14px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .lang-btn {
+        padding: 5px 7px;
+      }
+
+      .lang-btn span.lang-code {
+        font-size: 0.7rem;
+      }
+
+      .hero {
+        min-height: 290px;
+        padding: 48px 18px;
+      }
+
+      .section-why,
+      .section-tools,
+      .section-human {
+        padding: 52px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand-link" data-page="home" href="#" target="_top">
+        <img
+          class="brand-logo"
+          src="https://uptopenglish.github.io/website/logo-uptop.png"
+          alt="UP TOP English"
+        />
+        <span class="brand-name"><span>UP TOP</span> English</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a data-page="home" href="#" target="_top" data-i18n="nav_home">Início</a></li>
+        <li><a data-page="about" href="#" target="_top" data-i18n="nav_about">Sobre Nós</a></li>
+        <li><a data-page="natgeo" href="#" target="_top" data-i18n="nav_natgeo">Nat Geo Learning</a></li>
+        <li><a data-page="programs" href="#" target="_top" data-i18n="nav_programs">Programas</a></li>
+        <li><a data-page="google" class="active" href="#" target="_top" data-i18n="nav_google">Google School</a></li>
+        <li><a data-page="contact" href="#" target="_top" data-i18n="nav_contact">Contato</a></li>
+        <li><a data-page="placement" class="nav-cta" href="#" target="_top" data-i18n="nav_placement">Teste de Nível</a></li>
+      </ul>
+
+      <div class="header-right">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#B22234"/>
+              <path d="M0,4.6H60 M0,10.8H60 M0,16.9H60 M0,23.1H60 M0,29.2H60 M0,35.4H60" stroke="#FFF" stroke-width="3.1"/>
+              <rect width="25" height="21.5" fill="#3C3B6E"/>
+            </svg>
+            <span class="lang-code">EN</span>
+          </button>
+
+          <button type="button" class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português (Brasil)">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#009B3A"/>
+              <polygon points="30,4 55,20 30,36 5,20" fill="#FEDF00"/>
+              <circle cx="30" cy="20" r="8.5" fill="#002776"/>
+              <path d="M22,18.5 Q30,15 38,21" stroke="#FFF" stroke-width="1.6" fill="none"/>
+            </svg>
+            <span class="lang-code">PT</span>
+          </button>
+
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español (España)">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#AA151B"/>
+              <rect y="10" width="60" height="20" fill="#F1BF00"/>
+            </svg>
+            <span class="lang-code">ES</span>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO BANNER ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="google-badge">
+        <span class="google-dots" aria-hidden="true">
+          <span style="background:#4285F4;"></span>
+          <span style="background:#EA4335;"></span>
+          <span style="background:#FBBC05;"></span>
+          <span style="background:#34A853;"></span>
+        </span>
+        <span>Google Workspace for Education</span>
+      </div>
+      <h1>Google School</h1>
+      <p data-i18n="hero_subtitle">
+        A sala de aula do futuro, na sua casa: aprendizado fluido, organizado e seguro com o ecossistema Google integrado às suas aulas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 1: WHY GOOGLE SCHOOL (GOLD) ================= -->
+  <section class="section-why">
+    <div class="why-wrap">
+      <span class="why-tag" data-i18n="why_tag">Infraestrutura Digital</span>
+      <h2 data-i18n="why_title">Por que escolhemos ser uma Google School?</h2>
+      <p data-i18n="why_desc">
+        Acreditamos que a tecnologia deve facilitar o aprendizado, não complicá-lo. Ao integrarmos o ecossistema do Google Workspace for Education, a UP TOP English oferece um ambiente virtual completo. Aqui, você não perde tempo com plataformas confusas. Tudo é desenhado para que o seu único foco seja destravar o inglês, com organização, segurança de dados e ferramentas interativas de ponta.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: 3 TOOLS (OFF-WHITE) ================= -->
+  <section class="section-tools">
+    <div class="container">
+      <div class="tools-grid">
+        <!-- Card 1: Google Meet -->
+        <article class="tool-card">
+          <div class="tool-icon-box">
+            <svg viewBox="0 0 87.5 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google Meet">
+              <path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z"/>
+              <path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.96-3-9.54-9.95-3z"/>
+              <path fill="#e94235" d="M20.5 0L0 20.5l10.55 3 9.95-3 2.95-9.41z"/>
+              <path fill="#2684fc" d="M20.5 20.5H0v31h20.5z"/>
+              <path fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z"/>
+              <path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.57V6c0-3.315-2.685-6-6-6z"/>
+            </svg>
+          </div>
+          <h3>Google Meet</h3>
+          <p data-i18n="meet_desc">
+            Onde a mágica acontece. Conexões de vídeo e áudio de alta qualidade para interações reais, sem atrasos. A nossa lousa virtual e o compartilhamento de tela tornam cada explicação visual e dinâmica.
+          </p>
+        </article>
+
+        <!-- Card 2: Google Calendar -->
+        <article class="tool-card accent-gold">
+          <div class="tool-icon-box">
+            <svg viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google Calendar">
+              <path fill="#4285F4" d="M8 0h50v18H18v40H0V8a8 8 0 0 1 8-8z"/>
+              <path fill="#1967D2" d="M58 0h10a8 8 0 0 1 8 8v10H58V0z"/>
+              <rect x="58" y="18" width="18" height="40" fill="#FBBC04"/>
+              <path fill="#188038" d="M0 58h18v18H8a8 8 0 0 1-8-8V58z"/>
+              <rect x="18" y="58" width="40" height="18" fill="#34A853"/>
+              <polygon fill="#EA4335" points="58,58 76,58 58,76"/>
+              <rect x="18" y="18" width="40" height="40" fill="#FFFFFF"/>
+              <text x="38" y="47" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" fill="#1A73E8">31</text>
+            </svg>
+          </div>
+          <h3>Google Calendar</h3>
+          <p data-i18n="calendar_desc">
+            O seu tempo é valioso. Com a integração do Google Calendar, as suas aulas individuais são agendadas com precisão. Você recebe os links das reuniões e os lembretes diretamente no seu calendário, garantindo uma rotina de estudos organizada e sem imprevistos.
+          </p>
+        </article>
+
+        <!-- Card 3: Spark Platform -->
+        <article class="tool-card">
+          <div class="tool-icon-box">
+            <img
+              src="https://uptopenglish.github.io/website/logo-spark.png"
+              alt="National Geographic Learning Spark Platform"
+              loading="lazy"
+            />
+          </div>
+          <h3>Spark Platform</h3>
+          <p data-i18n="spark_desc">
+            Todo o seu progresso num só lugar. Através da plataforma Spark, você tem acesso a exercícios interativos, revisão de conteúdo e acompanhamento contínuo. É a base de partida perfeita para as nossas sessões ao vivo, e também disponível 24 horas por dia.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: HUMAN FOCUS + CTAs (NAVY) ================= -->
+  <section class="section-human">
+    <div class="container">
+      <div class="human-grid">
+        <div class="human-text">
+          <span class="human-tag" data-i18n="human_tag">Experiência VIP</span>
+          <h2 data-i18n="human_title">Tecnologia de ponta, foco no ser humano.</h2>
+          <p data-i18n="human_desc">
+            As melhores ferramentas do mundo só fazem sentido quando acompanhadas de uma instrução 100% personalizada. Venha descobrir como é aprender no seu ritmo, e do conforto de onde você estiver.
+          </p>
+          <a data-page="schedule" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-gold" data-i18n="cta_schedule">
+            Agende o seu horário &gt;&gt;&gt;
+          </a>
+        </div>
+
+        <div class="human-photo">
+          <img
+            src="https://uptopenglish.github.io/website/google-baloes.png"
+            alt="UP TOP English — Tecnologia com foco no ser humano"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Bottom Contact, Placement Test & Social Row -->
+      <div class="bottom-cta-wrap">
+        <div class="bottom-cta-buttons">
+          <a data-page="contact" href="#" target="_top" class="btn-action btn-white" data-i18n="final_cta_contact">
+            Solicitar contato &gt;&gt;&gt;
+          </a>
+          <a data-page="placement" href="#" target="_top" class="btn-action btn-white" data-i18n="final_cta_test">
+            Fazer teste de nível &gt;&gt;&gt;
+          </a>
+        </div>
+
+        <div class="social-cluster">
+          <a class="social-link social-instagram" href="https://www.instagram.com/uptop.english" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+            </svg>
+          </a>
+
+          <a class="social-link social-whatsapp" href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.39z"/>
+            </svg>
+          </a>
+
+          <a class="social-link social-linkedin" href="https://www.linkedin.com/in/teacherjack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 UP TOP English</span>
+      <span class="footer-sep">|</span>
+      <span data-i18n="footer_rights">Todos os direitos reservados</span>
+      <span class="footer-sep">|</span>
+      <span>
+        Powered by
+        <a data-page="natgeo" href="#" target="_top">National Geographic Learning</a>
+        &amp;
+        <a data-page="google" href="#" target="_top">Google for Education</a>
+      </span>
+      <span class="footer-sep">|</span>
+      <a data-page="teachers" href="#" target="_blank" rel="noopener noreferrer">Teachers' Hub</a>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURAÇÃO DE LINKS DO SITE
+       ========================================================================= */
+    const BASE_SITE_URL = "https://www.uptopenglish.com";
+
+    const PAGE_PATHS = {
+      home: "/home",
+      about: "/about-us",
+      natgeo: "/nat-geo-learning",
+      programs: "/study-programs",
+      google: "/google-school",
+      contact: "/contact",
+      placement: "/placement-test",
+      schedule: "https://wa.me/5521985727969", // Troque pelo link de agendamento ou "/contact" se preferir
+      teachers: "https://sites.google.com/uptopenglish.com/teachers-hub"
+    };
+
+    /* =========================================================================
+       2. DICIONÁRIO MULTILÍNGUE (EN | PT-BR | ES-ES)
+       ========================================================================= */
+    const I18N = {
+      en: {
+        html_lang: "en",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Study Programs",
+        nav_google: "Google School",
+        nav_contact: "Contact",
+        nav_placement: "Placement Test",
+        hero_subtitle: "The classroom of the future, right at home: seamless, organized, and secure learning powered by the Google ecosystem.",
+        why_tag: "Digital Infrastructure",
+        why_title: "Why did we choose to be a Google School?",
+        why_desc: "We believe technology should make learning easier, not more complicated. By integrating the Google Workspace for Education ecosystem, UP TOP English offers a complete virtual environment. Here, you don't waste time with confusing platforms. Everything is designed so your sole focus is unlocking your English—with organization, data security, and cutting-edge interactive tools.",
+        meet_desc: "Where the magic happens. High-quality video and audio connections for real, lag-free interactions. Our virtual whiteboard and screen sharing make every explanation visual and dynamic.",
+        calendar_desc: "Your time is valuable. With Google Calendar integration, your 1-on-1 classes are scheduled with precision. You receive meeting links and reminders directly on your calendar, keeping your study routine organized and hassle-free.",
+        spark_desc: "All your progress in one place. Through the Spark platform, you have access to interactive exercises, content reviews, and continuous tracking. It is the ideal launchpad for our live sessions—available 24/7.",
+        human_tag: "VIP Experience",
+        human_title: "Cutting-edge technology, human-centered teaching.",
+        human_desc: "The world's best tools only make sense when paired with 100% personalized instruction. Come discover what it's like to learn at your own pace, from the comfort of wherever you are.",
+        cta_schedule: "Book your schedule >>>",
+        final_cta_contact: "Request contact >>>",
+        final_cta_test: "Take placement test >>>",
+        footer_rights: "All rights reserved"
+      },
+
+      pt: {
+        html_lang: "pt-BR",
+        nav_home: "Início",
+        nav_about: "Sobre Nós",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Programas",
+        nav_google: "Google School",
+        nav_contact: "Contato",
+        nav_placement: "Teste de Nível",
+        hero_subtitle: "A sala de aula do futuro, na sua casa: aprendizado fluido, organizado e seguro com o ecossistema Google integrado às suas aulas.",
+        why_tag: "Infraestrutura Digital",
+        why_title: "Por que escolhemos ser uma Google School?",
+        why_desc: "Acreditamos que a tecnologia deve facilitar o aprendizado, não complicá-lo. Ao integrarmos o ecossistema do Google Workspace for Education, a UP TOP English oferece um ambiente virtual completo. Aqui, você não perde tempo com plataformas confusas. Tudo é desenhado para que o seu único foco seja destravar o inglês, com organização, segurança de dados e ferramentas interativas de ponta.",
+        meet_desc: "Onde a mágica acontece. Conexões de vídeo e áudio de alta qualidade para interações reais, sem atrasos. A nossa lousa virtual e o compartilhamento de tela tornam cada explicação visual e dinâmica.",
+        calendar_desc: "O seu tempo é valioso. Com a integração do Google Calendar, as suas aulas individuais são agendadas com precisão. Você recebe os links das reuniões e os lembretes diretamente no seu calendário, garantindo uma rotina de estudos organizada e sem imprevistos.",
+        spark_desc: "Todo o seu progresso num só lugar. Através da plataforma Spark, você tem acesso a exercícios interativos, revisão de conteúdo e acompanhamento contínuo. É a base de partida perfeita para as nossas sessões ao vivo, e também disponível 24 horas por dia.",
+        human_tag: "Experiência VIP",
+        human_title: "Tecnologia de ponta, foco no ser humano.",
+        human_desc: "As melhores ferramentas do mundo só fazem sentido quando acompanhadas de uma instrução 100% personalizada. Venha descobrir como é aprender no seu ritmo, e do conforto de onde você estiver.",
+        cta_schedule: "Agende o seu horário >>>",
+        final_cta_contact: "Solicitar contato >>>",
+        final_cta_test: "Fazer teste de nível >>>",
+        footer_rights: "Todos os direitos reservados"
+      },
+
+      es: {
+        html_lang: "es-ES",
+        nav_home: "Inicio",
+        nav_about: "Sobre Nosotros",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Programas",
+        nav_google: "Google School",
+        nav_contact: "Contacto",
+        nav_placement: "Prueba de Nivel",
+        hero_subtitle: "El aula del futuro, en tu casa: aprendizaje fluido, organizado y seguro con el ecosistema Google integrado en tus clases.",
+        why_tag: "Infraestructura Digital",
+        why_title: "¿Por qué elegimos ser una Google School?",
+        why_desc: "Creemos que la tecnología debe facilitar el aprendizaje, no complicarlo. Al integrar el ecosistema de Google Workspace for Education, UP TOP English ofrece un entorno virtual completo. Aquí no pierdes tiempo con plataformas confusas. Todo está diseñado para que tu único enfoque sea dominar el inglés, con organización, seguridad de datos y herramientas interactivas de última generación.",
+        meet_desc: "Donde ocurre la magia. Conexiones de vídeo y audio de alta calidad para interacciones reales, sin retrasos. Nuestra pizarra virtual y la pantalla compartida hacen que cada explicación sea visual y dinámica.",
+        calendar_desc: "Tu tiempo es valioso. Con la integración de Google Calendar, tus clases individuales se programan con precisión. Recibes los enlaces de las sesiones y los recordatorios directamente en tu calendario, manteniendo una rutina de estudios organizada y sin imprevistos.",
+        spark_desc: "Todo tu progreso en un solo lugar. A través de la plataforma Spark, tienes acceso a ejercicios interactivos, repaso de contenidos y seguimiento continuo. Es el punto de partida perfecto para nuestras sesiones en vivo, disponible las 24 horas del día.",
+        human_tag: "Experiencia VIP",
+        human_title: "Tecnología de punta, enfoque humano.",
+        human_desc: "Las mejores herramientas del mundo solo tienen sentido cuando van acompañadas de una enseñanza 100% personalizada. Ven a descubrir cómo es aprender a tu ritmo y desde la comodidad de donde estés.",
+        cta_schedule: "Reserva tu horario >>>",
+        final_cta_contact: "Solicitar contacto >>>",
+        final_cta_test: "Hacer prueba de nivel >>>",
+        footer_rights: "Todos los derechos reservados"
+      }
+    };
+
+    /* =========================================================================
+       3. IDIOMA E NAVEGAÇÃO
+       ========================================================================= */
+    function safeGetSavedLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "pt" || urlLang === "en" || urlLang === "es") return urlLang;
+      } catch (e) {}
+
+      try {
+        const saved = localStorage.getItem("uptop_lang");
+        if (saved === "pt" || saved === "en" || saved === "es") return saved;
+      } catch (e) {}
+
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+      if (navLang.startsWith("pt")) return "pt";
+      if (navLang.startsWith("es")) return "es";
+      return "en";
+    }
+
+    function safeSaveLang(lang) {
+      try {
+        localStorage.setItem("uptop_lang", lang);
+      } catch (e) {}
+    }
+
+function updateNavigationLinks() {
+      const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
+      document.querySelectorAll("[data-page]").forEach(link => {
+        const key = link.getAttribute("data-page");
+        const path = PAGE_PATHS[key];
+        if (!path) return;
+
+        const isExternal = path.startsWith("http://") || path.startsWith("https://");
+        const finalUrl = isExternal ? path : cleanBase + path;
+        link.href = finalUrl;
+
+        if (isExternal) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.removeAttribute("target");
+          link.onclick = function(e) {
+            e.preventDefault();
+            try {
+              window.top.location.href = finalUrl;
+            } catch (err) {
+              window.open(finalUrl, "_blank", "noopener,noreferrer");
+            }
+          };
+        }
+      });
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      safeSaveLang(lang);
+
+      const dict = I18N[lang];
+      document.documentElement.lang = dict.html_lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      updateNavigationLinks();
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById("navLinks");
+      const btn = document.getElementById("mobileToggle");
+      const isOpen = nav.classList.toggle("open");
+      btn.textContent = isOpen ? "✕" : "☰";
+    }
+
+    (function init() {
+      setLanguage(safeGetSavedLang());
+    })();
+  </script>
+</body>
+</html>
