@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — UP TOP English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071936;
+      --navy: #0D254C;
+      --navy-blue: #123E7C;
+      --navy-soft: #EEF3FA;
+      --yellow-bright: #FFEA00;
+      --yellow-gold: #FBC02D;
+      --yellow-warm: #FCC934;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --white: #FFFFFF;
+      --off-white: #F4F7FB;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: rgba(13, 37, 76, 0.14);
+      --shadow-sm: 0 4px 14px rgba(13, 37, 76, 0.08);
+      --shadow-md: 0 18px 42px rgba(7, 25, 54, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --max-w: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--off-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 37, 76, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--yellow-gold);
+      box-shadow: 0 4px 20px rgba(7, 25, 54, 0.22);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-link:hover .brand-logo {
+      transform: scale(1.04);
+    }
+
+    .brand-name {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: var(--yellow-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      color: var(--yellow-gold);
+      background: rgba(251, 192, 45, 0.14);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      padding: 8px 14px;
+      margin-left: 4px;
+      box-shadow: 0 2px 10px rgba(251, 192, 45, 0.3);
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #FFD54F;
+      transform: translateY(-1px);
+    }
+
+    /* Language Switcher */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .lang-btn.active {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .flag-svg {
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    /* ================= HERO HEADER ================= */
+    .hero-contact {
+      position: relative;
+      background: linear-gradient(135deg, #071936 0%, #0D254C 55%, #123E7C 100%);
+      color: var(--white);
+      padding: 54px 24px 96px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-contact::before,
+    .hero-contact::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-contact::before {
+      width: 340px;
+      height: 340px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(251, 192, 45, 0.2) 0%, transparent 70%);
+    }
+
+    .hero-contact::after {
+      width: 280px;
+      height: 280px;
+      bottom: -110px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(251, 192, 45, 0.18);
+      color: var(--yellow-gold);
+      border: 1px solid rgba(251, 192, 45, 0.45);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-contact h1 {
+      font-size: clamp(2rem, 4.2vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.16;
+      margin-bottom: 12px;
+    }
+
+    .hero-contact p {
+      font-size: clamp(0.97rem, 1.6vw, 1.08rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ================= INTERACTIVE STEP FORM ================= */
+    .form-section {
+      padding: 0 20px 72px;
+      margin-top: -62px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .wizard-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--yellow-gold);
+      overflow: hidden;
+    }
+
+    /* Progress Bar & 3 Step Pills (hidden on Step 0) */
+    .wizard-progress {
+      display: none;
+      background: #F8FAFC;
+      padding: 20px 28px 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .wizard-progress.visible {
+      display: block;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .progress-pct {
+      color: var(--navy-blue);
+      background: var(--navy-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--yellow-gold) 100%);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-nav-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: var(--white);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .step-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .step-pill.active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--yellow-gold);
+      box-shadow: 0 4px 12px rgba(13, 37, 76, 0.22);
+    }
+
+    .step-pill.answered:not(.active) {
+      border-color: #86EFAC;
+      background: var(--green-soft);
+      color: #166534;
+    }
+
+    .step-pill .pill-check {
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    .step-pill.answered .pill-check {
+      display: inline;
+    }
+
+    .step-pill.active .pill-check {
+      display: none;
+    }
+
+    /* Step Body */
+    .wizard-body {
+      padding: 36px 34px 30px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .question-step {
+      display: none;
+      animation: stepFade 0.28s ease-out;
+    }
+
+    .question-step.active {
+      display: block;
+    }
+
+    @keyframes stepFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-number-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--navy-blue);
+      background: var(--navy-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-size: clamp(1.32rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .q-req {
+      color: var(--red);
+    }
+
+    .q-helper {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    /* Contact Info Group (Step 0) */
+    .contact-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .q-input,
+    .q-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--navy-dark);
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 13px 16px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .q-input:focus,
+    .q-textarea:focus {
+      background: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 4px rgba(13, 37, 76, 0.1);
+    }
+
+    .q-textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .q-textarea.compact {
+      min-height: 86px;
+    }
+
+    /* Availability Schedule Matrix (Step 1: Mon-Fri) */
+    .schedule-box {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      margin-bottom: 18px;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: minmax(105px, 1.35fr) repeat(3, 1fr);
+      gap: 9px;
+      align-items: center;
+    }
+
+    .sched-head {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+      padding-bottom: 6px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .sched-head.day-col {
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .sched-day-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      padding-left: 4px;
+    }
+
+    .sched-slot {
+      display: block;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sched-slot input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .sched-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: var(--white);
+      color: #94A3B8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .sched-slot:hover .sched-pill {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .sched-slot input:checked + .sched-pill {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--yellow-gold);
+      box-shadow: 0 3px 10px rgba(13, 37, 76, 0.2);
+    }
+
+    .sched-slot input:focus-visible + .sched-pill {
+      outline: 3px solid rgba(251, 192, 45, 0.6);
+      outline-offset: 1px;
+    }
+
+    .sched-check-mark {
+      display: none;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .sched-empty-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid #CBD5E1;
+      display: inline-block;
+    }
+
+    .sched-slot input:checked + .sched-pill .sched-empty-dot {
+      display: none;
+    }
+
+    .sched-slot input:checked + .sched-pill .sched-check-mark {
+      display: inline;
+    }
+
+    .extra-notes-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .key-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64748B;
+    }
+
+    .key-cap {
+      background: #E2E8F0;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      border: 1px solid #FECACA;
+      color: var(--red);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .error-banner.show {
+      display: block;
+    }
+
+    /* Wizard Footer Controls */
+    .wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .wizard-footer.single-action {
+      justify-content: flex-end;
+    }
+
+    .btn-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 11px;
+      padding: 13px 24px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-prev {
+      background: #E2E8F0;
+      color: var(--navy);
+    }
+
+    .btn-prev:hover {
+      background: #CBD5E1;
+    }
+
+    .btn-prev.hidden {
+      display: none;
+    }
+
+    .btn-next {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(13, 37, 76, 0.2);
+    }
+
+    .btn-next:hover {
+      background: var(--navy-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      box-shadow: 0 6px 20px rgba(251, 192, 45, 0.35);
+    }
+
+    .btn-submit:hover {
+      background: #FFD54F;
+      transform: translateY(-2px);
+    }
+
+    /* Success Screen */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 46px 32px;
+      animation: stepFade 0.35s ease-out;
+    }
+
+    .success-screen.active {
+      display: block;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 2.1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .success-screen h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ================= LOWER CONTACT & INFO SECTION (NAVY) ================= */
+    .section-info {
+      background: linear-gradient(180deg, #0D254C 0%, #091B3A 100%);
+      color: var(--white);
+      padding: 62px 24px 66px;
+      border-top: 4px solid var(--yellow-gold);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .cta-social-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cta-buttons {
+      flex: 1 1 540px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 11px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-white:hover {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      transform: translateY(-2px);
+    }
+
+    .social-cluster {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .social-whatsapp { background: linear-gradient(145deg, #25D366, #16A34A); }
+    .social-linkedin { background: linear-gradient(145deg, #0A66C2, #004182); }
+    .social-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+    .social-link svg {
+      width: 25px;
+      height: 25px;
+      fill: currentColor;
+    }
+
+    /* Info Cards Grid */
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 30px 30px;
+    }
+
+    .info-card h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--yellow-gold);
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      font-size: 0.97rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.72;
+      margin-bottom: 18px;
+    }
+
+    .direct-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .direct-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.18s ease;
+      width: fit-content;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .direct-item:hover {
+      background: rgba(251, 192, 45, 0.16);
+      border-color: var(--yellow-gold);
+      color: var(--yellow-gold);
+    }
+
+    .direct-label {
+      color: var(--yellow-gold);
+      font-weight: 800;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.86);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+
+    .site-footer a {
+      color: var(--yellow-gold);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover {
+      color: #FFE082;
+    }
+
+    .footer-sep {
+      opacity: 0.4;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy-dark);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px 20px;
+        gap: 8px;
+        border-bottom: 3px solid var(--yellow-gold);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px 14px;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a.nav-cta {
+        margin-left: 0;
+        margin-top: 4px;
+        text-align: center;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .info-cards-grid,
+      .cta-buttons,
+      .contact-fields-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wizard-progress {
+        padding: 18px 20px 16px;
+      }
+
+      .wizard-body {
+        padding: 28px 22px 24px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-container {
+        padding: 10px 14px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .lang-btn {
+        padding: 5px 7px;
+      }
+
+      .lang-btn span.lang-code {
+        font-size: 0.7rem;
+      }
+
+      .hero-contact {
+        padding: 40px 16px 84px;
+      }
+
+      .form-section {
+        padding: 0 12px 54px;
+      }
+
+      .schedule-box {
+        padding: 12px 10px;
+      }
+
+      .schedule-grid {
+        grid-template-columns: 76px repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .sched-head {
+        font-size: 0.7rem;
+      }
+
+      .sched-day-label {
+        font-size: 0.8rem;
+      }
+
+      .sched-pill {
+        height: 36px;
+      }
+
+      .wizard-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .btn-step {
+        width: 100%;
+      }
+
+      .info-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand-link" data-page="home" href="#" target="_top">
+        <img
+          class="brand-logo"
+          src="https://uptopenglish.github.io/website/logo-uptop.png"
+          alt="UP TOP English"
+        />
+        <span class="brand-name"><span>UP TOP</span> English</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a data-page="home" href="#" target="_top" data-i18n="nav_home">Início</a></li>
+        <li><a data-page="about" href="#" target="_top" data-i18n="nav_about">Sobre Nós</a></li>
+        <li><a data-page="natgeo" href="#" target="_top" data-i18n="nav_natgeo">Nat Geo Learning</a></li>
+        <li><a data-page="programs" href="#" target="_top" data-i18n="nav_programs">Programas</a></li>
+        <li><a data-page="google" href="#" target="_top" data-i18n="nav_google">Google School</a></li>
+        <li><a data-page="contact" class="active" href="#" target="_top" data-i18n="nav_contact">Contato</a></li>
+        <li><a data-page="placement" class="nav-cta" href="#" target="_top" data-i18n="nav_placement">Teste de Nível</a></li>
+      </ul>
+
+      <div class="header-right">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#B22234"/>
+              <path d="M0,4.6H60 M0,10.8H60 M0,16.9H60 M0,23.1H60 M0,29.2H60 M0,35.4H60" stroke="#FFF" stroke-width="3.1"/>
+              <rect width="25" height="21.5" fill="#3C3B6E"/>
+            </svg>
+            <span class="lang-code">EN</span>
+          </button>
+
+          <button type="button" class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português (Brasil)">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#009B3A"/>
+              <polygon points="30,4 55,20 30,36 5,20" fill="#FEDF00"/>
+              <circle cx="30" cy="20" r="8.5" fill="#002776"/>
+              <path d="M22,18.5 Q30,15 38,21" stroke="#FFF" stroke-width="1.6" fill="none"/>
+            </svg>
+            <span class="lang-code">PT</span>
+          </button>
+
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español (España)">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#AA151B"/>
+              <rect y="10" width="60" height="20" fill="#F1BF00"/>
+            </svg>
+            <span class="lang-code">ES</span>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-contact">
+    <div class="hero-inner">
+      <span class="hero-kicker" data-i18n="hero_kicker">Aula Experimental &amp; Plano Personalizado</span>
+      <h1 data-i18n="hero_title">Entre em Contato</h1>
+      <p data-i18n="hero_subtitle">
+        Informe seus dados de contato e responda 3 perguntas rápidas para conhecermos sua rotina, seu histórico e seus objetivos com o inglês.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE STEP FORM ================= -->
+  <section class="form-section">
+    <div class="wizard-card">
+
+      <!-- Progress Header + 3 Question Pills (Shown ONLY on Steps 1, 2 and 3) -->
+      <div class="wizard-progress" id="wizardProgress">
+        <div class="progress-header">
+          <span id="stepCounterLabel">Pergunta 1 de 3</span>
+          <span class="progress-pct" id="progressPct">33%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="step-nav-pills" id="stepPills" role="tablist" aria-label="Navegação entre perguntas">
+          <button type="button" class="step-pill active" data-qstep="1" onclick="goToStep(1)">
+            <span data-i18n="pill_q1">1 • Horários</span><span class="pill-check">✓</span>
+          </button>
+          <button type="button" class="step-pill" data-qstep="2" onclick="goToStep(2)">
+            <span data-i18n="pill_q2">2 • Histórico</span><span class="pill-check">✓</span>
+          </button>
+          <button type="button" class="step-pill" data-qstep="3" onclick="goToStep(3)">
+            <span data-i18n="pill_q3">3 • Objetivos</span><span class="pill-check">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Steps Container -->
+      <div class="wizard-body" id="wizardBody">
+        <div>
+          <!-- STEP 0: INITIAL CONTACT DETAILS (NO PROGRESS BAR) -->
+          <div class="question-step active" data-step-index="0">
+            <span class="q-number-tag" data-i18n="tag_contact">Dados de Contato</span>
+            <h2 class="q-title" data-i18n="contact_title">Vamos começar pelos seus dados</h2>
+            <p class="q-helper" data-i18n="contact_helper">
+              Preencha suas informações abaixo para iniciarmos as 3 perguntas rápidas sobre o seu perfil.
+            </p>
+
+            <div class="contact-fields-grid">
+              <div class="field-group full">
+                <label for="field_name" class="field-label">
+                  <span data-i18n="lbl_name">Nome Completo</span> <span class="q-req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="field_name"
+                  class="q-input"
+                  data-i18n-placeholder="ph_name"
+                  placeholder="Ex: Maria Clara Souza"
+                  autocomplete="name"
+                  oninput="clearError()"
+                  onkeydown="handleContactKey(event, 'field_email')"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="field_email" class="field-label">
+                  <span data-i18n="lbl_email">Seu Melhor E-mail</span> <span class="q-req">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="field_email"
+                  class="q-input"
+                  data-i18n-placeholder="ph_email"
+                  placeholder="Ex: nome@email.com"
+                  autocomplete="email"
+                  oninput="clearError()"
+                  onkeydown="handleContactKey(event, 'field_phone')"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="field_phone" class="field-label">
+                  <span data-i18n="lbl_phone">Telefone / WhatsApp</span> <span class="q-req">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="field_phone"
+                  class="q-input"
+                  data-i18n-placeholder="ph_phone"
+                  placeholder="Ex: +55 21 99999-9999"
+                  autocomplete="tel"
+                  oninput="clearError()"
+                  onkeydown="handleContactKey(event, null)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 1 (QUESTION 1 OF 3): SCHEDULE AVAILABILITY (MON-FRI) -->
+          <div class="question-step" data-step-index="1">
+            <span class="q-number-tag" data-i18n="tag_q1">Pergunta 1 de 3 • Agenda</span>
+            <h2 class="q-title">
+              <span data-i18n="q1_title">Disponibilidade de Horário</span> <span class="q-req">*</span>
+            </h2>
+            <p class="q-helper" data-i18n="q1_helper">
+              Marque os dias (de segunda a sexta) e períodos em que você prefere ter aulas. Se precisar, escreva mais detalhes abaixo.
+            </p>
+
+            <div class="schedule-box">
+              <div class="schedule-grid" id="scheduleGrid">
+                <div class="sched-head day-col" data-i18n="col_day">Dia</div>
+                <div class="sched-head" data-i18n="col_morning">Manhã</div>
+                <div class="sched-head" data-i18n="col_afternoon">Tarde</div>
+                <div class="sched-head" data-i18n="col_evening">Noite</div>
+                <!-- Mon-Fri rows populated via JS -->
+              </div>
+            </div>
+
+            <label for="field_availability_notes" class="extra-notes-label" data-i18n="q1_notes_label">
+              Mais informações ou horários específicos (opcional):
+            </label>
+            <textarea
+              id="field_availability_notes"
+              class="q-textarea compact"
+              data-i18n-placeholder="q1_placeholder"
+              placeholder="Ex: Prefiro a partir das 19h, ou no horário de almoço (12h às 13h)."
+              oninput="handleQuestionInput()"
+              onkeydown="handleMultiLineKey(event)"
+            ></textarea>
+          </div>
+
+          <!-- STEP 2 (QUESTION 2 OF 3): ENGLISH HISTORY -->
+          <div class="question-step" data-step-index="2">
+            <span class="q-number-tag" data-i18n="tag_q2">Pergunta 2 de 3 • Experiência</span>
+            <label for="field_history" class="q-title" style="display:block;">
+              <span data-i18n="q2_title">O seu Histórico com o Inglês</span> <span class="q-req">*</span>
+            </label>
+            <p class="q-helper" data-i18n="q2_helper">
+              Já estudou inglês antes? Conte-me um pouco sobre as suas experiências: onde e por quanto tempo estudou, quando foi a última vez que praticou e como se sente em relação ao seu nível atual (o que considera fácil e o que ainda trava?).
+            </p>
+            <textarea
+              id="field_history"
+              class="q-textarea"
+              data-i18n-placeholder="q2_placeholder"
+              placeholder="Conte um pouco da sua trajetória com o idioma..."
+              oninput="handleQuestionInput()"
+              onkeydown="handleMultiLineKey(event)"
+            ></textarea>
+            <div class="key-hint">
+              <span class="key-cap">Ctrl + Enter</span>
+              <span data-i18n="hint_enter">para avançar</span>
+            </div>
+          </div>
+
+          <!-- STEP 3 (QUESTION 3 OF 3): MAIN GOALS -->
+          <div class="question-step" data-step-index="3">
+            <span class="q-number-tag" data-i18n="tag_q3">Pergunta 3 de 3 • Metas</span>
+            <label for="field_goals" class="q-title" style="display:block;">
+              <span data-i18n="q3_title">Os seus Objetivos Principais</span> <span class="q-req">*</span>
+            </label>
+            <p class="q-helper" data-i18n="q3_helper">
+              Por que você quer aprender inglês agora? (Viagens, trabalho, morar fora, intercâmbio acadêmico, lazer...)
+            </p>
+            <textarea
+              id="field_goals"
+              class="q-textarea"
+              data-i18n-placeholder="q3_placeholder"
+              placeholder="Ex: Quero ganhar confiança para reuniões internacionais no trabalho e viajar com autonomia."
+              oninput="handleQuestionInput()"
+              onkeydown="handleMultiLineKey(event)"
+            ></textarea>
+            <div class="key-hint">
+              <span class="key-cap">Ctrl + Enter</span>
+              <span data-i18n="hint_submit">para enviar</span>
+            </div>
+          </div>
+
+          <div class="error-banner" id="errorBanner" role="alert"></div>
+        </div>
+
+        <!-- Prev / Next / Submit Controls -->
+        <div class="wizard-footer single-action" id="wizardFooter">
+          <button type="button" class="btn-step btn-prev hidden" id="btnPrev" onclick="prevStep()">
+            <span id="btnPrevText">← Anterior</span>
+          </button>
+          <button type="button" class="btn-step btn-next" id="btnNext" onclick="nextStep()">
+            <span id="btnNextText">Continuar →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirmation Screen -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">✓</div>
+        <h2 data-i18n="done_title">Mensagem enviada com sucesso!</h2>
+        <p data-i18n="done_desc">
+          Obrigado pelo contato! Recebemos suas informações e entraremos em contato rapidamente para agendarmos a sua aula experimental e montarmos o seu plano de estudos ideal.
+        </p>
+        <div class="success-actions">
+          <a href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer" class="btn-step btn-submit" data-i18n="done_whatsapp">
+            Falar agora pelo WhatsApp →
+          </a>
+          <button type="button" class="btn-step btn-prev" onclick="resetForm()" data-i18n="done_again">
+            Enviar outra resposta
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SILENT GOOGLE FORMS SUBMISSION ================= -->
+  <iframe name="hidden_contact_iframe" id="hidden_contact_iframe" style="display:none;"></iframe>
+  <form
+    id="googleContactForm"
+    action="https://docs.google.com/forms/d/e/1FAIpQLSec4H7vL6qe04SRfthbdWNpV25FnnBtuw8ql8ZVQgB48tRn_Q/formResponse"
+    method="POST"
+    target="hidden_contact_iframe"
+    accept-charset="UTF-8"
+    style="display:none;"
+  >
+    <div id="gfHiddenFields"></div>
+  </form>
+
+  <!-- ================= LOWER CONTACT & INFO SECTION (NAVY) ================= -->
+  <section class="section-info">
+    <div class="container">
+      <div class="cta-social-row">
+        <div class="cta-buttons">
+          <a data-page="programs" href="#" target="_top" class="btn-action btn-white" data-i18n="cta_programs">
+            Conheça os nossos programas de estudo &gt;&gt;&gt;
+          </a>
+          <a data-page="placement" href="#" target="_top" class="btn-action btn-white" data-i18n="cta_test">
+            Fazer teste de nível &gt;&gt;&gt;
+          </a>
+        </div>
+
+        <div class="social-cluster">
+          <a class="social-link social-instagram" href="https://www.instagram.com/uptop.english" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+            </svg>
+          </a>
+
+          <a class="social-link social-whatsapp" href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.39z"/>
+            </svg>
+          </a>
+
+          <a class="social-link social-linkedin" href="https://www.linkedin.com/in/teacherjack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="info-cards-grid">
+        <div class="info-card">
+          <h2 data-i18n="talk_title">Vamos conversar?</h2>
+          <p data-i18n="talk_desc">
+            A sua jornada rumo à fluência começa com um bate-papo. Preencha o formulário acima com os seus dados, o seu nível atual de inglês e os seus objetivos. Vou analisar o seu perfil e entrar em contato rapidamente para marcarmos uma aula experimental e desenharmos o seu plano de estudos ideal.
+          </p>
+          <div class="direct-links">
+            <a class="direct-item" href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer">
+              <span class="direct-label">WhatsApp:</span>
+              <span>+55 21 985 727 969</span>
+            </a>
+            <a class="direct-item" href="mailto:diego.lima@uptopenglish.com">
+              <span class="direct-label">E-mail:</span>
+              <span>diego.lima@uptopenglish.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2 data-i18n="work_title">Quer trabalhar conosco?</h2>
+          <p data-i18n="work_desc">
+            Em breve, abriremos formação para professores parceiros da UP TOP English. Envie o seu currículo para o e-mail ao lado!
+          </p>
+          <div class="direct-links">
+            <a class="direct-item" href="mailto:diego.lima@uptopenglish.com?subject=Candidatura%20-%20Professor%20Parceiro%20UP%20TOP%20English">
+              <span class="direct-label" data-i18n="work_cta">Enviar currículo →</span>
+              <span>diego.lima@uptopenglish.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 UP TOP English</span>
+      <span class="footer-sep">|</span>
+      <span data-i18n="footer_rights">Todos os direitos reservados</span>
+      <span class="footer-sep">|</span>
+      <span>
+        Powered by
+        <a data-page="natgeo" href="#" target="_top">National Geographic Learning</a>
+        &amp;
+        <a data-page="google" href="#" target="_top">Google for Education</a>
+      </span>
+      <span class="footer-sep">|</span>
+      <a data-page="teachers" href="#" target="_blank" rel="noopener noreferrer">Teachers' Hub</a>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURAÇÃO DE LINKS E CÓDIGOS DO GOOGLE FORMS
+       ========================================================================= */
+    const BASE_SITE_URL = "https://www.uptopenglish.com";
+
+    const PAGE_PATHS = {
+      home: "/home",
+      about: "/about-us",
+      natgeo: "/nat-geo-learning",
+      programs: "/study-programs",
+      google: "/google-school",
+      contact: "/contact",
+      placement: "/placement-test",
+      teachers: "https://sites.google.com/uptopenglish.com/teachers-hub"
+    };
+
+    const FORM_ENTRIES = {
+      name: "entry.189946704",
+      email: "entry.201311225",
+      phone: "entry.540377149",
+      availability: "entry.779722352",
+      history: "entry.604011537",
+      goals: "entry.1847203328"
+    };
+
+    const DAYS_KEYS = ["mon", "tue", "wed", "thu", "fri"];
+    const PERIOD_KEYS = ["morning", "afternoon", "evening"];
+
+    /* =========================================================================
+       2. DICIONÁRIO MULTILÍNGUE (EN | PT-BR | ES-ES)
+       ========================================================================= */
+    const I18N = {
+      en: {
+        html_lang: "en",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Study Programs",
+        nav_google: "Google School",
+        nav_contact: "Contact",
+        nav_placement: "Placement Test",
+        hero_kicker: "Trial Class & Personalized Study Plan",
+        hero_title: "Get in Touch",
+        hero_subtitle: "Enter your contact info and answer 3 quick questions so we can learn about your routine, history, and English goals.",
+        step_counter: "Question {cur} of 3",
+        pill_q1: "1 • Schedule",
+        pill_q2: "2 • History",
+        pill_q3: "3 • Goals",
+        tag_contact: "Contact Information",
+        contact_title: "Let's start with your details",
+        contact_helper: "Fill in your contact details below to begin the 3 quick questions about your profile.",
+        lbl_name: "Full Name",
+        ph_name: "e.g., Maria Clara Souza",
+        lbl_email: "Your Best E-mail",
+        ph_email: "e.g., name@email.com",
+        lbl_phone: "Phone / WhatsApp",
+        ph_phone: "e.g., +55 21 99999-9999",
+        tag_q1: "Question 1 of 3 • Schedule",
+        q1_title: "Schedule Availability",
+        q1_helper: "Check the weekdays (Monday to Friday) and times of day you prefer for classes. If needed, add more details below.",
+        col_day: "Day",
+        col_morning: "Morning",
+        col_afternoon: "Afternoon",
+        col_evening: "Evening",
+        days: { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday" },
+        periods: { morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
+        notes_prefix: "Notes",
+        q1_notes_label: "More details or specific hours (optional):",
+        q1_placeholder: "e.g., Prefer after 7 PM, or during lunch break (12 PM – 1 PM).",
+        tag_q2: "Question 2 of 3 • Experience",
+        q2_title: "Your History with English",
+        q2_helper: "Have you studied English before? Tell me a bit about your experience: where and how long you studied, when you last practiced, and how you feel about your current level (what feels easy and what still holds you back?).",
+        q2_placeholder: "Share a bit about your journey with the language...",
+        tag_q3: "Question 3 of 3 • Goals",
+        q3_title: "Your Main Objectives",
+        q3_helper: "Why do you want to learn English now? (Travel, work, living abroad, academic exchange, leisure...)",
+        q3_placeholder: "e.g., I want to feel confident in international meetings at work and travel independently.",
+        hint_enter: "to continue",
+        hint_submit: "to submit",
+        btn_start: "Continue →",
+        btn_back_contact: "← Contact info",
+        btn_prev: "← Previous",
+        btn_next: "Next →",
+        btn_submit: "Send Message ✓",
+        err_contact_name: "Please enter your full name.",
+        err_contact_email: "Please enter a valid e-mail address.",
+        err_contact_phone: "Please enter your phone or WhatsApp number.",
+        err_schedule: "Please select at least one day/period or write your preferred times below.",
+        err_required: "Please fill in this field before continuing.",
+        err_missing_step: "Please complete all 3 questions before submitting.",
+        done_title: "Message sent successfully!",
+        done_desc: "Thank you for reaching out! We have received your information and will contact you shortly to schedule your trial class and design your study plan.",
+        done_whatsapp: "Chat on WhatsApp now →",
+        done_again: "Send another response",
+        cta_programs: "Explore our study programs >>>",
+        cta_test: "Take placement test >>>",
+        talk_title: "Let's talk?",
+        talk_desc: "Your journey to fluency starts with a conversation. Fill out the form above with your contact details, current English level, and goals. I will review your profile and get in touch promptly to schedule a trial class and design your ideal study plan.",
+        work_title: "Want to work with us?",
+        work_desc: "Soon we will open training for UP TOP English partner teachers. Send your résumé to the e-mail address listed!",
+        work_cta: "Send résumé →",
+        footer_rights: "All rights reserved"
+      },
+
+      pt: {
+        html_lang: "pt-BR",
+        nav_home: "Início",
+        nav_about: "Sobre Nós",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Programas",
+        nav_google: "Google School",
+        nav_contact: "Contato",
+        nav_placement: "Teste de Nível",
+        hero_kicker: "Aula Experimental & Plano Personalizado",
+        hero_title: "Entre em Contato",
+        hero_subtitle: "Informe seus dados de contato e responda 3 perguntas rápidas para conhecermos sua rotina, seu histórico e seus objetivos com o inglês.",
+        step_counter: "Pergunta {cur} de 3",
+        pill_q1: "1 • Horários",
+        pill_q2: "2 • Histórico",
+        pill_q3: "3 • Objetivos",
+        tag_contact: "Dados de Contato",
+        contact_title: "Vamos começar pelos seus dados",
+        contact_helper: "Preencha suas informações abaixo para iniciarmos as 3 perguntas rápidas sobre o seu perfil.",
+        lbl_name: "Nome Completo",
+        ph_name: "Ex: Maria Clara Souza",
+        lbl_email: "Seu Melhor E-mail",
+        ph_email: "Ex: nome@email.com",
+        lbl_phone: "Telefone / WhatsApp",
+        ph_phone: "Ex: +55 21 99999-9999",
+        tag_q1: "Pergunta 1 de 3 • Agenda",
+        q1_title: "Disponibilidade de Horário",
+        q1_helper: "Marque os dias (de segunda a sexta) e períodos em que você prefere ter aulas. Se precisar, escreva mais detalhes abaixo.",
+        col_day: "Dia",
+        col_morning: "Manhã",
+        col_afternoon: "Tarde",
+        col_evening: "Noite",
+        days: { mon: "Segunda", tue: "Terça", wed: "Quarta", thu: "Quinta", fri: "Sexta" },
+        periods: { morning: "Manhã", afternoon: "Tarde", evening: "Noite" },
+        notes_prefix: "Obs",
+        q1_notes_label: "Mais informações ou horários específicos (opcional):",
+        q1_placeholder: "Ex: Prefiro a partir das 19h, ou no horário de almoço (12h às 13h).",
+        tag_q2: "Pergunta 2 de 3 • Experiência",
+        q2_title: "O seu Histórico com o Inglês",
+        q2_helper: "Já estudou inglês antes? Conte-me um pouco sobre as suas experiências: onde e por quanto tempo estudou, quando foi a última vez que praticou e como se sente em relação ao seu nível atual (o que considera fácil e o que ainda trava?).",
+        q2_placeholder: "Conte um pouco da sua trajetória com o idioma...",
+        tag_q3: "Pergunta 3 de 3 • Metas",
+        q3_title: "Os seus Objetivos Principais",
+        q3_helper: "Por que você quer aprender inglês agora? (Viagens, trabalho, morar fora, intercâmbio acadêmico, lazer...)",
+        q3_placeholder: "Ex: Quero ganhar confiança para reuniões internacionais no trabalho e viajar com autonomia.",
+        hint_enter: "para avançar",
+        hint_submit: "para enviar",
+        btn_start: "Continuar →",
+        btn_back_contact: "← Dados de contato",
+        btn_prev: "← Anterior",
+        btn_next: "Próxima →",
+        btn_submit: "Enviar mensagem ✓",
+        err_contact_name: "Por favor, informe o seu nome completo.",
+        err_contact_email: "Por favor, informe um endereço de e-mail válido.",
+        err_contact_phone: "Por favor, informe o seu telefone ou WhatsApp.",
+        err_schedule: "Marque pelo menos um dia/período acima ou escreva sua preferência de horário no campo abaixo.",
+        err_required: "Por favor, preencha este campo antes de continuar.",
+        err_missing_step: "Por favor, responda todas as 3 perguntas antes de enviar.",
+        done_title: "Mensagem enviada com sucesso!",
+        done_desc: "Obrigado pelo contato! Recebemos suas informações e entraremos em contato rapidamente para agendarmos a sua aula experimental e montarmos o seu plano de estudos ideal.",
+        done_whatsapp: "Falar agora pelo WhatsApp →",
+        done_again: "Enviar outra resposta",
+        cta_programs: "Conheça os nossos programas de estudo >>>",
+        cta_test: "Fazer teste de nível >>>",
+        talk_title: "Vamos conversar?",
+        talk_desc: "A sua jornada rumo à fluência começa com um bate-papo. Preencha o formulário acima com os seus dados, o seu nível atual de inglês e os seus objetivos. Vou analisar o seu perfil e entrar em contato rapidamente para marcarmos uma aula experimental e desenharmos o seu plano de estudos ideal.",
+        work_title: "Quer trabalhar conosco?",
+        work_desc: "Em breve, abriremos formação para professores parceiros da UP TOP English. Envie o seu currículo para o e-mail ao lado!",
+        work_cta: "Enviar currículo →",
+        footer_rights: "Todos os direitos reservados"
+      },
+
+      es: {
+        html_lang: "es-ES",
+        nav_home: "Inicio",
+        nav_about: "Sobre Nosotros",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Programas",
+        nav_google: "Google School",
+        nav_contact: "Contacto",
+        nav_placement: "Prueba de Nivel",
+        hero_kicker: "Clase de Prueba y Plan Personalizado",
+        hero_title: "Ponte en Contacto",
+        hero_subtitle: "Introduce tus datos de contacto y responde 3 preguntas rápidas para conocer tu rutina, tu historial y tus objetivos con el inglés.",
+        step_counter: "Pregunta {cur} de 3",
+        pill_q1: "1 • Horarios",
+        pill_q2: "2 • Historial",
+        pill_q3: "3 • Objetivos",
+        tag_contact: "Datos de Contacto",
+        contact_title: "Empecemos con tus datos",
+        contact_helper: "Completa tus datos de contacto abajo para comenzar las 3 preguntas rápidas sobre tu perfil.",
+        lbl_name: "Nombre Completo",
+        ph_name: "Ej.: Maria Clara Souza",
+        lbl_email: "Tu Mejor Correo Electrónico",
+        ph_email: "Ej.: nombre@correo.com",
+        lbl_phone: "Teléfono / WhatsApp",
+        ph_phone: "Ej.: +34 600 000 000",
+        tag_q1: "Pregunta 1 de 3 • Agenda",
+        q1_title: "Disponibilidad de Horario",
+        q1_helper: "Marca los días (de lunes a viernes) y franjas horarias que prefieres para tus clases. Si lo necesitas, añade más información abajo.",
+        col_day: "Día",
+        col_morning: "Mañana",
+        col_afternoon: "Tarde",
+        col_evening: "Noche",
+        days: { mon: "Lunes", tue: "Martes", wed: "Miércoles", thu: "Jueves", fri: "Viernes" },
+        periods: { morning: "Mañana", afternoon: "Tarde", evening: "Noche" },
+        notes_prefix: "Obs",
+        q1_notes_label: "Más información u horarios específicos (opcional):",
+        q1_placeholder: "Ej.: Prefiero a partir de las 19:00, o al mediodía (de 12:00 a 13:00).",
+        tag_q2: "Pregunta 2 de 3 • Experiencia",
+        q2_title: "Tu Historial con el Inglés",
+        q2_helper: "¿Has estudiado inglés antes? Cuéntame un poco sobre tu experiencia: dónde y cuánto tiempo estudiaste, cuándo fue la última vez que practicaste y cómo te sientes respecto a tu nivel actual (¿qué te resulta fácil y qué te frena todavía?).",
+        q2_placeholder: "Cuéntanos un poco sobre tu recorrido con el idioma...",
+        tag_q3: "Pregunta 3 de 3 • Metas",
+        q3_title: "Tus Objetivos Principales",
+        q3_helper: "¿Por qué quieres aprender inglés ahora? (Viajes, trabajo, vivir en el extranjero, intercambio académico, ocio...)",
+        q3_placeholder: "Ej.: Quiero ganar confianza para reuniones internacionales en el trabajo y viajar con autonomía.",
+        hint_enter: "para avanzar",
+        hint_submit: "para enviar",
+        btn_start: "Continuar →",
+        btn_back_contact: "← Datos de contacto",
+        btn_prev: "← Anterior",
+        btn_next: "Siguiente →",
+        btn_submit: "Enviar mensaje ✓",
+        err_contact_name: "Por favor, indica tu nombre completo.",
+        err_contact_email: "Por favor, introduce un correo electrónico válido.",
+        err_contact_phone: "Por favor, indica tu número de teléfono o WhatsApp.",
+        err_schedule: "Marca al menos un día/horario arriba o escribe tu disponibilidad en el campo de texto.",
+        err_required: "Por favor, completa este campo antes de continuar.",
+        err_missing_step: "Por favor, responde las 3 preguntas antes de enviar.",
+        done_title: "¡Mensaje enviado con éxito!",
+        done_desc: "¡Gracias por escribirnos! Hemos recibido tus datos y nos pondremos en contacto muy pronto para agendar tu clase de prueba y diseñar tu plan de estudios ideal.",
+        done_whatsapp: "Hablar ahora por WhatsApp →",
+        done_again: "Enviar otra respuesta",
+        cta_programs: "Conoce nuestros programas de estudio >>>",
+        cta_test: "Hacer prueba de nivel >>>",
+        talk_title: "¿Hablamos?",
+        talk_desc: "Tu camino hacia la fluidez comienza con una conversación. Completa el formulario anterior con tus datos, tu nivel actual de inglés y tus objetivos. Analizaré tu perfil y me pondré en contacto rápidamente para programar una clase de prueba y diseñar tu plan de estudios ideal.",
+        work_title: "¿Quieres trabajar con nosotros?",
+        work_desc: "Próximamente abriremos formación para profesores colaboradores de UP TOP English. ¡Envía tu currículum al correo electrónico indicado!",
+        work_cta: "Enviar currículum →",
+        footer_rights: "Todos los derechos reservados"
+      }
+    };
+
+    /* =========================================================================
+       3. GRADE DE HORÁRIOS (SEGUNDA A SEXTA × MANHÃ / TARDE / NOITE)
+       ========================================================================= */
+    let currentLang = "pt";
+    let currentStep = 0; // 0 = Dados de contato | 1 = Q1 | 2 = Q2 | 3 = Q3
+
+    function buildScheduleMatrix() {
+      const grid = document.getElementById("scheduleGrid");
+      DAYS_KEYS.forEach(dayKey => {
+        const dayEl = document.createElement("div");
+        dayEl.className = "sched-day-label";
+        dayEl.setAttribute("data-day-key", dayKey);
+        grid.appendChild(dayEl);
+
+        PERIOD_KEYS.forEach(periodKey => {
+          const lbl = document.createElement("label");
+          lbl.className = "sched-slot";
+          lbl.innerHTML = `
+            <input type="checkbox" name="sched_${dayKey}_${periodKey}" data-day="${dayKey}" data-period="${periodKey}" onchange="handleQuestionInput()" />
+            <span class="sched-pill">
+              <span class="sched-empty-dot"></span>
+              <span class="sched-check-mark">✓</span>
+            </span>
+          `;
+          grid.appendChild(lbl);
+        });
+      });
+    }
+
+    function updateScheduleDayLabels() {
+      const daysDict = I18N[currentLang].days;
+      document.querySelectorAll("[data-day-key]").forEach(el => {
+        const k = el.getAttribute("data-day-key");
+        if (daysDict[k]) el.textContent = daysDict[k];
+      });
+    }
+
+    function buildAvailabilityString() {
+      const dict = I18N[currentLang];
+      const parts = [];
+
+      DAYS_KEYS.forEach(dayKey => {
+        const checkedPeriods = [];
+        PERIOD_KEYS.forEach(periodKey => {
+          const cb = document.querySelector(`input[data-day="${dayKey}"][data-period="${periodKey}"]`);
+          if (cb && cb.checked) {
+            checkedPeriods.push(dict.periods[periodKey]);
+          }
+        });
+        if (checkedPeriods.length > 0) {
+          parts.push(`${dict.days[dayKey]}: ${checkedPeriods.join(", ")}`);
+        }
+      });
+
+      const notes = document.getElementById("field_availability_notes").value.trim();
+      const summary = parts.join(" | ");
+      if (summary && notes) return `${summary} — ${dict.notes_prefix}: ${notes}`;
+      return summary || notes;
+    }
+
+    function isQuestionAnswered(qStep) {
+      if (qStep === 1) {
+        return buildAvailabilityString().length > 0;
+      }
+      if (qStep === 2) {
+        return document.getElementById("field_history").value.trim().length > 0;
+      }
+      if (qStep === 3) {
+        return document.getElementById("field_goals").value.trim().length > 0;
+      }
+      return false;
+    }
+
+    /* =========================================================================
+       4. NAVEGAÇÃO E VALIDAÇÃO DO FORMULÁRIO
+       ========================================================================= */
+    function showError(msg) {
+      const box = document.getElementById("errorBanner");
+      box.textContent = msg;
+      box.classList.add("show");
+    }
+
+    function clearError() {
+      const box = document.getElementById("errorBanner");
+      box.textContent = "";
+      box.classList.remove("show");
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function validateContactStep() {
+      const dict = I18N[currentLang];
+      const nameEl = document.getElementById("field_name");
+      const emailEl = document.getElementById("field_email");
+      const phoneEl = document.getElementById("field_phone");
+
+      if (!nameEl.value.trim()) {
+        showError(dict.err_contact_name);
+        nameEl.focus();
+        return false;
+      }
+      if (!isValidEmail(emailEl.value.trim())) {
+        showError(dict.err_contact_email);
+        emailEl.focus();
+        return false;
+      }
+      if (!phoneEl.value.trim()) {
+        showError(dict.err_contact_phone);
+        phoneEl.focus();
+        return false;
+      }
+      clearError();
+      return true;
+    }
+
+    function validateQuestionStep(step) {
+      const dict = I18N[currentLang];
+      if (step === 1 && !isQuestionAnswered(1)) {
+        showError(dict.err_schedule);
+        return false;
+      }
+      if (step === 2 && !isQuestionAnswered(2)) {
+        showError(dict.err_required);
+        document.getElementById("field_history").focus();
+        return false;
+      }
+      if (step === 3 && !isQuestionAnswered(3)) {
+        showError(dict.err_required);
+        document.getElementById("field_goals").focus();
+        return false;
+      }
+      clearError();
+      return true;
+    }
+
+    function updateStepPills() {
+      document.querySelectorAll("#stepPills .step-pill").forEach(pill => {
+        const qNum = Number(pill.getAttribute("data-qstep"));
+        pill.classList.toggle("active", qNum === currentStep);
+        pill.classList.toggle("answered", isQuestionAnswered(qNum));
+      });
+    }
+
+    function updateStepUI(shouldFocus = false) {
+      clearError();
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll(".question-step").forEach((el, i) => {
+        el.classList.toggle("active", i === currentStep);
+      });
+
+      const progressBar = document.getElementById("wizardProgress");
+      const footer = document.getElementById("wizardFooter");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnPrevText = document.getElementById("btnPrevText");
+      const btnNext = document.getElementById("btnNext");
+      const btnNextText = document.getElementById("btnNextText");
+
+      if (currentStep === 0) {
+        progressBar.classList.remove("visible");
+        footer.classList.add("single-action");
+        btnPrev.classList.add("hidden");
+        btnNext.className = "btn-step btn-next";
+        btnNextText.textContent = dict.btn_start;
+      } else {
+        progressBar.classList.add("visible");
+        footer.classList.remove("single-action");
+        btnPrev.classList.remove("hidden");
+
+        const pct = Math.round((currentStep / 3) * 100);
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressPct").textContent = pct + "%";
+        document.getElementById("stepCounterLabel").textContent = dict.step_counter.replace("{cur}", currentStep);
+
+        btnPrevText.textContent = currentStep === 1 ? dict.btn_back_contact : dict.btn_prev;
+
+        if (currentStep === 3) {
+          btnNext.className = "btn-step btn-submit";
+          btnNextText.textContent = dict.btn_submit;
+        } else {
+          btnNext.className = "btn-step btn-next";
+          btnNextText.textContent = dict.btn_next;
+        }
+        updateStepPills();
+      }
+
+      if (shouldFocus) {
+        if (currentStep === 0) setTimeout(() => document.getElementById("field_name").focus(), 60);
+        if (currentStep === 2) setTimeout(() => document.getElementById("field_history").focus(), 60);
+        if (currentStep === 3) setTimeout(() => document.getElementById("field_goals").focus(), 60);
+      }
+    }
+
+    function handleQuestionInput() {
+      clearError();
+      updateStepPills();
+    }
+
+    function goToStep(targetStep) {
+      if (targetStep < 0 || targetStep > 3) return;
+      if (currentStep === 0 && targetStep > 0 && !validateContactStep()) return;
+      currentStep = targetStep;
+      updateStepUI(true);
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        updateStepUI(true);
+      }
+    }
+
+    function nextStep() {
+      if (currentStep === 0) {
+        if (!validateContactStep()) return;
+        currentStep = 1;
+        updateStepUI(false);
+        return;
+      }
+
+      if (!validateQuestionStep(currentStep)) return;
+
+      if (currentStep < 3) {
+        currentStep++;
+        updateStepUI(true);
+      } else {
+        submitContactForm();
+      }
+    }
+
+    function handleContactKey(e, nextFieldId) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (nextFieldId) {
+          document.getElementById(nextFieldId).focus();
+        } else {
+          nextStep();
+        }
+      }
+    }
+
+    function handleMultiLineKey(e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        nextStep();
+      }
+    }
+
+    function submitContactForm() {
+      if (!validateContactStep()) {
+        currentStep = 0;
+        updateStepUI(false);
+        validateContactStep();
+        return;
+      }
+
+      for (let q = 1; q <= 3; q++) {
+        if (!isQuestionAnswered(q)) {
+          currentStep = q;
+          updateStepUI(true);
+          showError(q === 1 ? I18N[currentLang].err_schedule : I18N[currentLang].err_missing_step);
+          return;
+        }
+      }
+
+      const payload = {
+        name: document.getElementById("field_name").value.trim(),
+        email: document.getElementById("field_email").value.trim(),
+        phone: document.getElementById("field_phone").value.trim(),
+        availability: buildAvailabilityString(),
+        history: document.getElementById("field_history").value.trim(),
+        goals: document.getElementById("field_goals").value.trim()
+      };
+
+      const container = document.getElementById("gfHiddenFields");
+      container.innerHTML = "";
+
+      Object.keys(FORM_ENTRIES).forEach(key => {
+        const hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.name = FORM_ENTRIES[key];
+        hiddenInput.value = payload[key];
+        container.appendChild(hiddenInput);
+      });
+
+      document.getElementById("googleContactForm").submit();
+
+      document.getElementById("wizardProgress").classList.remove("visible");
+      document.getElementById("wizardBody").style.display = "none";
+      document.getElementById("successScreen").classList.add("active");
+    }
+
+    function resetForm() {
+      document.getElementById("field_name").value = "";
+      document.getElementById("field_email").value = "";
+      document.getElementById("field_phone").value = "";
+      document.getElementById("field_availability_notes").value = "";
+      document.getElementById("field_history").value = "";
+      document.getElementById("field_goals").value = "";
+      document.querySelectorAll('#scheduleGrid input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+
+      currentStep = 0;
+      document.getElementById("successScreen").classList.remove("active");
+      document.getElementById("wizardBody").style.display = "flex";
+      updateStepUI(true);
+    }
+
+    /* =========================================================================
+       5. IDIOMA E NAVEGAÇÃO GLOBAL
+       ========================================================================= */
+    function safeGetSavedLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "pt" || urlLang === "en" || urlLang === "es") return urlLang;
+      } catch (e) {}
+
+      try {
+        const saved = localStorage.getItem("uptop_lang");
+        if (saved === "pt" || saved === "en" || saved === "es") return saved;
+      } catch (e) {}
+
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+      if (navLang.startsWith("pt")) return "pt";
+      if (navLang.startsWith("es")) return "es";
+      return "en";
+    }
+
+    function safeSaveLang(lang) {
+      try {
+        localStorage.setItem("uptop_lang", lang);
+      } catch (e) {}
+    }
+
+function updateNavigationLinks() {
+      const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
+      document.querySelectorAll("[data-page]").forEach(link => {
+        const key = link.getAttribute("data-page");
+        const path = PAGE_PATHS[key];
+        if (!path) return;
+
+        const isExternal = path.startsWith("http://") || path.startsWith("https://");
+        const finalUrl = isExternal ? path : cleanBase + path;
+        link.href = finalUrl;
+
+        if (isExternal) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.removeAttribute("target");
+          link.onclick = function(e) {
+            e.preventDefault();
+            try {
+              window.top.location.href = finalUrl;
+            } catch (err) {
+              window.open(finalUrl, "_blank", "noopener,noreferrer");
+            }
+          };
+        }
+      });
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      safeSaveLang(lang);
+
+      const dict = I18N[lang];
+      document.documentElement.lang = dict.html_lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) {
+          el.placeholder = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      updateScheduleDayLabels();
+      updateStepUI(false);
+      updateNavigationLinks();
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById("navLinks");
+      const btn = document.getElementById("mobileToggle");
+      const isOpen = nav.classList.toggle("open");
+      btn.textContent = isOpen ? "✕" : "☰";
+    }
+
+    (function init() {
+      buildScheduleMatrix();
+      setLanguage(safeGetSavedLang());
+    })();
+  </script>
+</body>
+</html>
