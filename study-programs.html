@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Programs — UP TOP English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071936;
+      --navy: #0D254C;
+      --navy-blue: #123E7C;
+      --crimson-dark: #8E0B18;
+      --crimson: #B81422;
+      --yellow-bright: #FFEA00;
+      --yellow-gold: #FBC02D;
+      --yellow-warm: #FCC934;
+      --white: #FFFFFF;
+      --off-white: #F8FAFC;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: rgba(13, 37, 76, 0.12);
+      --shadow-sm: 0 4px 14px rgba(13, 37, 76, 0.08);
+      --shadow-md: 0 14px 34px rgba(13, 37, 76, 0.16);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-w: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 37, 76, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--yellow-gold);
+      box-shadow: 0 4px 20px rgba(7, 25, 54, 0.22);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-link:hover .brand-logo {
+      transform: scale(1.04);
+    }
+
+    .brand-name {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: var(--yellow-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      color: var(--yellow-gold);
+      background: rgba(251, 192, 45, 0.14);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      padding: 8px 14px;
+      margin-left: 4px;
+      box-shadow: 0 2px 10px rgba(251, 192, 45, 0.3);
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #FFD54F;
+      transform: translateY(-1px);
+    }
+
+    /* Language Switcher */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .lang-btn.active {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .flag-svg {
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      background-color: var(--navy-dark);
+      background-image: url('https://uptopenglish.github.io/website/banner-programs.jfif');
+      background-size: cover;
+      background-position: center 35%;
+      padding: 64px 24px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(7, 25, 54, 0.86) 0%,
+        rgba(13, 37, 76, 0.68) 56%,
+        rgba(7, 25, 54, 0.45) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeUp 0.55s ease-out;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 1.7vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 620px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .quick-pill:hover {
+      background: var(--yellow-gold);
+      border-color: var(--yellow-gold);
+      color: var(--navy-dark);
+      transform: translateY(-2px);
+    }
+
+    .quick-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= PROGRAM SECTIONS ================= */
+    .program-section {
+      padding: 76px 24px;
+      scroll-margin-top: 66px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .program-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .program-visual img {
+      max-width: 440px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.28));
+      transition: transform 0.35s ease;
+    }
+
+    .program-visual img:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .program-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .program-content h2 {
+      font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 18px;
+    }
+
+    .program-content p {
+      font-size: 1.01rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .program-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 20px;
+    }
+
+    .program-highlights li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.97rem;
+      line-height: 1.62;
+    }
+
+    .program-highlights li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* --- Theme 1: Voices (Navy) --- */
+    .theme-voices {
+      background: linear-gradient(135deg, #071936 0%, #0D254C 55%, #123670 100%);
+      color: var(--white);
+      border-top: 4px solid var(--yellow-gold);
+    }
+
+    .theme-voices .meta-badge {
+      background: rgba(251, 192, 45, 0.16);
+      color: var(--yellow-gold);
+      border: 1px solid rgba(251, 192, 45, 0.45);
+    }
+
+    .theme-voices p,
+    .theme-voices li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .theme-voices strong {
+      color: var(--yellow-gold);
+    }
+
+    .theme-voices .program-highlights li::before {
+      color: var(--yellow-gold);
+    }
+
+    /* --- Theme 2: Keynote (Crimson / TED Red) --- */
+    .theme-keynote {
+      background: linear-gradient(135deg, #8E0B18 0%, #B81422 60%, #CC1929 100%);
+      color: var(--white);
+    }
+
+    .theme-keynote .meta-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .theme-keynote p,
+    .theme-keynote li {
+      color: rgba(255, 255, 255, 0.93);
+    }
+
+    .theme-keynote strong {
+      color: #FFE082;
+    }
+
+    .theme-keynote .program-highlights li::before {
+      color: #FFE082;
+    }
+
+    /* --- Theme 3: World Link (Gold / Yellow) --- */
+    .theme-worldlink {
+      background: linear-gradient(135deg, #FBC02D 0%, #FFD54F 100%);
+      color: var(--navy-dark);
+    }
+
+    .theme-worldlink .meta-badge {
+      background: rgba(13, 37, 76, 0.12);
+      color: var(--navy-dark);
+      border: 1px solid rgba(13, 37, 76, 0.24);
+    }
+
+    .theme-worldlink p,
+    .theme-worldlink li {
+      color: #1E293B;
+      font-weight: 500;
+    }
+
+    .theme-worldlink strong {
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .theme-worldlink .program-highlights li::before {
+      color: var(--navy-dark);
+    }
+
+    /* --- Theme 4: Time Zones (Clean White) --- */
+    .theme-timezones {
+      background: var(--off-white);
+      color: var(--text-main);
+    }
+
+    .theme-timezones .program-visual img {
+      filter: drop-shadow(0 14px 26px rgba(13, 37, 76, 0.16));
+    }
+
+    .theme-timezones .meta-badge {
+      background: rgba(18, 62, 124, 0.09);
+      color: var(--navy-blue);
+      border: 1px solid rgba(18, 62, 124, 0.2);
+    }
+
+    .theme-timezones h2 {
+      color: var(--navy);
+    }
+
+    .theme-timezones p,
+    .theme-timezones li {
+      color: var(--text-muted);
+    }
+
+    .theme-timezones strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .theme-timezones .program-highlights li::before {
+      color: var(--yellow-gold);
+    }
+
+    /* ================= FINAL CTA SECTION (NAVY) ================= */
+    .section-cta {
+      background: linear-gradient(180deg, #0D254C 0%, #091B3A 100%);
+      padding: 58px 24px;
+      border-top: 4px solid var(--yellow-gold);
+    }
+
+    .brochure-social-row {
+      max-width: 960px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brochure-cta-wrap {
+      flex: 1 1 520px;
+    }
+
+    .bottom-cta-row {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: 11px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-white:hover {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(251, 192, 45, 0.28);
+    }
+
+    .btn-gold {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      box-shadow: 0 6px 18px rgba(251, 192, 45, 0.24);
+    }
+
+    .btn-gold:hover {
+      background: #FFD54F;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(251, 192, 45, 0.34);
+    }
+
+    .social-cluster {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .social-whatsapp { background: linear-gradient(145deg, #25D366, #16A34A); }
+    .social-linkedin { background: linear-gradient(145deg, #0A66C2, #004182); }
+    .social-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+    .social-link svg {
+      width: 25px;
+      height: 25px;
+      fill: currentColor;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.86);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+
+    .site-footer a {
+      color: var(--yellow-gold);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover {
+      color: #FFE082;
+    }
+
+    .footer-sep {
+      opacity: 0.4;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy-dark);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px 20px;
+        gap: 8px;
+        border-bottom: 3px solid var(--yellow-gold);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px 14px;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a.nav-cta {
+        margin-left: 0;
+        margin-top: 4px;
+        text-align: center;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .program-section {
+        padding: 56px 20px;
+      }
+
+      .program-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .program-visual img {
+        max-width: 340px;
+      }
+
+      .bottom-cta-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-container {
+        padding: 10px 14px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .lang-btn {
+        padding: 5px 7px;
+      }
+
+      .lang-btn span.lang-code {
+        font-size: 0.7rem;
+      }
+
+      .hero {
+        min-height: 290px;
+        padding: 48px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand-link" data-page="home" href="#" target="_top">
+        <img
+          class="brand-logo"
+          src="https://uptopenglish.github.io/website/logo-uptop.png"
+          alt="UP TOP English"
+        />
+        <span class="brand-name"><span>UP TOP</span> English</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a data-page="home" href="#" target="_top" data-i18n="nav_home">Início</a></li>
+        <li><a data-page="about" href="#" target="_top" data-i18n="nav_about">Sobre Nós</a></li>
+        <li><a data-page="natgeo" href="#" target="_top" data-i18n="nav_natgeo">Nat Geo Learning</a></li>
+        <li><a data-page="programs" class="active" href="#" target="_top" data-i18n="nav_programs">Programas</a></li>
+        <li><a data-page="google" href="#" target="_top" data-i18n="nav_google">Google School</a></li>
+        <li><a data-page="contact" href="#" target="_top" data-i18n="nav_contact">Contato</a></li>
+        <li><a data-page="placement" class="nav-cta" href="#" target="_top" data-i18n="nav_placement">Teste de Nível</a></li>
+      </ul>
+
+      <div class="header-right">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#B22234"/>
+              <path d="M0,4.6H60 M0,10.8H60 M0,16.9H60 M0,23.1H60 M0,29.2H60 M0,35.4H60" stroke="#FFF" stroke-width="3.1"/>
+              <rect width="25" height="21.5" fill="#3C3B6E"/>
+            </svg>
+            <span class="lang-code">EN</span>
+          </button>
+
+          <button type="button" class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português (Brasil)">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#009B3A"/>
+              <polygon points="30,4 55,20 30,36 5,20" fill="#FEDF00"/>
+              <circle cx="30" cy="20" r="8.5" fill="#002776"/>
+              <path d="M22,18.5 Q30,15 38,21" stroke="#FFF" stroke-width="1.6" fill="none"/>
+            </svg>
+            <span class="lang-code">PT</span>
+          </button>
+
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español (España)">
+            <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#AA151B"/>
+              <rect y="10" width="60" height="20" fill="#F1BF00"/>
+            </svg>
+            <span class="lang-code">ES</span>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO BANNER ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-kicker" data-i18n="hero_kicker">Currículo Internacional • Aulas 100% Individuais</span>
+      <h1 data-i18n="hero_title">Programas de Estudo</h1>
+      <p data-i18n="hero_subtitle">
+        Cada aluno tem um objetivo único. Escolhemos a série da National Geographic Learning ideal para a sua idade, nível atual e metas de fluência.
+      </p>
+
+      <div class="quick-nav">
+        <a href="#voices" class="quick-pill"><span class="quick-dot" style="background:#3B82F6;"></span>Voices Series</a>
+        <a href="#keynote" class="quick-pill"><span class="quick-dot" style="background:#EF4444;"></span>Keynote Series</a>
+        <a href="#worldlink" class="quick-pill"><span class="quick-dot" style="background:#FBC02D;"></span>World Link Series</a>
+        <a href="#timezones" class="quick-pill"><span class="quick-dot" style="background:#FFFFFF;"></span>Time Zones Series</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1. VOICES SERIES (NAVY) ================= -->
+  <section id="voices" class="program-section theme-voices">
+    <div class="container program-grid">
+      <div class="program-visual">
+        <img
+          src="https://uptopenglish.github.io/website/book-voices.png"
+          alt="National Geographic Learning — Voices Series"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="program-content">
+        <div class="program-meta">
+          <span class="meta-badge" data-i18n="voices_audience">Adultos</span>
+          <span class="meta-badge" data-i18n="voices_levels">Níveis A1 ao C1</span>
+        </div>
+        <h2>Voices Series</h2>
+        <p data-i18n="voices_p1">
+          Desenvolvida especialmente para adultos, a série Voices é ideal para quem deseja aprimorar a comunicação em inglês para desenvolvimento pessoal, estudos, viagens ou entretenimento. Com um percurso completo que guia o aluno desde o nível iniciante (A1) até o avançado (C1), o material oferece uma base estruturada que se adapta perfeitamente à flexibilidade das nossas aulas 100% individuais.
+        </p>
+        <p data-i18n="voices_p2">
+          Projetada para refletir o mundo contemporâneo, a série foca em preparar o aluno para interagir de forma autêntica e confiante em qualquer situação. Os principais destaques da abordagem incluem:
+        </p>
+
+        <ul class="program-highlights">
+          <li><strong data-i18n="voices_b1_t">Comunicação Real:</strong> <span data-i18n="voices_b1_d">Desenvolvimento da fluência através de tarefas práticas e cenários autênticos do dia a dia.</span></li>
+          <li><strong data-i18n="voices_b2_t">Gramática em Uso:</strong> <span data-i18n="voices_b2_d">Aplicação prática das regras no momento da fala, substituindo a memorização mecânica.</span></li>
+          <li><strong data-i18n="voices_b3_t">Compreensão Global:</strong> <span data-i18n="voices_b3_d">Prática de pronúncia natural e exposição a diversos sotaques internacionais.</span></li>
+          <li><strong data-i18n="voices_b4_t">Expansão Cultural:</strong> <span data-i18n="voices_b4_d">Exploração de histórias humanas, identidade e cidadania para que você expanda seu alcance profissional e interaja globalmente com segurança.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. KEYNOTE SERIES (CRIMSON) ================= -->
+  <section id="keynote" class="program-section theme-keynote">
+    <div class="container program-grid">
+      <div class="program-visual">
+        <img
+          src="https://uptopenglish.github.io/website/book-keynote.png"
+          alt="National Geographic Learning — Keynote Series"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="program-content">
+        <div class="program-meta">
+          <span class="meta-badge" data-i18n="keynote_audience">Profissional &amp; Acadêmico</span>
+          <span class="meta-badge" data-i18n="keynote_levels">Níveis A1 ao C2 • TED Talks</span>
+        </div>
+        <h2>Keynote Series</h2>
+        <p data-i18n="keynote_p1">
+          Ideal para adultos e jovens adultos, a série Keynote é voltada para quem precisa do inglês com fins profissionais, corporativos ou acadêmicos. Utilizando palestras reais do TED Talks como núcleo inspirador, o material acompanha o aluno desde o nível iniciante até a proficiência avançada (C2).
+        </p>
+        <p data-i18n="keynote_p2">
+          O método é desenhado para quem busca mais do que apenas falar o idioma: ele prepara o aluno para a verdadeira fluência profissional no mercado de trabalho e no mundo corporativo. A abordagem das aulas individuais com Keynote oferece:
+        </p>
+
+        <ul class="program-highlights">
+          <li><strong data-i18n="keynote_b1_t">Comunicação Persuasiva:</strong> <span data-i18n="keynote_b1_d">Estratégias para debater e expor ideias de forma clara e convincente.</span></li>
+          <li><strong data-i18n="keynote_b2_t">Habilidades de Apresentação:</strong> <span data-i18n="keynote_b2_d">Cada unidade utiliza os TED Talks não só para compreensão, mas para analisar e extrair técnicas reais de apresentação.</span></li>
+          <li><strong data-i18n="keynote_b3_t">Pensamento Crítico:</strong> <span data-i18n="keynote_b3_d">Leitura e análise de textos que promovem a discussão crítica de temas globais relevantes.</span></li>
+          <li><strong data-i18n="keynote_b4_t">Preparação para o Mundo Real:</strong> <span data-i18n="keynote_b4_d">Foco total em reuniões, entrevistas, discursos acadêmicos e interações no ambiente de trabalho.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. WORLD LINK SERIES (GOLD) ================= -->
+  <section id="worldlink" class="program-section theme-worldlink">
+    <div class="container program-grid">
+      <div class="program-visual">
+        <img
+          src="https://uptopenglish.github.io/website/book-worldlink.png"
+          alt="National Geographic Learning — World Link Series"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="program-content">
+        <div class="program-meta">
+          <span class="meta-badge" data-i18n="wl_audience">Adolescentes 14+ &amp; Jovens Adultos</span>
+          <span class="meta-badge" data-i18n="wl_levels">Níveis A1 ao B2+</span>
+        </div>
+        <h2>World Link Series</h2>
+        <p data-i18n="wl_p1">
+          Desenhada para adolescentes (a partir de 14 anos) e jovens adultos, a World Link é a escolha ideal para quem quer dominar o inglês das situações cotidianas. Se o seu objetivo é viajar com segurança, fazer intercâmbio, consumir entretenimento sem legendas ou se comunicar com confiança na vida real, este é o seu material.
+        </p>
+        <p data-i18n="wl_p2">
+          Abrangendo os níveis iniciante (A1) a intermediário-avançado (B2+), o curso foca no uso natural e autêntico da língua. Nas nossas aulas particulares com a World Link, você vai encontrar:
+        </p>
+
+        <ul class="program-highlights">
+          <li><strong data-i18n="wl_b1_t">Foco na Conversação:</strong> <span data-i18n="wl_b1_d">Metodologia comunicativa com tarefas interativas e dramatizações (role-plays) que te fazem falar desde a primeira aula.</span></li>
+          <li><strong data-i18n="wl_b2_t">Conteúdo Engajador:</strong> <span data-i18n="wl_b2_d">Vídeos autênticos e temas contemporâneos, garantindo que você compreenda o inglês em contextos reais do mundo moderno.</span></li>
+          <li><strong data-i18n="wl_b3_t">Confiança Imediata:</strong> <span data-i18n="wl_b3_d">Atividades práticas, jogos e exercícios de transformação de frases para criar reflexo rápido na fala.</span></li>
+          <li><strong data-i18n="wl_b4_t">Imersão Visual:</strong> <span data-i18n="wl_b4_d">A forte ênfase visual da National Geographic prende a sua atenção e torna cada lição mais conectada à realidade global.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. TIME ZONES SERIES (WHITE) ================= -->
+  <section id="timezones" class="program-section theme-timezones">
+    <div class="container program-grid">
+      <div class="program-visual">
+        <img
+          src="https://uptopenglish.github.io/website/book-timezones.png"
+          alt="National Geographic Learning — Time Zones Series"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="program-content">
+        <div class="program-meta">
+          <span class="meta-badge" data-i18n="tz_audience">Pré-Adolescentes 10+</span>
+          <span class="meta-badge" data-i18n="tz_levels">Níveis Pre-A1 ao B1+</span>
+        </div>
+        <h2>Time Zones Series</h2>
+        <p data-i18n="tz_p1">
+          Voltada para pré-adolescentes (a partir dos 10 anos), a série Time Zones atua como a porta de entrada perfeita para o aprendizado estruturado de inglês. Em uma fase de descobertas, esta série constrói a base linguística de forma interativa e visualmente dinâmica, guiando os alunos dos níveis Pre-A1 até o B1+ (intermediário).
+        </p>
+        <p data-i18n="tz_p2">
+          O material é focado em preparar jovens aprendizes para os desafios futuros e transições para níveis mais avançados, como World Link e Voices. Nas aulas com o Time Zones, oferecemos:
+        </p>
+
+        <ul class="program-highlights">
+          <li><strong data-i18n="tz_b1_t">Comunicação Significativa:</strong> <span data-i18n="tz_b1_d">Tarefas guiadas de conversação, exercícios práticos de fala e dramatizações (role-plays) mantêm o jovem envolvido e ativo.</span></li>
+          <li><strong data-i18n="tz_b2_t">Consciência Global:</strong> <span data-i18n="tz_b2_d">Atividades com sotaques globais e materiais autênticos preparam a audição e abrem as portas para uma mentalidade internacional.</span></li>
+          <li><strong data-i18n="tz_b3_t">Construção de Confiança:</strong> <span data-i18n="tz_b3_d">Gramática e vocabulário introduzidos de forma gradual, com revisões constantes que solidificam a confiança a cada nível.</span></li>
+          <li><strong data-i18n="tz_b4_t">Apoio Visual Intenso:</strong> <span data-i18n="tz_b4_d">Fotografias envolventes, vídeos e temas reais mantêm o foco durante a aula online, reforçando as conexões ao mundo real.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA & SOCIAL ================= -->
+  <section class="section-cta">
+    <div class="brochure-social-row">
+      <div class="brochure-cta-wrap">
+        <a data-page="brochure" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-white" data-i18n="cta_brochure">
+          Para mais informações, baixe o nosso informativo &gt;&gt;&gt;
+        </a>
+      </div>
+
+      <div class="social-cluster">
+        <a class="social-link social-whatsapp" href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.39z"/>
+          </svg>
+        </a>
+
+        <a class="social-link social-linkedin" href="https://www.linkedin.com/in/teacherjack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+          </svg>
+        </a>
+
+        <a class="social-link social-instagram" href="https://www.instagram.com/uptop.english" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="bottom-cta-row">
+      <a data-page="contact" href="#" target="_top" class="btn-action btn-gold" data-i18n="final_cta_contact">
+        Solicitar contato &gt;&gt;&gt;
+      </a>
+      <a data-page="placement" href="#" target="_top" class="btn-action btn-gold" data-i18n="final_cta_test">
+        Fazer teste de nível &gt;&gt;&gt;
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 UP TOP English</span>
+      <span class="footer-sep">|</span>
+      <span data-i18n="footer_rights">Todos os direitos reservados</span>
+      <span class="footer-sep">|</span>
+      <span>
+        Powered by
+        <a data-page="natgeo" href="#" target="_top">National Geographic Learning</a>
+        &amp;
+        <a data-page="google" href="#" target="_top">Google for Education</a>
+      </span>
+      <span class="footer-sep">|</span>
+      <a data-page="teachers" href="#" target="_blank" rel="noopener noreferrer">Teachers' Hub</a>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURAÇÃO DE LINKS DO SITE
+       ========================================================================= */
+    const BASE_SITE_URL = "https://www.uptopenglish.com";
+
+    const PAGE_PATHS = {
+      home: "/home",
+      about: "/about-us",
+      natgeo: "/nat-geo-learning",
+      programs: "/study-programs",
+      google: "/google-school",
+      contact: "/contact",
+      placement: "/placement-test",
+      brochure: "#", // Cole aqui o link do PDF/informativo da escola
+      teachers: "https://sites.google.com/uptopenglish.com/teachers-hub"
+    };
+
+    /* =========================================================================
+       2. DICIONÁRIO MULTILÍNGUE (EN | PT-BR | ES-ES)
+       ========================================================================= */
+    const I18N = {
+      en: {
+        html_lang: "en",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Study Programs",
+        nav_google: "Google School",
+        nav_contact: "Contact",
+        nav_placement: "Placement Test",
+        hero_kicker: "International Curriculum • 100% 1-on-1 Classes",
+        hero_title: "Study Programs",
+        hero_subtitle: "Every student has a unique goal. We select the ideal National Geographic Learning series for your age, current level, and fluency objectives.",
+
+        voices_audience: "Adults",
+        voices_levels: "Levels A1 to C1",
+        voices_p1: "Designed especially for adults, the Voices series is ideal for anyone looking to improve their English communication for personal growth, studies, travel, or entertainment. With a complete pathway guiding students from beginner (A1) to advanced (C1), the material provides a structured foundation that adapts seamlessly to the flexibility of our 100% 1-on-1 classes.",
+        voices_p2: "Created to reflect the contemporary world, the series focuses on preparing students to interact authentically and confidently in any situation. Key highlights of the approach include:",
+        voices_b1_t: "Real Communication:",
+        voices_b1_d: "Fluency development through practical tasks and authentic everyday scenarios.",
+        voices_b2_t: "Grammar in Use:",
+        voices_b2_d: "Practical application of rules while speaking, replacing mechanical memorization.",
+        voices_b3_t: "Global Comprehension:",
+        voices_b3_d: "Natural pronunciation practice and exposure to diverse international accents.",
+        voices_b4_t: "Cultural Expansion:",
+        voices_b4_d: "Exploration of human stories, identity, and global citizenship so you expand your professional reach and interact worldwide with confidence.",
+
+        keynote_audience: "Professional & Academic",
+        keynote_levels: "Levels A1 to C2 • TED Talks",
+        keynote_p1: "Ideal for adults and young adults, the Keynote series is tailored for learners who need English for professional, corporate, or academic purposes. Using real TED Talks as its inspiring core, the material guides students from beginner all the way to advanced proficiency (C2).",
+        keynote_p2: "The method is built for those looking for more than just speaking the language: it prepares students for true professional fluency in the job market and corporate world. Our 1-on-1 classes with Keynote offer:",
+        keynote_b1_t: "Persuasive Communication:",
+        keynote_b1_d: "Strategies to debate and present ideas clearly and convincingly.",
+        keynote_b2_t: "Presentation Skills:",
+        keynote_b2_d: "Every unit uses TED Talks not only for comprehension, but to analyze and extract real-world presentation techniques.",
+        keynote_b3_t: "Critical Thinking:",
+        keynote_b3_d: "Reading and analysis of texts that spark critical discussion on relevant global topics.",
+        keynote_b4_t: "Real-World Preparation:",
+        keynote_b4_d: "Full focus on meetings, interviews, academic talks, and workplace interactions.",
+
+        wl_audience: "Teens 14+ & Young Adults",
+        wl_levels: "Levels A1 to B2+",
+        wl_p1: "Designed for teenagers (ages 14+) and young adults, World Link is the ideal choice for anyone who wants to master English for everyday situations. Whether your goal is to travel safely, study abroad, enjoy entertainment without subtitles, or communicate confidently in real life, this is your material.",
+        wl_p2: "Covering beginner (A1) through upper-intermediate (B2+) levels, the course focuses on natural, authentic language use. In our private classes with World Link, you will find:",
+        wl_b1_t: "Focus on Speaking:",
+        wl_b1_d: "A communicative methodology with interactive tasks and role-plays that get you speaking from day one.",
+        wl_b2_t: "Engaging Content:",
+        wl_b2_d: "Authentic videos and contemporary topics ensuring you understand English in real modern-world contexts.",
+        wl_b3_t: "Immediate Confidence:",
+        wl_b3_d: "Hands-on activities, games, and sentence-transformation drills to build fast speaking reflexes.",
+        wl_b4_t: "Visual Immersion:",
+        wl_b4_d: "National Geographic's strong visual emphasis keeps your attention and connects every lesson to global reality.",
+
+        tz_audience: "Pre-Teens 10+",
+        tz_levels: "Levels Pre-A1 to B1+",
+        tz_p1: "Created for pre-teens (ages 10+), the Time Zones series serves as the perfect gateway to structured English learning. During an exciting stage of discovery, this series builds a linguistic foundation in an interactive, visually dynamic way, guiding students from Pre-A1 to B1+ (intermediate).",
+        tz_p2: "The material is focused on preparing young learners for future challenges and smooth transitions into more advanced series such as World Link and Voices. In our classes with Time Zones, we offer:",
+        tz_b1_t: "Meaningful Communication:",
+        tz_b1_d: "Guided speaking tasks, practical oral exercises, and role-plays keep young learners engaged and active.",
+        tz_b2_t: "Global Awareness:",
+        tz_b2_d: "Activities featuring global accents and authentic materials train listening skills and open doors to an international mindset.",
+        tz_b3_t: "Confidence Building:",
+        tz_b3_d: "Grammar and vocabulary introduced gradually, with constant reviews that solidify confidence at every level.",
+        tz_b4_t: "Strong Visual Support:",
+        tz_b4_d: "Captivating photography, videos, and real-world topics maintain focus during online lessons while reinforcing connections to the real world.",
+
+        cta_brochure: "For more information, download our brochure >>>",
+        final_cta_contact: "Request contact >>>",
+        final_cta_test: "Take placement test >>>",
+        footer_rights: "All rights reserved"
+      },
+
+      pt: {
+        html_lang: "pt-BR",
+        nav_home: "Início",
+        nav_about: "Sobre Nós",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Programas",
+        nav_google: "Google School",
+        nav_contact: "Contato",
+        nav_placement: "Teste de Nível",
+        hero_kicker: "Currículo Internacional • Aulas 100% Individuais",
+        hero_title: "Programas de Estudo",
+        hero_subtitle: "Cada aluno tem um objetivo único. Escolhemos a série da National Geographic Learning ideal para a sua idade, nível atual e metas de fluência.",
+
+        voices_audience: "Adultos",
+        voices_levels: "Níveis A1 ao C1",
+        voices_p1: "Desenvolvida especialmente para adultos, a série Voices é ideal para quem deseja aprimorar a comunicação em inglês para desenvolvimento pessoal, estudos, viagens ou entretenimento. Com um percurso completo que guia o aluno desde o nível iniciante (A1) até o avançado (C1), o material oferece uma base estruturada que se adapta perfeitamente à flexibilidade das nossas aulas 100% individuais.",
+        voices_p2: "Projetada para refletir o mundo contemporâneo, a série foca em preparar o aluno para interagir de forma autêntica e confiante em qualquer situação. Os principais destaques da abordagem incluem:",
+        voices_b1_t: "Comunicação Real:",
+        voices_b1_d: "Desenvolvimento da fluência através de tarefas práticas e cenários autênticos do dia a dia.",
+        voices_b2_t: "Gramática em Uso:",
+        voices_b2_d: "Aplicação prática das regras no momento da fala, substituindo a memorização mecânica.",
+        voices_b3_t: "Compreensão Global:",
+        voices_b3_d: "Prática de pronúncia natural e exposição a diversos sotaques internacionais.",
+        voices_b4_t: "Expansão Cultural:",
+        voices_b4_d: "Exploração de histórias humanas, identidade e cidadania para que você expanda seu alcance profissional e interaja globalmente com segurança.",
+
+        keynote_audience: "Profissional & Acadêmico",
+        keynote_levels: "Níveis A1 ao C2 • TED Talks",
+        keynote_p1: "Ideal para adultos e jovens adultos, a série Keynote é voltada para quem precisa do inglês com fins profissionais, corporativos ou acadêmicos. Utilizando palestras reais do TED Talks como núcleo inspirador, o material acompanha o aluno desde o nível iniciante até a proficiência avançada (C2).",
+        keynote_p2: "O método é desenhado para quem busca mais do que apenas falar o idioma: ele prepara o aluno para a verdadeira fluência profissional no mercado de trabalho e no mundo corporativo. A abordagem das aulas individuais com Keynote oferece:",
+        keynote_b1_t: "Comunicação Persuasiva:",
+        keynote_b1_d: "Estratégias para debater e expor ideias de forma clara e convincente.",
+        keynote_b2_t: "Habilidades de Apresentação:",
+        keynote_b2_d: "Cada unidade utiliza os TED Talks não só para compreensão, mas para analisar e extrair técnicas reais de apresentação.",
+        keynote_b3_t: "Pensamento Crítico:",
+        keynote_b3_d: "Leitura e análise de textos que promovem a discussão crítica de temas globais relevantes.",
+        keynote_b4_t: "Preparação para o Mundo Real:",
+        keynote_b4_d: "Foco total em reuniões, entrevistas, discursos acadêmicos e interações no ambiente de trabalho.",
+
+        wl_audience: "Adolescentes 14+ & Jovens Adultos",
+        wl_levels: "Níveis A1 ao B2+",
+        wl_p1: "Desenhada para adolescentes (a partir de 14 anos) e jovens adultos, a World Link é a escolha ideal para quem quer dominar o inglês das situações cotidianas. Se o seu objetivo é viajar com segurança, fazer intercâmbio, consumir entretenimento sem legendas ou se comunicar com confiança na vida real, este é o seu material.",
+        wl_p2: "Abrangendo os níveis iniciante (A1) a intermediário-avançado (B2+), o curso foca no uso natural e autêntico da língua. Nas nossas aulas particulares com a World Link, você vai encontrar:",
+        wl_b1_t: "Foco na Conversação:",
+        wl_b1_d: "Metodologia comunicativa com tarefas interativas e dramatizações (role-plays) que te fazem falar desde a primeira aula.",
+        wl_b2_t: "Conteúdo Engajador:",
+        wl_b2_d: "Vídeos autênticos e temas contemporâneos, garantindo que você compreenda o inglês em contextos reais do mundo moderno.",
+        wl_b3_t: "Confiança Imediata:",
+        wl_b3_d: "Atividades práticas, jogos e exercícios de transformação de frases para criar reflexo rápido na fala.",
+        wl_b4_t: "Imersão Visual:",
+        wl_b4_d: "A forte ênfase visual da National Geographic prende a sua atenção e torna cada lição mais conectada à realidade global.",
+
+        tz_audience: "Pré-Adolescentes 10+",
+        tz_levels: "Níveis Pre-A1 ao B1+",
+        tz_p1: "Voltada para pré-adolescentes (a partir dos 10 anos), a série Time Zones atua como a porta de entrada perfeita para o aprendizado estruturado de inglês. Em uma fase de descobertas, esta série constrói a base linguística de forma interativa e visualmente dinâmica, guiando os alunos dos níveis Pre-A1 até o B1+ (intermediário).",
+        tz_p2: "O material é focado em preparar jovens aprendizes para os desafios futuros e transições para níveis mais avançados, como World Link e Voices. Nas aulas com o Time Zones, oferecemos:",
+        tz_b1_t: "Comunicação Significativa:",
+        tz_b1_d: "Tarefas guiadas de conversação, exercícios práticos de fala e dramatizações (role-plays) mantêm o jovem envolvido e ativo.",
+        tz_b2_t: "Consciência Global:",
+        tz_b2_d: "Atividades com sotaques globais e materiais autênticos preparam a audição e abrem as portas para uma mentalidade internacional.",
+        tz_b3_t: "Construção de Confiança:",
+        tz_b3_d: "Gramática e vocabulário introduzidos de forma gradual, com revisões constantes que solidificam a confiança a cada nível.",
+        tz_b4_t: "Apoio Visual Intenso:",
+        tz_b4_d: "Fotografias envolventes, vídeos e temas reais mantêm o foco durante a aula online, reforçando as conexões ao mundo real.",
+
+        cta_brochure: "Para mais informações, baixe o nosso informativo >>>",
+        final_cta_contact: "Solicitar contato >>>",
+        final_cta_test: "Fazer teste de nível >>>",
+        footer_rights: "Todos os direitos reservados"
+      },
+
+      es: {
+        html_lang: "es-ES",
+        nav_home: "Inicio",
+        nav_about: "Sobre Nosotros",
+        nav_natgeo: "Nat Geo Learning",
+        nav_programs: "Programas",
+        nav_google: "Google School",
+        nav_contact: "Contacto",
+        nav_placement: "Prueba de Nivel",
+        hero_kicker: "Currículo Internacional • Clases 100% Individuales",
+        hero_title: "Programas de Estudio",
+        hero_subtitle: "Cada estudiante tiene un objetivo único. Seleccionamos la serie de National Geographic Learning ideal para tu edad, nivel actual y metas de fluidez.",
+
+        voices_audience: "Adultos",
+        voices_levels: "Niveles A1 a C1",
+        voices_p1: "Desarrollada especialmente para adultos, la serie Voices es ideal para quienes desean perfeccionar su comunicación en inglés para el desarrollo personal, estudios, viajes o entretenimiento. Con un recorrido completo que guía al alumno desde el nivel principiante (A1) hasta el avanzado (C1), el material ofrece una base estructurada que se adapta perfectamente a la flexibilidad de nuestras clases 100% individuales.",
+        voices_p2: "Diseñada para reflejar el mundo contemporáneo, la serie se enfoca en preparar al alumno para interactuar de manera auténtica y segura en cualquier situación. Los principales aspectos del enfoque incluyen:",
+        voices_b1_t: "Comunicación Real:",
+        voices_b1_d: "Desarrollo de la fluidez mediante tareas prácticas y escenarios auténticos del día a día.",
+        voices_b2_t: "Gramática en Uso:",
+        voices_b2_d: "Aplicación práctica de las reglas al hablar, sustituyendo la memorización mecánica.",
+        voices_b3_t: "Comprensión Global:",
+        voices_b3_d: "Práctica de pronunciación natural y exposición a diversos acentos internacionales.",
+        voices_b4_t: "Expansión Cultural:",
+        voices_b4_d: "Exploración de historias humanas, identidad y ciudadanía global para que amplíes tu alcance profesional e interactúes en todo el mundo con seguridad.",
+
+        keynote_audience: "Profesional y Académico",
+        keynote_levels: "Niveles A1 a C2 • TED Talks",
+        keynote_p1: "Ideal para adultos y jóvenes adultos, la serie Keynote está orientada a quienes necesitan el inglés con fines profesionales, corporativos o académicos. Utilizando charlas reales de TED Talks como núcleo inspirador, el material acompaña al alumno desde el nivel principiante hasta el dominio avanzado (C2).",
+        keynote_p2: "El método está diseñado para quienes buscan más que solo hablar el idioma: prepara al alumno para una verdadera fluidez profesional en el mercado laboral y el entorno corporativo. El enfoque de nuestras clases individuales con Keynote ofrece:",
+        keynote_b1_t: "Comunicación Persuasiva:",
+        keynote_b1_d: "Estrategias para debatir y exponer ideas de forma clara y convincente.",
+        keynote_b2_t: "Habilidades de Presentación:",
+        keynote_b2_d: "Cada unidad utiliza las charlas TED no solo para la comprensión, sino para analizar y extraer técnicas reales de presentación.",
+        keynote_b3_t: "Pensamiento Crítico:",
+        keynote_b3_d: "Lectura y análisis de textos que fomentan el debate crítico sobre temas globales relevantes.",
+        keynote_b4_t: "Preparación para el Mundo Real:",
+        keynote_b4_d: "Enfoque total en reuniones, entrevistas, discursos académicos e interacciones en el entorno laboral.",
+
+        wl_audience: "Adolescentes 14+ y Jóvenes Adultos",
+        wl_levels: "Niveles A1 a B2+",
+        wl_p1: "Diseñada para adolescentes (a partir de 14 años) y jóvenes adultos, World Link es la elección ideal para quienes quieren dominar el inglés en situaciones cotidianas. Si tu objetivo es viajar con seguridad, hacer un intercambio, disfrutar del entretenimiento sin subtítulos o comunicarte con confianza en la vida real, este es tu material.",
+        wl_p2: "Abarcando desde el nivel principiante (A1) hasta intermedio-alto (B2+), el curso se centra en el uso natural y auténtico del idioma. En nuestras clases particulares con World Link encontrarás:",
+        wl_b1_t: "Enfoque en la Conversación:",
+        wl_b1_d: "Metodología comunicativa con tareas interactivas y dramatizaciones (role-plays) que te hacen hablar desde la primera clase.",
+        wl_b2_t: "Contenido Atractivo:",
+        wl_b2_d: "Vídeos auténticos y temas contemporáneos que garantizan la comprensión del inglés en contextos reales del mundo moderno.",
+        wl_b3_t: "Confianza Inmediata:",
+        wl_b3_d: "Actividades prácticas, juegos y ejercicios de transformación de frases para desarrollar reflejos rápidos al hablar.",
+        wl_b4_t: "Inmersión Visual:",
+        wl_b4_d: "El fuerte enfoque visual de National Geographic capta tu atención y conecta cada lección con la realidad global.",
+
+        tz_audience: "Preadolescentes 10+",
+        tz_levels: "Niveles Pre-A1 a B1+",
+        tz_p1: "Dirigida a preadolescentes (a partir de los 10 años), la serie Time Zones actúa como la puerta de entrada perfecta al aprendizaje estructurado del inglés. En una etapa de descubrimientos, esta serie construye la base lingüística de forma interactiva y visualmente dinámica, guiando a los alumnos desde Pre-A1 hasta B1+ (intermedio).",
+        tz_p2: "El material está enfocado en preparar a jóvenes estudiantes para retos futuros y facilitar la transición hacia series más avanzadas como World Link y Voices. En nuestras clases con Time Zones ofrecemos:",
+        tz_b1_t: "Comunicación Significativa:",
+        tz_b1_d: "Tareas guiadas de conversación, ejercicios prácticos de expresión oral y dramatizaciones (role-plays) que mantienen al joven involucrado y activo.",
+        tz_b2_t: "Conciencia Global:",
+        tz_b2_d: "Actividades con acentos internacionales y materiales auténticos que entrenan el oído y abren las puertas a una mentalidad global.",
+        tz_b3_t: "Construcción de Confianza:",
+        tz_b3_d: "Gramática y vocabulario introducidos de manera gradual, con repasos constantes que consolidan la seguridad en cada nivel.",
+        tz_b4_t: "Fuerte Apoyo Visual:",
+        tz_b4_d: "Fotografías cautivadoras, vídeos y temas reales mantienen la atención durante la clase online, reforzando la conexión con el mundo real.",
+
+        cta_brochure: "Para más información, descarga nuestro folleto informativo >>>",
+        final_cta_contact: "Solicitar contacto >>>",
+        final_cta_test: "Hacer prueba de nivel >>>",
+        footer_rights: "Todos los derechos reservados"
+      }
+    };
+
+    /* =========================================================================
+       3. IDIOMA E NAVEGAÇÃO
+       ========================================================================= */
+    function safeGetSavedLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "pt" || urlLang === "en" || urlLang === "es") return urlLang;
+      } catch (e) {}
+
+      try {
+        const saved = localStorage.getItem("uptop_lang");
+        if (saved === "pt" || saved === "en" || saved === "es") return saved;
+      } catch (e) {}
+
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+      if (navLang.startsWith("pt")) return "pt";
+      if (navLang.startsWith("es")) return "es";
+      return "en";
+    }
+
+    function safeSaveLang(lang) {
+      try {
+        localStorage.setItem("uptop_lang", lang);
+      } catch (e) {}
+    }
+
+function updateNavigationLinks() {
+      const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
+      document.querySelectorAll("[data-page]").forEach(link => {
+        const key = link.getAttribute("data-page");
+        const path = PAGE_PATHS[key];
+        if (!path) return;
+
+        const isExternal = path.startsWith("http://") || path.startsWith("https://");
+        const finalUrl = isExternal ? path : cleanBase + path;
+        link.href = finalUrl;
+
+        if (isExternal) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.removeAttribute("target");
+          link.onclick = function(e) {
+            e.preventDefault();
+            try {
+              window.top.location.href = finalUrl;
+            } catch (err) {
+              window.open(finalUrl, "_blank", "noopener,noreferrer");
+            }
+          };
+        }
+      });
+    }
+        link.href = (path.startsWith("http://") || path.startsWith("https://"))
+          ? path
+          : cleanBase + path;
+      });
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      safeSaveLang(lang);
+
+      const dict = I18N[lang];
+      document.documentElement.lang = dict.html_lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      updateNavigationLinks();
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById("navLinks");
+      const btn = document.getElementById("mobileToggle");
+      const isOpen = nav.classList.toggle("open");
+      btn.textContent = isOpen ? "✕" : "☰";
+    }
+
+    (function init() {
+      setLanguage(safeGetSavedLang());
+    })();
+  </script>
+</body>
+</html>
