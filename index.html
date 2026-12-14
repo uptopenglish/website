@@ -842,6 +842,14 @@
       color: #FFE082;
     }
 
+    .site-footer a[data-page="teachers"] {
+      color: #7DD3FC;
+    }
+
+    .site-footer a[data-page="teachers"]:hover {
+      color: #BAE6FD;
+    }
+
     .footer-sep {
       opacity: 0.4;
     }
@@ -1031,7 +1039,7 @@
         <span class="hero-dot"></span>
         <span data-i18n="hero_badge">100% Online e Ao Vivo</span>
       </div>
-      <h1 data-i18n="hero_title">Welcome to UP TOP English</h1>
+      <h1 data-i18n="hero_title">Bem-vindo à UP TOP English</h1>
       <p data-i18n="hero_subtitle">
         Inglês personalizado para viajantes, profissionais e sonhadores — Powered by National Geographic Learning &amp; Google for Education.
       </p>
@@ -1241,9 +1249,6 @@
   <script>
     /* =========================================================================
        1. CONFIGURAÇÃO DE LINKS DO SITE
-       Enquanto estiver a testar na cópia do Google Sites, troque BASE_SITE_URL
-       pelo endereço publicado da cópia (ex.: "https://sites.google.com/view/sua-copia").
-       Quando publicar no oficial, deixe "https://www.uptopenglish.com".
        ========================================================================= */
     const BASE_SITE_URL = "https://www.uptopenglish.com";
 
@@ -1255,7 +1260,7 @@
       google: "/google-school",
       contact: "/contact",
       placement: "/placement-test",
-      teachers: "https://sites.google.com/uptopenglish.com/teachers-hub"
+      teachers: "https://teachershub.uptopenglish.com"
     };
 
     /* =========================================================================
@@ -1464,7 +1469,7 @@
     /* =========================================================================
        3. ESTADO DE IDIOMA E NAVEGAÇÃO
        ========================================================================= */
-    let currentLang = "en";
+    let currentLang = "pt";
     let currentSlide = 0;
     let isPaused = false;
     let slideTimer = null;
@@ -1481,10 +1486,10 @@
         if (saved === "pt" || saved === "en" || saved === "es") return saved;
       } catch (e) {}
 
-      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "pt").toLowerCase();
       if (navLang.startsWith("pt")) return "pt";
       if (navLang.startsWith("es")) return "es";
-      return "en";
+      return "pt";
     }
 
     function safeSaveLang(lang) {
@@ -1493,7 +1498,7 @@
       } catch (e) {}
     }
 
-function updateNavigationLinks() {
+    function updateNavigationLinks() {
       const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
       document.querySelectorAll("[data-page]").forEach(link => {
         const key = link.getAttribute("data-page");
@@ -1522,7 +1527,7 @@ function updateNavigationLinks() {
     }
 
     function setLanguage(lang) {
-      if (!I18N[lang]) lang = "en";
+      if (!I18N[lang]) lang = "pt";
       currentLang = lang;
       safeSaveLang(lang);
 
