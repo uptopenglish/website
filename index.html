@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Placement Test — UP TOP English</title>
+  <title>UP TOP English — Live Online English School</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,31 +11,19 @@
     :root {
       --navy-dark: #071936;
       --navy: #0D254C;
-      --navy-light: #183A70;
       --navy-blue: #123E7C;
-      --navy-soft: #EEF3FA;
+      --yellow-bright: #FFEA00;
       --yellow-gold: #FBC02D;
-      --yellow-dark: #B45309;
-      --yellow-bg: #FFFBEB;
-      --yellow-border: #F59E0B;
-      --lilac: #7C3AED;
-      --lilac-dark: #5B21B6;
-      --lilac-bg: #F5F3FF;
-      --lilac-border: #C4B5FD;
+      --yellow-warm: #FCC934;
       --white: #FFFFFF;
-      --off-white: #F4F7FB;
+      --off-white: #F8FAFC;
       --text-main: #1E293B;
       --text-muted: #475569;
-      --border-soft: rgba(13, 37, 76, 0.13);
-      --border: #DCE3EE;
-      --green: #16A34A;
-      --green-soft: #DCFCE7;
-      --red: #DC2626;
-      --red-soft: #FEF2F2;
+      --border-soft: rgba(13, 37, 76, 0.12);
       --shadow-sm: 0 4px 14px rgba(13, 37, 76, 0.08);
-      --shadow-md: 0 18px 42px rgba(7, 25, 54, 0.14);
+      --shadow-md: 0 12px 32px rgba(13, 37, 76, 0.14);
       --radius-md: 12px;
-      --radius-lg: 20px;
+      --radius-lg: 18px;
       --max-w: 1160px;
     }
 
@@ -52,12 +40,9 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       color: var(--text-main);
-      background-color: var(--off-white);
+      background-color: var(--white);
       line-height: 1.6;
       overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -69,10 +54,6 @@
     a {
       text-decoration: none;
       color: inherit;
-    }
-
-    main {
-      flex: 1;
     }
 
     /* ================= HEADER & NAVIGATION ================= */
@@ -148,18 +129,18 @@
       background: rgba(255, 255, 255, 0.1);
     }
 
+    .nav-links a.active {
+      color: var(--yellow-gold);
+      background: rgba(251, 192, 45, 0.14);
+    }
+
     .nav-links a.nav-cta {
       background: var(--yellow-gold);
       color: var(--navy-dark);
       font-weight: 800;
       padding: 8px 14px;
       margin-left: 4px;
-      box-shadow: 0 2px 10px rgba(251, 192, 45, 0.35);
-    }
-
-    .nav-links a.nav-cta.active {
-      outline: 2px solid var(--white);
-      outline-offset: 2px;
+      box-shadow: 0 2px 10px rgba(251, 192, 45, 0.3);
     }
 
     .nav-links a.nav-cta:hover {
@@ -220,6 +201,7 @@
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
     }
 
+    /* Mobile Hamburger */
     .mobile-toggle {
       display: none;
       background: rgba(255, 255, 255, 0.1);
@@ -234,779 +216,599 @@
       font-size: 1.25rem;
     }
 
-    /* ================= PHASE 1: LANDING COVER ================= */
-    .cover-wrapper {
-      display: block;
-    }
-
-    .cover-wrapper.hidden {
-      display: none;
-    }
-
-    .hero-placement {
+    /* ================= HERO BANNER ================= */
+    .hero {
       position: relative;
-      background: linear-gradient(135deg, #071936 0%, #0D254C 55%, #123E7C 100%);
-      /* Se quiser usar foto de fundo depois, descomente a linha abaixo:
-      background-image: linear-gradient(90deg, rgba(7,25,54,0.88), rgba(13,37,76,0.68)), url('https://uptopenglish.github.io/website/banner-placement.jpg');
-      background-size: cover;
-      background-position: center;
-      */
-      color: var(--white);
-      padding: 62px 24px 104px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      color: var(--white);
+      background-color: var(--navy-dark);
+      background-image: url('https://uptopenglish.github.io/website/banner-home.jfif');
+      background-size: cover;
+      background-position: center 28%;
+      padding: 64px 24px;
       overflow: hidden;
     }
 
-    .hero-placement::before,
-    .hero-placement::after {
+    .hero::before {
       content: "";
       position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 25, 54, 0.62) 0%,
+        rgba(13, 37, 76, 0.52) 55%,
+        rgba(7, 25, 54, 0.78) 100%
+      );
     }
 
-    .hero-placement::before {
-      width: 360px;
-      height: 360px;
-      top: -130px;
-      right: -90px;
-      background: radial-gradient(circle, rgba(251, 192, 45, 0.22) 0%, transparent 70%);
-    }
-
-    .hero-placement::after {
-      width: 280px;
-      height: 280px;
-      bottom: -110px;
-      left: -60px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%);
-    }
-
-    .hero-inner {
+    .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 740px;
-      margin: 0 auto;
-      animation: fadeUp 0.5s ease-out;
+      max-width: 820px;
+      animation: fadeUp 0.6s ease-out;
     }
 
-    .hero-kicker {
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 192, 45, 0.18);
+      border: 1px solid rgba(251, 192, 45, 0.55);
+      color: #FFE082;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* ================= SHARED SECTION LAYOUTS ================= */
+    .section {
+      padding: 72px 24px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .split-grid.reverse {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    /* Buttons */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 460px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-dark {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-white-surface {
+      background: var(--white);
+      color: var(--navy-dark);
+      border: 2px solid transparent;
+      box-shadow: 0 6px 18px rgba(13, 37, 76, 0.12);
+    }
+
+    .btn-white-surface:hover {
+      background: var(--navy-dark);
+      color: var(--yellow-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(7, 25, 54, 0.22);
+    }
+
+    .btn-on-navy {
+      background: var(--white);
+      color: var(--navy-dark);
+      border: 2px solid transparent;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-on-navy:hover {
+      background: var(--yellow-gold);
+      color: var(--navy-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* ================= SECTION 1: INTRO (WHITE) ================= */
+    .section-intro {
+      background: var(--white);
+      padding: 64px 24px;
+    }
+
+    .intro-text {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .intro-text h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.24;
+      margin-bottom: 18px;
+      max-width: 620px;
+    }
+
+    .intro-text p {
+      font-size: clamp(1.02rem, 1.7vw, 1.18rem);
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .pillars-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pillar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--off-white);
+      border: 1px solid var(--border-soft);
+      color: var(--navy);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .pillar-chip span.icon {
+      color: #D97706;
+      font-size: 0.95rem;
+    }
+
+    .intro-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .intro-visual img {
+      max-height: 360px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 24px rgba(13, 37, 76, 0.14));
+      transition: transform 0.3s ease;
+    }
+
+    .intro-visual img:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ================= SECTION 2: NATGEO (VIBRANT YELLOW) ================= */
+    .section-natgeo {
+      background: linear-gradient(135deg, #FFEA00 0%, #FFD600 100%);
+      position: relative;
+    }
+
+    .natgeo-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .natgeo-visual img {
+      max-width: 470px;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .natgeo-visual img:hover {
+      transform: scale(1.02);
+    }
+
+    .natgeo-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-tag {
       display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tag-on-yellow {
+      background: rgba(13, 37, 76, 0.1);
+      color: var(--navy-dark);
+    }
+
+    .tag-on-navy {
       background: rgba(251, 192, 45, 0.18);
       color: var(--yellow-gold);
-      border: 1px solid rgba(251, 192, 45, 0.45);
-      font-size: 0.76rem;
+      border: 1px solid rgba(251, 192, 45, 0.35);
+    }
+
+    .natgeo-content h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
     }
 
-    .hero-placement h1 {
-      font-size: clamp(2.05rem, 4.3vw, 3.05rem);
+    .natgeo-content p {
+      font-size: 1.06rem;
+      color: #1E293B;
+      font-weight: 500;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    /* ================= SECTION 3: GOOGLE ECOSYSTEM (NAVY BLUE) ================= */
+    .section-google {
+      background: linear-gradient(135deg, #0D2E63 0%, #13448E 55%, #0D254C 100%);
+      color: var(--white);
+    }
+
+    .google-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .google-content h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
       font-weight: 800;
-      line-height: 1.16;
-      margin-bottom: 12px;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.2;
     }
 
-    .hero-placement p {
-      font-size: clamp(0.98rem, 1.6vw, 1.1rem);
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 630px;
-      margin: 0 auto;
+    .google-content p {
+      font-size: 1.06rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 28px;
+      max-width: 540px;
     }
 
-    .cover-card-section {
-      padding: 0 20px 76px;
-      margin-top: -66px;
+    .google-content p strong {
+      color: #FFE082;
+      font-weight: 700;
+    }
+
+    .google-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .google-visual img {
+      max-width: 410px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.28));
+      transition: transform 0.35s ease;
+    }
+
+    .google-visual img:hover {
+      transform: rotate(2deg) scale(1.03);
+    }
+
+    /* ================= SECTION 4: REVIEWS & FINAL CTA (WARM GOLD) ================= */
+    .section-reviews {
+      background: linear-gradient(180deg, #FCCB45 0%, #FBC02D 100%);
+      padding: 72px 24px 68px;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .reviews-header h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    /* Testimonial Card */
+    .carousel-card {
       position: relative;
-      z-index: 10;
-    }
-
-    .cover-card {
-      max-width: 780px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto 48px;
       background: var(--white);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-soft);
-      border-top: 5px solid var(--yellow-gold);
-      padding: 40px 38px 36px;
-      animation: fadeUp 0.55s ease-out;
-    }
-
-    .cover-card-head {
+      border-top: 6px solid var(--navy);
+      box-shadow: 0 16px 40px rgba(13, 37, 76, 0.16);
+      padding: 28px 64px 26px;
       text-align: center;
-      margin-bottom: 28px;
     }
 
-    .cover-card-head h2 {
-      font-size: clamp(1.45rem, 2.8vw, 1.9rem);
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .cover-card-head p {
-      font-size: 1rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .how-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin-bottom: 28px;
-    }
-
-    .how-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--navy);
+    .carousel-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
-    }
-
-    .how-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 20px;
-      list-style: none;
-    }
-
-    .how-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      font-size: 0.94rem;
-      color: var(--text-main);
-      line-height: 1.5;
-    }
-
-    .how-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--navy-soft);
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .cover-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      background: var(--yellow-gold);
-      color: var(--navy-dark);
-      font-family: inherit;
-      font-size: 1.06rem;
-      font-weight: 800;
-      padding: 16px 28px;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(251, 192, 45, 0.38);
-      transition: all 0.2s ease;
-    }
-
-    .cover-cta-btn:hover {
-      background: #FFD54F;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(251, 192, 45, 0.45);
-    }
-
-    /* ================= PHASE 2: TEST WORKSPACE ================= */
-    .test-workspace {
-      display: none;
-      padding: 34px 16px 64px;
-    }
-
-    .test-workspace.active {
-      display: block;
-      animation: fadeUp 0.35s ease-out;
-    }
-
-    .test-shell {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--white);
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .test-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #fff;
-      padding: 18px 24px;
-      border-bottom: 4px solid var(--yellow-gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
     }
 
-    .test-brand {
-      display: flex;
+    .verified-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 5px 13px;
+      border-radius: 999px;
     }
 
-    .brand-pill {
-      background: var(--yellow-gold);
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 12.5px;
-      padding: 4px 10px;
-      border-radius: 7px;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-    }
-
-    .test-header-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    .test-header-sub {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* 3-Section Progress Tracker */
-    .progress-wrap {
-      background: #F8FAFC;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
+    .pause-btn {
+      display: inline-flex;
       align-items: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .bars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .bar-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .bar-label.active-sec {
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    .bar-track {
-      height: 8px;
-      background: #E2E8F0;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--navy);
-      border-radius: 99px;
-      transition: width 0.25s ease;
-    }
-
-    /* Screens inside Test Shell */
-    .screen {
-      padding: 26px 28px;
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    .intro-box {
-      background: var(--navy-soft);
-      border-left: 4px solid var(--navy);
-      padding: 15px 18px;
-      border-radius: 10px;
-      margin-bottom: 22px;
-      font-size: 13.8px;
-      color: var(--text-main);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
       gap: 5px;
-    }
-
-    .input-group label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .input-group input {
       font-family: inherit;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 14.5px;
-      color: var(--navy-dark);
-      background: #F8FAFC;
-      outline: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .input-group input:focus {
-      border-color: var(--navy);
-      background: var(--white);
-      box-shadow: 0 0 0 3px rgba(13, 37, 76, 0.08);
-    }
-
-    /* Question Card Themes */
-    .q-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      background: #FFFFFF;
-      transition: all 0.2s ease;
-    }
-
-    .q-card.theme-image {
-      background: var(--lilac-bg);
-      border-color: var(--lilac-border);
-    }
-
-    .q-card.theme-audio {
-      background: var(--yellow-bg);
-      border-color: var(--yellow-border);
-    }
-
-    .q-top-badges {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .q-badge {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 99px;
-      letter-spacing: 0.2px;
-    }
-
-    .badge-standard {
-      background: var(--navy-soft);
-      color: var(--navy);
-      text-transform: uppercase;
-    }
-
-    .badge-image {
-      background: #EDE9FE;
-      color: var(--lilac-dark);
-      border: 1px solid var(--lilac-border);
-    }
-
-    .badge-audio {
-      background: #FEF3C7;
-      color: var(--yellow-dark);
-      border: 1px solid #FCD34D;
-    }
-
-    .q-level-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* Visual Media Block (Lilac) */
-    .media-image-wrap {
-      margin-bottom: 14px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--lilac-border);
-      border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-      position: relative;
-    }
-
-    .media-image-wrap img {
-      max-width: 100%;
-      max-height: 260px;
-      width: auto;
-      height: auto;
-      border-radius: 8px;
-      cursor: zoom-in;
-      display: block;
-      margin: 0 auto;
-      object-fit: contain;
-    }
-
-    .zoom-hint {
-      font-size: 11.5px;
-      color: var(--lilac-dark);
-      font-weight: 700;
-      margin-top: 6px;
-      display: inline-block;
-    }
-
-    /* Audio Media Block (Yellow) */
-    .media-audio-wrap {
-      margin-bottom: 14px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--yellow-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .audio-rule-notice {
-      font-size: 12px;
-      color: var(--yellow-dark);
-      background: #FEF3C7;
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-weight: 600;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .player-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .play-btn {
-      font-family: inherit;
-      background: var(--navy);
-      color: var(--yellow-gold);
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      transition: transform 0.1s;
-    }
-
-    .play-btn:active {
-      transform: scale(0.97);
-    }
-
-    .audio-progress-box {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .audio-bar-bg {
-      width: 100%;
-      height: 8px;
-      background: #E2E8F0;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .audio-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--yellow-border);
-      transition: width 0.15s linear;
-    }
-
-    .audio-status-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 700;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .play-counter-ok {
-      color: var(--green);
-    }
-
-    .play-counter-warn {
-      color: var(--red);
-    }
-
-    /* Question Text & Options */
-    .q-prompt {
-      font-size: 16px;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .opt-btn {
-      font-family: inherit;
-      width: 100%;
-      text-align: left;
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 14px;
-      font-size: 14px;
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      transition: all 0.14s ease;
-    }
-
-    .opt-btn:hover {
-      border-color: var(--navy);
-      background: #F8FAFC;
-    }
-
-    .opt-letter {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: #EEF2F6;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* Selected option per theme */
-    .opt-btn.selected {
-      border-color: var(--navy);
-      background: var(--navy-soft);
-      font-weight: 700;
-    }
-    .opt-btn.selected .opt-letter {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-
-    .theme-image .opt-btn.selected {
-      border-color: var(--lilac);
-      background: #EDE9FE;
-    }
-    .theme-image .opt-btn.selected .opt-letter {
-      background: var(--lilac);
-      color: #FFFFFF;
-    }
-
-    .theme-audio .opt-btn.selected {
-      border-color: var(--yellow-border);
-      background: #FEF3C7;
-    }
-    .theme-audio .opt-btn.selected .opt-letter {
-      background: var(--yellow-border);
-      color: var(--navy);
-    }
-
-    /* Navigation Footer inside Test */
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 20px;
-      gap: 10px;
-    }
-
-    .btn {
-      font-family: inherit;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 14px;
-      font-weight: 800;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      padding: 5px 13px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover {
-      background: var(--navy-light);
-    }
-
-    .btn-yellow {
-      background: var(--yellow-gold);
-      color: var(--navy-dark);
-    }
-    .btn-yellow:hover {
-      background: #FFD54F;
-    }
-
-    .btn-secondary {
-      background: #E2E8F0;
-      color: var(--navy);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background: #CBD5E1;
-    }
-    .btn-secondary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .error-msg {
-      color: var(--red);
-      background: var(--red-soft);
-      border: 1px solid #FECACA;
-      border-radius: 9px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 12px;
-      display: none;
-    }
-
-    /* Lightbox Modal for Images */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 16px;
-      cursor: zoom-out;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-overlay img {
-      max-width: 96vw;
-      max-height: 90vh;
-      border-radius: 10px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-      background: #fff;
-    }
-
-    /* Done Screen */
-    .done-box {
-      text-align: center;
-      padding: 14px 8px;
-    }
-
-    .done-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-
-    .summary-pill-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-top: 18px;
-      text-align: left;
-      font-size: 13px;
-    }
-
-    .done-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .done-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 800;
-      transition: all 0.18s ease;
-    }
-
-    .done-link-btn.gold {
-      background: var(--yellow-gold);
-      color: var(--navy-dark);
-    }
-    .done-link-btn.gold:hover {
-      background: #FFD54F;
-      transform: translateY(-1px);
-    }
-
-    .done-link-btn.navy {
+    .pause-btn:hover {
       background: var(--navy);
       color: var(--white);
+      border-color: var(--navy);
     }
-    .done-link-btn.navy:hover {
-      background: var(--navy-light);
-      transform: translateY(-1px);
+
+    .stars {
+      color: #F59E0B;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .review-slide {
+      animation: fadeEffect 0.45s ease;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.25; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-quote {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #334155;
+      font-style: italic;
+      margin-bottom: 18px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .review-author {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .review-role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 8px rgba(13, 37, 76, 0.08);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--navy);
+      color: var(--yellow-gold);
+      border-color: var(--navy);
+    }
+
+    .carousel-arrow.prev { left: 14px; }
+    .carousel-arrow.next { right: 14px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 26px;
+      background: var(--navy);
+    }
+
+    /* Bottom Action Bar (2 CTA Buttons + 3 Social Icons) */
+    .bottom-cta-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-cta-buttons {
+      flex: 1 1 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bottom-cta-buttons .btn-action {
+      max-width: 100%;
+    }
+
+    .social-cluster {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 0 auto;
+    }
+
+    .social-link {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(13, 37, 76, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(13, 37, 76, 0.28);
+    }
+
+    .social-whatsapp {
+      background: linear-gradient(145deg, #25D366, #16A34A);
+    }
+
+    .social-linkedin {
+      background: linear-gradient(145deg, #0A66C2, #004182);
+    }
+
+    .social-instagram {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    }
+
+    .social-link svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
     }
 
     /* ================= FOOTER ================= */
@@ -1016,7 +818,7 @@
       text-align: center;
       padding: 24px 20px;
       font-size: 0.84rem;
-      border-top: 3px solid rgba(251, 192, 45, 0.38);
+      border-top: 3px solid rgba(251, 192, 45, 0.35);
     }
 
     .footer-inner {
@@ -1039,19 +841,12 @@
     .site-footer a:hover {
       color: #FFE082;
     }
-    .site-footer a[data-page="teachers"] {
-      color: #7DD3FC;
-    }
-
-    .site-footer a[data-page="teachers"]:hover {
-      color: #BAE6FD;
-    }
 
     .footer-sep {
       opacity: 0.4;
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= RESPONSIVE DESIGN ================= */
     @media (max-width: 1040px) {
       .nav-links {
         display: none;
@@ -1088,13 +883,39 @@
       }
     }
 
-    @media (max-width: 700px) {
-      .how-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 860px) {
+      .section, .section-intro, .section-reviews {
+        padding: 52px 20px;
       }
 
-      .cover-card {
-        padding: 28px 22px 26px;
+      .split-grid,
+      .split-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .google-content {
+        align-items: center;
+        text-align: center;
+      }
+
+      .intro-visual img {
+        max-height: 290px;
+      }
+
+      .carousel-card {
+        padding: 22px 42px 22px;
+      }
+
+      .bottom-cta-wrap {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .bottom-cta-buttons {
+        width: 100%;
+        flex: none;
       }
     }
 
@@ -1107,42 +928,37 @@
         display: none;
       }
 
-      .lang-btn {
-        padding: 5px 7px;
-      }
-
       .lang-btn span.lang-code {
         font-size: 0.7rem;
       }
 
-      .hero-placement {
-        padding: 46px 16px 92px;
+      .lang-btn {
+        padding: 5px 7px;
       }
 
-      .test-workspace {
-        padding: 20px 10px 44px;
+      .hero {
+        min-height: 290px;
+        padding: 48px 16px;
       }
 
-      .test-header {
-        padding: 14px 16px;
+      .carousel-card {
+        padding: 20px 18px 20px;
       }
 
-      .test-header-title {
-        font-size: 15.5px;
-      }
-
-      .screen {
-        padding: 18px 16px;
-      }
-
-      .player-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .play-btn {
+      .carousel-topbar {
         justify-content: center;
       }
+
+      .carousel-arrow {
+        top: auto;
+        bottom: 14px;
+        transform: none;
+        width: 32px;
+        height: 32px;
+      }
+
+      .carousel-arrow.prev { left: 14px; }
+      .carousel-arrow.next { right: 14px; }
     }
   </style>
 </head>
@@ -1161,16 +977,17 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a data-page="home" href="#" target="_top" data-i18n="nav_home">Início</a></li>
+        <li><a data-page="home" class="active" href="#" target="_top" data-i18n="nav_home">Início</a></li>
         <li><a data-page="about" href="#" target="_top" data-i18n="nav_about">Sobre Nós</a></li>
         <li><a data-page="natgeo" href="#" target="_top" data-i18n="nav_natgeo">Nat Geo Learning</a></li>
         <li><a data-page="programs" href="#" target="_top" data-i18n="nav_programs">Programas</a></li>
         <li><a data-page="google" href="#" target="_top" data-i18n="nav_google">Google School</a></li>
         <li><a data-page="contact" href="#" target="_top" data-i18n="nav_contact">Contato</a></li>
-        <li><a data-page="placement" class="nav-cta active" href="#" target="_top" data-i18n="nav_placement">Teste de Nível</a></li>
+        <li><a data-page="placement" class="nav-cta" href="#" target="_top" data-i18n="nav_placement">Teste de Nível</a></li>
       </ul>
 
       <div class="header-right">
+        <!-- Language Switcher (SVG Flags) -->
         <div class="lang-switcher" role="group" aria-label="Language selector">
           <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">
             <svg class="flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
@@ -1207,204 +1024,200 @@
     </div>
   </header>
 
-  <main>
-    <!-- ================= PHASE 1: LANDING COVER ================= -->
-    <div class="cover-wrapper" id="coverWrapper">
-      <section class="hero-placement">
-        <div class="hero-inner">
-          <span class="hero-kicker" data-i18n="hero_kicker">Avaliação Gratuita • Níveis A1 ao C2</span>
-          <h1 data-i18n="hero_title">Descubra o seu nível de inglês</h1>
-          <p data-i18n="hero_subtitle">
-            Faça o nosso Written &amp; Listening Placement Test gratuito e receba um ponto de partida preciso para o seu plano de estudos 100% individualizado.
-          </p>
-        </div>
-      </section>
-
-      <section class="cover-card-section">
-        <div class="cover-card">
-          <div class="cover-card-head">
-            <h2 data-i18n="cover_title">Written &amp; Listening Placement Test</h2>
-            <p data-i18n="cover_desc">
-              São 30 questões rápidas de múltipla escolha que avaliam gramática, vocabulário, interpretação visual e compreensão auditiva para desenharmos o curso ideal para você.
-            </p>
-          </div>
-
-          <div class="how-box">
-            <div class="how-title" data-i18n="how_title">Como funciona:</div>
-            <ul class="how-grid">
-              <li class="how-item">
-                <span class="how-icon">⏱️</span>
-                <span data-i18n="how_1">Duração média: 10 a 15 minutos</span>
-              </li>
-              <li class="how-item">
-                <span class="how-icon">📊</span>
-                <span data-i18n="how_2">Formato: 3 seções progressivas (A1–A2, B1–B2 e C1–C2)</span>
-              </li>
-              <li class="how-item">
-                <span class="how-icon">🎧</span>
-                <span data-i18n="how_3">Inclui questões com imagens ampliáveis e áudios curtos</span>
-              </li>
-              <li class="how-item">
-                <span class="how-icon">💡</span>
-                <span data-i18n="how_4">Dica: se não souber uma questão, basta clicar em Avançar para deixar em branco</span>
-              </li>
-            </ul>
-          </div>
-
-          <button type="button" class="cover-cta-btn" onclick="openTestWorkspace()" data-i18n="cover_cta">
-            Iniciar Teste de Nível &gt;&gt;&gt;
-          </button>
-        </div>
-      </section>
+  <!-- ================= HERO BANNER ================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-dot"></span>
+        <span data-i18n="hero_badge">100% Online e Ao Vivo</span>
+      </div>
+      <h1 data-i18n="hero_title">Welcome to UP TOP English</h1>
+      <p data-i18n="hero_subtitle">
+        Inglês personalizado para viajantes, profissionais e sonhadores — Powered by National Geographic Learning &amp; Google for Education.
+      </p>
     </div>
+  </section>
 
-    <!-- ================= PHASE 2: INTERACTIVE PLACEMENT TEST ================= -->
-    <section class="test-workspace" id="testWorkspace">
-      <div class="test-shell">
-        <div class="test-header">
-          <div class="test-brand">
-            <span class="brand-pill" translate="no">UP TOP</span>
-            <div>
-              <div class="test-header-title" id="uiHeaderTitle">Teste de Nivelamento Escrito e Auditivo</div>
-              <div class="test-header-sub" id="uiHeaderSub">30 Questões • Níveis A1 ao C2</div>
-            </div>
-          </div>
+  <!-- ================= SECTION 1: INTRO / VALUE PROP ================= -->
+  <section class="section-intro">
+    <div class="container split-grid">
+      <div class="intro-text">
+        <h2 data-i18n="intro_title">Uma jornada de estudos tão única quanto você.</h2>
+        <p data-i18n="intro_desc">
+          Aulas 100% ao vivo para quem quer viajar, crescer na carreira ou conquistar o mundo.
+        </p>
+
+        <div class="pillars-row">
+          <div class="pillar-chip"><span class="icon">✦</span> <span data-i18n="chip_1">Ensino 100% VIP</span></div>
+          <div class="pillar-chip"><span class="icon">✦</span> <span data-i18n="chip_2">Foco em Conversação</span></div>
+          <div class="pillar-chip"><span class="icon">✦</span> <span data-i18n="chip_3">Horários Flexíveis</span></div>
         </div>
 
-        <div class="progress-wrap" id="progressHeader" style="display:none;">
-          <div class="progress-meta">
-            <span id="sectionTitle">Seção 1 • Níveis A1 – A2</span>
-            <span id="questionCounter">Questão 1 de 30</span>
-          </div>
-          <div class="bars-grid">
-            <div class="bar-col">
-              <div class="bar-label" id="lblSec1"><span translate="no">A1–A2</span><span id="cntSec1">1/10</span></div>
-              <div class="bar-track"><div class="bar-fill" id="fillSec1"></div></div>
-            </div>
-            <div class="bar-col">
-              <div class="bar-label" id="lblSec2"><span translate="no">B1–B2</span><span id="cntSec2">0/10</span></div>
-              <div class="bar-track"><div class="bar-fill" id="fillSec2"></div></div>
-            </div>
-            <div class="bar-col">
-              <div class="bar-label" id="lblSec3"><span translate="no">C1–C2</span><span id="cntSec3">0/10</span></div>
-              <div class="bar-track"><div class="bar-fill" id="fillSec3"></div></div>
-            </div>
-          </div>
-        </div>
+        <a data-page="about" href="#" target="_top" class="btn-action btn-outline-dark" data-i18n="intro_cta">
+          Conheça os professores e o método &gt;&gt;&gt;
+        </a>
+      </div>
 
-        <!-- SCREEN 1: STUDENT INFO -->
-        <div class="screen active" id="screenIntro">
-          <div class="intro-box" id="uiIntroBox"></div>
+      <div class="intro-visual">
+        <img
+          src="https://uptopenglish.github.io/website/homem-mala.png"
+          alt="UP TOP English Travel and Career"
+        />
+      </div>
+    </div>
+  </section>
 
-          <div class="form-grid">
-            <div class="input-group">
-              <label for="stuName" id="uiLblName">Nome completo *</label>
-              <input type="text" id="stuName" placeholder="Ex: Maria Clara Souza" autocomplete="name" required>
-            </div>
-            <div class="input-group">
-              <label for="stuEmail" id="uiLblEmail">E-mail *</label>
-              <input type="email" id="stuEmail" placeholder="Ex: mariaclara@email.com" autocomplete="email" required>
-            </div>
-            <div class="input-group">
-              <label for="stuPhone" id="uiLblPhone">Telefone / WhatsApp *</label>
-              <input type="tel" id="stuPhone" placeholder="Ex: +55 21 99999-9999" autocomplete="tel" required>
-            </div>
-          </div>
+  <!-- ================= SECTION 2: NATGEO MATERIALS ================= -->
+  <section class="section section-natgeo">
+    <div class="container split-grid reverse">
+      <div class="natgeo-visual">
+        <img
+          src="https://uptopenglish.github.io/website/natgeo-roda.png"
+          alt="National Geographic Learning Ecosystem"
+          loading="lazy"
+        />
+      </div>
 
-          <div class="error-msg" id="introError"></div>
+      <div class="natgeo-content">
+        <span class="section-tag tag-on-yellow">National Geographic Learning</span>
+        <h2 data-i18n="natgeo_title">Materiais NatGeo</h2>
+        <p data-i18n="natgeo_desc">
+          Aprenda com o mundo! Utilizamos os conteúdos autênticos e histórias reais da National Geographic para tornar o seu inglês mais vivo, cultural e conectado à realidade.
+        </p>
 
-          <div class="nav-footer">
-            <button type="button" class="btn btn-secondary" id="uiBtnBackCover" onclick="backToCover()">← Voltar</button>
-            <button type="button" class="btn btn-yellow" id="uiBtnStart" onclick="startTest()">Iniciar Teste de Nível →</button>
-          </div>
-        </div>
-
-        <!-- SCREEN 2: 30 QUESTIONS -->
-        <div class="screen" id="screenQuiz">
-          <div class="q-card" id="questionCard">
-            <div class="q-top-badges">
-              <span class="q-badge badge-standard" id="qTypeBadge">📝 Gramática e Vocabulário</span>
-              <span class="q-level-tag" id="qLevelTag">Nível A1</span>
-            </div>
-
-            <!-- Visual Container (Lilac) -->
-            <div class="media-image-wrap" id="mediaImageBox" style="display:none;">
-              <img id="qImageEl" src="" alt="Question visual reference" onclick="openZoom(this.src)">
-              <span class="zoom-hint" id="uiZoomHint">🔍 Toque ou clique na imagem para ampliar</span>
-            </div>
-
-            <!-- Audio Container (Yellow) -->
-            <div class="media-audio-wrap" id="mediaAudioBox" style="display:none;">
-              <div class="audio-rule-notice">
-                <span>⚠️</span>
-                <span id="uiAudioNotice"></span>
-              </div>
-              <div class="player-row">
-                <button type="button" class="play-btn" id="audioPlayBtn" onclick="toggleAudio()">▶ Ouvir Áudio</button>
-                <div class="audio-progress-box">
-                  <div class="audio-bar-bg"><div class="audio-bar-fill" id="audioBarFill"></div></div>
-                  <div class="audio-status-line">
-                    <span id="audioTimeLabel" style="color:var(--text-muted);">0:00 / 0:00</span>
-                    <span id="audioPlayCountLabel" class="play-counter-ok">Reproduções: 0 / 2 (Grátis)</span>
-                  </div>
-                </div>
-              </div>
-              <audio id="htmlAudioPlayer" preload="metadata"></audio>
-            </div>
-
-            <!-- Question & Options strictly in English (protected against browser auto-translate) -->
-            <div class="q-prompt notranslate" id="qPromptText" translate="no"></div>
-            <div class="options-list notranslate" id="qOptionsList" translate="no"></div>
-          </div>
-
-          <div class="nav-footer">
-            <button type="button" class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()">← Anterior</button>
-            <button type="button" class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Próxima →</button>
-          </div>
-        </div>
-
-        <!-- SCREEN 3: SUBMISSION COMPLETE -->
-        <div class="screen" id="screenDone">
-          <div class="done-box">
-            <div class="done-icon">🎉</div>
-            <h2 id="uiDoneTitle" style="color:var(--navy); margin-bottom:8px;">Teste de Nivelamento Enviado!</h2>
-            <p id="uiDoneMsg" style="color:var(--text-muted); font-size:14.5px; max-width:520px; margin:0 auto;"></p>
-
-            <div class="summary-pill-box">
-              <div id="uiDoneSummaryTitle" style="font-weight:800; color:var(--navy); margin-bottom:6px;">🎧 Resumo de Reproduções de Áudio:</div>
-              <div id="doneAudioSummary" style="color:var(--text-main); line-height:1.6;"></div>
-            </div>
-
-            <div class="done-actions">
-              <a data-page="contact" href="#" target="_top" class="done-link-btn gold" data-i18n="done_cta_contact">Solicitar contato →</a>
-              <a data-page="programs" href="#" target="_top" class="done-link-btn navy" data-i18n="done_cta_programs">Ver programas de estudo</a>
-            </div>
-          </div>
+        <div class="btn-stack">
+          <a data-page="natgeo" href="#" target="_top" class="btn-action btn-white-surface" data-i18n="natgeo_cta_1">
+            Saiba mais &gt;&gt;&gt;
+          </a>
+          <a data-page="programs" href="#" target="_top" class="btn-action btn-white-surface" data-i18n="natgeo_cta_2">
+            Conheça os nossos programas &gt;&gt;&gt;
+          </a>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- Image Zoom Modal -->
-  <div class="modal-overlay" id="zoomModal" onclick="closeZoom()">
-    <img id="zoomImg" src="" alt="Enlarged view">
-  </div>
+  <!-- ================= SECTION 3: GOOGLE ECOSYSTEM ================= -->
+  <section class="section section-google">
+    <div class="container split-grid">
+      <div class="google-content">
+        <span class="section-tag tag-on-navy">Google for Education</span>
+        <h2 data-i18n="google_title">Ecossistema Google</h2>
+        <p data-i18n-html="google_desc">
+          Estude com fluidez e organização! Utilizamos a infraestrutura do <strong>Google Workspace for Education</strong> para oferecer um ambiente seguro, estável e sem complicações.
+        </p>
 
-  <!-- Hidden Form for Silent Submission to Google Forms -->
-  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-  <form
-    id="gForm"
-    action="https://docs.google.com/forms/d/e/1FAIpQLSf4A0JFaWrpMcMhOyWeUfzTIjf5vpTeoLV5C7MFdXRMQR7dTg/formResponse"
-    method="POST"
-    target="hidden_iframe"
-    accept-charset="UTF-8"
-    style="display:none;"
-  >
-    <input type="hidden" name="emailAddress" id="gf_email">
-    <input type="hidden" name="entry.245887037" id="gf_name">
-    <input type="hidden" name="entry.782194799" id="gf_phone">
-    <div id="gf_answers_container"></div>
-  </form>
+        <a data-page="google" href="#" target="_top" class="btn-action btn-on-navy" data-i18n="google_cta">
+          Conheça a sala de aula virtual &gt;&gt;&gt;
+        </a>
+      </div>
+
+      <div class="google-visual">
+        <img
+          src="https://uptopenglish.github.io/website/google-atomo.png"
+          alt="Google Workspace for Education Ecosystem"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: TESTIMONIALS & FINAL CTA ================= -->
+  <section class="section-reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <h2 data-i18n="reviews_heading">O que nossos alunos dizem</h2>
+      </div>
+
+      <!-- Testimonial Carousel -->
+      <div class="carousel-card" id="carouselBox">
+        <div class="carousel-topbar">
+          <div class="verified-badge">
+            <svg width="15" height="15" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span data-i18n="reviews_badge">Avaliações verificadas no Google</span>
+          </div>
+
+          <button type="button" class="pause-btn" id="pauseBtn" onclick="toggleCarouselPause()">
+            ⏸ Pausar
+          </button>
+        </div>
+
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+
+        <div class="review-slide" id="reviewSlide">
+          <p class="review-quote" id="reviewQuote"></p>
+          <div class="review-author" id="reviewAuthor"></div>
+          <div class="review-role" id="reviewRole"></div>
+        </div>
+
+        <button type="button" class="carousel-arrow prev" onclick="manualSlide(-1)" aria-label="Previous review">&#10094;</button>
+        <button type="button" class="carousel-arrow next" onclick="manualSlide(1)" aria-label="Next review">&#10095;</button>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+
+      <!-- Final Action Buttons + Social Links -->
+      <div class="bottom-cta-wrap">
+        <div class="bottom-cta-buttons">
+          <a data-page="contact" href="#" target="_top" class="btn-action btn-white-surface" data-i18n="final_cta_contact">
+            Solicitar contato &gt;&gt;&gt;
+          </a>
+          <a data-page="placement" href="#" target="_top" class="btn-action btn-white-surface" data-i18n="final_cta_test">
+            Fazer teste de nível &gt;&gt;&gt;
+          </a>
+        </div>
+
+        <div class="social-cluster">
+          <!-- WhatsApp -->
+          <a
+            class="social-link social-whatsapp"
+            href="https://wa.me/5521985727969"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.39z"/>
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            class="social-link social-linkedin"
+            href="https://www.linkedin.com/in/teacherjack"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            class="social-link social-instagram"
+            href="https://www.instagram.com/uptop.english"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
@@ -1427,7 +1240,10 @@
   <!-- ================= JAVASCRIPT ================= -->
   <script>
     /* =========================================================================
-       1. CONFIGURAÇÃO GLOBAL DE LINKS E MÍDIAS
+       1. CONFIGURAÇÃO DE LINKS DO SITE
+       Enquanto estiver a testar na cópia do Google Sites, troque BASE_SITE_URL
+       pelo endereço publicado da cópia (ex.: "https://sites.google.com/view/sua-copia").
+       Quando publicar no oficial, deixe "https://www.uptopenglish.com".
        ========================================================================= */
     const BASE_SITE_URL = "https://www.uptopenglish.com";
 
@@ -1439,14 +1255,11 @@
       google: "/google-school",
       contact: "/contact",
       placement: "/placement-test",
-teachers: "https://teachershub.uptopenglish.com"
+      teachers: "https://sites.google.com/uptopenglish.com/teachers-hub"
     };
 
-    const MEDIA_BASE = "https://uptopenglish.github.io/UPTOP-PLACEMENT/";
-
     /* =========================================================================
-       2. DICIONÁRIO MULTILÍNGUE UNIFICADO (EN | PT-BR | ES-ES)
-       (Apenas interface externa — questões e opções permanecem em inglês)
+       2. DICIONÁRIO MULTILÍNGUE (EN | PT-BR | ES-ES)
        ========================================================================= */
     const I18N = {
       en: {
@@ -1458,65 +1271,61 @@ teachers: "https://teachershub.uptopenglish.com"
         nav_google: "Google School",
         nav_contact: "Contact",
         nav_placement: "Placement Test",
+        hero_badge: "100% Online & Live Classes",
+        hero_title: "Welcome to UP TOP English",
+        hero_subtitle: "Personalized live English for travelers, professionals, and dreamers — Powered by National Geographic Learning & Google for Education.",
+        intro_title: "A learning journey as unique as you are.",
+        intro_desc: "100% live classes for those who want to travel, grow in their career, or conquer the world.",
+        chip_1: "100% 1-on-1 VIP Classes",
+        chip_2: "Speaking-First Approach",
+        chip_3: "Flexible Schedule",
+        intro_cta: "Meet the teachers & our method >>>",
+        natgeo_title: "NatGeo Materials",
+        natgeo_desc: "Learn with the world! We use authentic content and real-world stories from National Geographic to make your English livelier, culturally rich, and connected to reality.",
+        natgeo_cta_1: "Learn more >>>",
+        natgeo_cta_2: "Explore our study programs >>>",
+        google_title: "Google Ecosystem",
+        google_desc: "Study smoothly and stay organized! We use the <strong>Google Workspace for Education</strong> infrastructure to deliver a secure, stable, and hassle-free environment.",
+        google_cta: "Explore our virtual classroom >>>",
+        reviews_heading: "What our students say",
+        reviews_badge: "Verified Google Reviews",
+        btn_pause: "⏸ Pause",
+        btn_resume: "▶ Resume",
+        final_cta_contact: "Request contact >>>",
+        final_cta_test: "Take placement test >>>",
         footer_rights: "All rights reserved",
-
-        hero_kicker: "Free Assessment • Levels A1 to C2",
-        hero_title: "Discover your English level",
-        hero_subtitle: "Take our free Written & Listening Placement Test and get an accurate starting point for your 100% personalized study plan.",
-        cover_title: "Written & Listening Placement Test",
-        cover_desc: "30 quick multiple-choice questions covering grammar, vocabulary, visual interpretation, and listening comprehension so we can design the ideal course for you.",
-        how_title: "How it works:",
-        how_1: "Average duration: 10 to 15 minutes",
-        how_2: "Format: 3 progressive sections (A1–A2, B1–B2, and C1–C2)",
-        how_3: "Includes zoomable visual questions and short audio tracks",
-        how_4: "Tip: if you are unsure about a question, simply click Next to leave it blank",
-        cover_cta: "Start Placement Test >>>",
-
-        headerTitle: "Written & Listening Placement Test",
-        headerSub: "30 Questions • Levels A1 to C2",
-        secNames: {
-          1: "Section 1 • Levels A1 – A2",
-          2: "Section 2 • Levels B1 – B2",
-          3: "Section 3 • Levels C1 – C2"
-        },
-        questionCounter: (q) => `Question ${q} of 30`,
-        introHtml: `<strong>Welcome to UP TOP English!</strong><br>This assessment has <strong>30 questions</strong> divided into three progressive stages (A1–A2, B1–B2, and C1–C2), covering grammar, visual interpretation, and listening comprehension. If you are unsure about a question, you may leave it blank and move on.`,
-        lblName: "Full name *",
-        phName: "e.g., Maria Clara Souza",
-        lblEmail: "E-mail *",
-        phEmail: "e.g., mariaclara@email.com",
-        lblPhone: "Phone number / WhatsApp *",
-        phPhone: "e.g., +1 555 234-5678",
-        introError: "Please fill in your full name, a valid e-mail, and your WhatsApp number to begin.",
-        btnBackCover: "← Back",
-        btnStart: "Start Placement Test →",
-        badgeStandard: "📝 Grammar & Vocabulary",
-        badgeImage: "🖼️ Visual Comprehension Question",
-        badgeAudio: "🎧 Listening Comprehension Question",
-        levelTag: (lvl) => `Level ${lvl}`,
-        zoomHint: "🔍 Tap or click image to zoom",
-        audioNoticeHtml: `Up to <strong>2 free plays</strong> with no penalty; <strong>-10%</strong> from this question's score per extra play.`,
-        audioBtn: {
-          play: "▶ Play Audio",
-          pause: "⏸ Pause",
-          resume: "▶ Resume",
-          replay: "↻ Replay Audio"
-        },
-        playsFree: (c) => `Plays: ${c} / 2 (Free)`,
-        playsLastFree: "Plays: 2 / 2 (Last free play)",
-        playsPenalty: (c, pen) => `Plays: ${c} (-${pen}% score penalty)`,
-        btnPrev: "← Previous",
-        btnNext: "Next →",
-        btnFinish: "Finish & Submit Test ✓",
-        leaveConfirm: "Your placement test is in progress. If you leave this page now, your answers will not be submitted. Leave anyway?",
-        doneTitle: "Placement Test Submitted!",
-        doneMsgParts: ["Thank you, ", "! Your written and listening responses have been recorded for your UP TOP teacher."],
-        doneSummaryTitle: "🎧 Listening Plays Summary:",
-        summaryItem: (n, p, extra) => extra > 0
-          ? `Q${n}: ${p} plays (-${extra * 10}%)`
-          : `Q${n}: ${p} play${p === 1 ? "" : "s"}`,
-        done_cta_contact: "Request contact →",
-        done_cta_programs: "Explore study programs"
+        reviews: [
+          {
+            quote: "\"An extremely dedicated teacher with unmatched technical expertise—and above all, genuine human care for every student. He structures each class dynamically to meet both everyday communication needs and broader professional demands. Impeccable is the word that best describes him!\"",
+            author: "Luanda Collange",
+            role: "UP TOP English Student"
+          },
+          {
+            quote: "\"Jack is an incredible teacher! After years of trying to learn English, it was the first time I truly felt I unlocked the language. His methodology made learning much lighter, enjoyable, and above all, achievable for me. Today I feel much more confident using English at work, which has helped my career immensely!\"",
+            author: "Carina Cassano",
+            role: "UP TOP English Student"
+          },
+          {
+            quote: "\"Jack is an exceptional teacher with a great dynamic that makes classes light, fun, and productive at the same time. He is very patient with questions and always finds new ways to make learning engaging. I have attended other English schools, but I achieved my best performance with Jack.\"",
+            author: "Laura Soeiro",
+            role: "UP TOP English Student"
+          },
+          {
+            quote: "\"For two years, I had the privilege of studying with Jack. Beyond regular English classes, we did highly targeted work for my profession. I am an ophthalmologist and faced one of the biggest challenges of my career: delivering a lecture in English in the United States at one of the top congresses in my field. Looking back, I am sure none of that would have been possible without Jack. If you have the chance to study at UP TOP English, do it!\"",
+            author: "Hugo Tardin Fragoso Borges",
+            role: "Ophthalmologist • UP TOP English Student"
+          },
+          {
+            quote: "\"We are deeply grateful to Jack! His professionalism, teaching skill, fluency, and genuine care for students are his trademarks. The learning materials are top-quality. Learning English online with excellence means UP TOP ENGLISH!\"",
+            author: "Glaucio Soeiro",
+            role: "UP TOP English Student"
+          },
+          {
+            quote: "\"I had the opportunity to take individualized, personalized classes, which helped me tremendously considering how much I used to struggle with English. Classes moved at my own pace and fit seamlessly into my routine!\"",
+            author: "Máira Araujo",
+            role: "UP TOP English Student"
+          }
+        ]
       },
 
       pt: {
@@ -1528,65 +1337,61 @@ teachers: "https://teachershub.uptopenglish.com"
         nav_google: "Google School",
         nav_contact: "Contato",
         nav_placement: "Teste de Nível",
+        hero_badge: "100% Online e Ao Vivo",
+        hero_title: "Bem-vindo à UP TOP English",
+        hero_subtitle: "Inglês personalizado para viajantes, profissionais e sonhadores — Powered by National Geographic Learning & Google for Education.",
+        intro_title: "Uma jornada de estudos tão única quanto você.",
+        intro_desc: "Aulas 100% ao vivo para quem quer viajar, crescer na carreira ou conquistar o mundo.",
+        chip_1: "Ensino 100% VIP",
+        chip_2: "Foco em Conversação",
+        chip_3: "Horários Flexíveis",
+        intro_cta: "Conheça os professores e o método >>>",
+        natgeo_title: "Materiais NatGeo",
+        natgeo_desc: "Aprenda com o mundo! Utilizamos os conteúdos autênticos e histórias reais da National Geographic para tornar o seu inglês mais vivo, cultural e conectado à realidade.",
+        natgeo_cta_1: "Saiba mais >>>",
+        natgeo_cta_2: "Conheça os nossos programas >>>",
+        google_title: "Ecossistema Google",
+        google_desc: "Estude com fluidez e organização! Utilizamos a infraestrutura do <strong>Google Workspace for Education</strong> para oferecer um ambiente seguro, estável e sem complicações.",
+        google_cta: "Conheça a sala de aula virtual >>>",
+        reviews_heading: "O que nossos alunos dizem",
+        reviews_badge: "Avaliações verificadas no Google",
+        btn_pause: "⏸ Pausar",
+        btn_resume: "▶ Continuar",
+        final_cta_contact: "Solicitar contato >>>",
+        final_cta_test: "Fazer teste de nível >>>",
         footer_rights: "Todos os direitos reservados",
-
-        hero_kicker: "Avaliação Gratuita • Níveis A1 ao C2",
-        hero_title: "Descubra o seu nível de inglês",
-        hero_subtitle: "Faça o nosso Written & Listening Placement Test gratuito e receba um ponto de partida preciso para o seu plano de estudos 100% individualizado.",
-        cover_title: "Written & Listening Placement Test",
-        cover_desc: "São 30 questões rápidas de múltipla escolha que avaliam gramática, vocabulário, interpretação visual e compreensão auditiva para desenharmos o curso ideal para você.",
-        how_title: "Como funciona:",
-        how_1: "Duração média: 10 a 15 minutos",
-        how_2: "Formato: 3 seções progressivas (A1–A2, B1–B2 e C1–C2)",
-        how_3: "Inclui questões com imagens ampliáveis e áudios curtos",
-        how_4: "Dica: se não souber uma questão, basta clicar em Avançar para deixar em branco",
-        cover_cta: "Iniciar Teste de Nível >>>",
-
-        headerTitle: "Teste de Nivelamento Escrito e Auditivo",
-        headerSub: "30 Questões • Níveis A1 ao C2",
-        secNames: {
-          1: "Seção 1 • Níveis A1 – A2",
-          2: "Seção 2 • Níveis B1 – B2",
-          3: "Seção 3 • Níveis C1 – C2"
-        },
-        questionCounter: (q) => `Questão ${q} de 30`,
-        introHtml: `<strong>Bem-vindo(a) à UP TOP English!</strong><br>Esta avaliação possui <strong>30 questões</strong> divididas em três etapas progressivas (A1–A2, B1–B2 e C1–C2), abrangendo gramática, interpretação visual e compreensão auditiva. Se não tiver certeza sobre alguma questão, você pode deixá-la em branco e avançar.`,
-        lblName: "Nome completo *",
-        phName: "Ex: Maria Clara Souza",
-        lblEmail: "E-mail *",
-        phEmail: "Ex: mariaclara@email.com",
-        lblPhone: "Telefone / WhatsApp *",
-        phPhone: "Ex: +55 21 99999-9999",
-        introError: "Por favor, preencha seu nome completo, um e-mail válido e seu número de WhatsApp para começar.",
-        btnBackCover: "← Voltar",
-        btnStart: "Iniciar Teste de Nível →",
-        badgeStandard: "📝 Gramática e Vocabulário",
-        badgeImage: "🖼️ Questão de Compreensão Visual",
-        badgeAudio: "🎧 Questão de Compreensão Auditiva",
-        levelTag: (lvl) => `Nível ${lvl}`,
-        zoomHint: "🔍 Toque ou clique na imagem para ampliar",
-        audioNoticeHtml: `Até <strong>2 reproduções gratuitas</strong> sem penalidade; <strong>-10%</strong> na pontuação desta questão por reprodução extra.`,
-        audioBtn: {
-          play: "▶ Ouvir Áudio",
-          pause: "⏸ Pausar",
-          resume: "▶ Continuar",
-          replay: "↻ Ouvir Novamente"
-        },
-        playsFree: (c) => `Reproduções: ${c} / 2 (Grátis)`,
-        playsLastFree: "Reproduções: 2 / 2 (Última gratuita)",
-        playsPenalty: (c, pen) => `Reproduções: ${c} (-${pen}% de penalidade)`,
-        btnPrev: "← Anterior",
-        btnNext: "Próxima →",
-        btnFinish: "Finalizar e Enviar Teste ✓",
-        leaveConfirm: "Seu teste de nível está em andamento. Se sair desta página agora, suas respostas não serão enviadas. Deseja sair mesmo assim?",
-        doneTitle: "Teste de Nivelamento Enviado!",
-        doneMsgParts: ["Obrigado(a), ", "! Suas respostas escritas e auditivas foram registradas para o seu professor da UP TOP."],
-        doneSummaryTitle: "🎧 Resumo de Reproduções de Áudio:",
-        summaryItem: (n, p, extra) => extra > 0
-          ? `Q${n}: ${p} reproduções (-${extra * 10}%)`
-          : `Q${n}: ${p} ${p === 1 ? "reprodução" : "reproduções"}`,
-        done_cta_contact: "Solicitar contato →",
-        done_cta_programs: "Ver programas de estudo"
+        reviews: [
+          {
+            quote: "\"Professor extremamente dedicado, com capacidade ímpar nos aspectos técnicos, mas, principalmente, nos aspectos humanos e no cuidado com cada aluno. É capaz de organizar as aulas com a dinâmica necessária para atender tanto às necessidades do dia a dia quanto às demandas profissionais mais amplas. Impecável é a palavra que melhor o descreve!\"",
+            author: "Luanda Collange",
+            role: "Aluna UP TOP English"
+          },
+          {
+            quote: "\"O Jack é um professor incrível! Depois de anos tentando aprender inglês, foi a primeira vez que senti que realmente consegui destravar o idioma. A metodologia dele tornou o aprendizado muito mais leve, prazeroso e, principalmente, possível para mim. Hoje me sinto muito mais segura para usar o inglês, inclusive no ambiente profissional, e isso tem me ajudado bastante na minha carreira!\"",
+            author: "Carina Cassano",
+            role: "Aluna UP TOP English"
+          },
+          {
+            quote: "\"Jack é um professor excepcional, ele tem uma dinâmica muito boa que faz as aulas serem leves, divertidas e, ao mesmo tempo, produtivas. Tem muita paciência para tirar dúvidas e sempre busca maneiras diferentes de tornar o aprendizado mais interessante. Já frequentei outras escolas de inglês, mas encontrei meu melhor desempenho nas aulas com Jack.\"",
+            author: "Laura Soeiro",
+            role: "Aluna UP TOP English"
+          },
+          {
+            quote: "\"Durante dois anos, tive o privilégio de ser aluno do Jack. Além das aulas regulares de inglês, também fiz um trabalho muito direcionado à minha profissão. Sou médico oftalmologista e enfrentei um dos maiores desafios da minha carreira: apresentar uma palestra em inglês nos Estados Unidos, durante um dos congressos mais importantes da minha área. Olhando para trás, tenho certeza de que nada disso teria sido possível sem o Jack. Se você tiver a oportunidade de estudar no UP TOP English com o Jack, estude!\"",
+            author: "Hugo Tardin Fragoso Borges",
+            role: "Médico Oftalmologista • Aluno UP TOP English"
+          },
+          {
+            quote: "\"Temos uma gratidão enorme pelo Jack! Seu profissionalismo, sua didática, sua fluidez e o seu cuidado com os alunos são marcas registradas. O material didático utilizado é de qualidade superior. Aprender inglês à distância, com qualidade, é com UP TOP ENGLISH!\"",
+            author: "Glaucio Soeiro",
+            role: "Aluno UP TOP English"
+          },
+          {
+            quote: "\"Eu tive a oportunidade de ter aulas individuais e personalizadas, isso ajudou muito, considerando que eu tenho muita dificuldade em aprender inglês. As aulas foram no meu tempo e consegui adaptar com minha rotina!\"",
+            author: "Máira Araujo",
+            role: "Aluna UP TOP English"
+          }
+        ]
       },
 
       es: {
@@ -1598,665 +1403,72 @@ teachers: "https://teachershub.uptopenglish.com"
         nav_google: "Google School",
         nav_contact: "Contacto",
         nav_placement: "Prueba de Nivel",
+        hero_badge: "100% Online y en Directo",
+        hero_title: "Bienvenido a UP TOP English",
+        hero_subtitle: "Inglés personalizado para viajeros, profesionales y soñadores — Powered by National Geographic Learning & Google for Education.",
+        intro_title: "Un viaje de aprendizaje tan único como tú.",
+        intro_desc: "Clases 100% en directo para quienes quieren viajar, crecer profesionalmente o conquistar el mundo.",
+        chip_1: "Clases 100% Individuales",
+        chip_2: "Enfoque Conversacional",
+        chip_3: "Horarios Flexibles",
+        intro_cta: "Conoce a los profesores y el método >>>",
+        natgeo_title: "Materiales NatGeo",
+        natgeo_desc: "¡Aprende con el mundo! Utilizamos contenidos auténticos e historias reales de National Geographic para hacer que tu inglés sea más vivo, cultural y conectado con la realidad.",
+        natgeo_cta_1: "Saber más >>>",
+        natgeo_cta_2: "Conoce nuestros programas >>>",
+        google_title: "Ecosistema Google",
+        google_desc: "¡Estudia con fluidez y organización! Utilizamos la infraestructura de <strong>Google Workspace for Education</strong> para ofrecer un entorno seguro, estable y sin complicaciones.",
+        google_cta: "Conoce el aula virtual >>>",
+        reviews_heading: "Lo que dicen nuestros alumnos",
+        reviews_badge: "Reseñas verificadas en Google",
+        btn_pause: "⏸ Pausar",
+        btn_resume: "▶ Reanudar",
+        final_cta_contact: "Solicitar contacto >>>",
+        final_cta_test: "Hacer prueba de nivel >>>",
         footer_rights: "Todos los derechos reservados",
-
-        hero_kicker: "Evaluación Gratuita • Niveles A1 a C2",
-        hero_title: "Descubre tu nivel de inglés",
-        hero_subtitle: "Realiza nuestro Written & Listening Placement Test gratuito y obtén un punto de partida preciso para tu plan de estudios 100% individualizado.",
-        cover_title: "Written & Listening Placement Test",
-        cover_desc: "30 preguntas rápidas de opción múltiple que evalúan gramática, vocabulario, interpretación visual y comprensión auditiva para diseñar el curso ideal para ti.",
-        how_title: "Cómo funciona:",
-        how_1: "Duración media: de 10 a 15 minutos",
-        how_2: "Formato: 3 secciones progresivas (A1–A2, B1–B2 y C1–C2)",
-        how_3: "Incluye preguntas con imágenes ampliables y audios cortos",
-        how_4: "Consejo: si no sabes una pregunta, pulsa Siguiente para dejarla en blanco",
-        cover_cta: "Comenzar Prueba de Nivel >>>",
-
-        headerTitle: "Prueba de Nivel Escrita y Auditiva",
-        headerSub: "30 Preguntas • Niveles A1 a C2",
-        secNames: {
-          1: "Sección 1 • Niveles A1 – A2",
-          2: "Sección 2 • Niveles B1 – B2",
-          3: "Sección 3 • Niveles C1 – C2"
-        },
-        questionCounter: (q) => `Pregunta ${q} de 30`,
-        introHtml: `<strong>¡Bienvenido/a a UP TOP English!</strong><br>Esta evaluación consta de <strong>30 preguntas</strong> divididas en tres etapas progresivas (A1–A2, B1–B2 y C1–C2), que abarcan gramática, interpretación visual y comprensión auditiva. Si tienes dudas en alguna pregunta, puedes dejarla en blanco y avanzar.`,
-        lblName: "Nombre y apellidos *",
-        phName: "Ej.: María Clara García",
-        lblEmail: "Correo electrónico *",
-        phEmail: "Ej.: mariaclara@email.com",
-        lblPhone: "Teléfono / WhatsApp *",
-        phPhone: "Ej.: +34 612 345 678",
-        introError: "Por favor, rellena tu nombre y apellidos, un correo electrónico válido y tu número de WhatsApp para empezar.",
-        btnBackCover: "← Volver",
-        btnStart: "Comenzar Prueba de Nivel →",
-        badgeStandard: "📝 Gramática y Vocabulario",
-        badgeImage: "🖼️ Pregunta de Comprensión Visual",
-        badgeAudio: "🎧 Pregunta de Comprensión Auditiva",
-        levelTag: (lvl) => `Nivel ${lvl}`,
-        zoomHint: "🔍 Toca o haz clic en la imagen para ampliar",
-        audioNoticeHtml: `Hasta <strong>2 reproducciones gratuitas</strong> sin penalización; <strong>-10%</strong> en la puntuación de esta pregunta por cada reproducción extra.`,
-        audioBtn: {
-          play: "▶ Escuchar Audio",
-          pause: "⏸ Pausar",
-          resume: "▶ Reanudar",
-          replay: "↻ Volver a Escuchar"
-        },
-        playsFree: (c) => `Reproducciones: ${c} / 2 (Gratis)`,
-        playsLastFree: "Reproducciones: 2 / 2 (Última gratuita)",
-        playsPenalty: (c, pen) => `Reproducciones: ${c} (-${pen}% de penalización)`,
-        btnPrev: "← Anterior",
-        btnNext: "Siguiente →",
-        btnFinish: "Finalizar y Enviar Prueba ✓",
-        leaveConfirm: "Tu prueba de nivel está en curso. Si sales de esta página ahora, tus respuestas no se enviarán. ¿Salir de todos modos?",
-        doneTitle: "¡Prueba de Nivel Enviada!",
-        doneMsgParts: ["¡Gracias, ", "! Tus respuestas escritas y auditivas se han registrado para tu profesor de UP TOP."],
-        doneSummaryTitle: "🎧 Resumen de Reproducciones de Audio:",
-        summaryItem: (n, p, extra) => extra > 0
-          ? `P${n}: ${p} reproducciones (-${extra * 10}%)`
-          : `P${n}: ${p} ${p === 1 ? "reproducción" : "reproducciones"}`,
-        done_cta_contact: "Solicitar contacto →",
-        done_cta_programs: "Ver programas de estudio"
+        reviews: [
+          {
+            quote: "\"Un profesor extremadamente dedicado, con una capacidad excepcional en lo técnico pero, sobre todo, en el trato humano y el cuidado de cada alumno. Organiza las clases con la dinámica necesaria para responder tanto al día a día como a las exigencias profesionales más amplias. ¡Impecable es la palabra que mejor lo describe!\"",
+            author: "Luanda Collange",
+            role: "Alumna de UP TOP English"
+          },
+          {
+            quote: "\"¡Jack es un profesor increíble! Después de años intentando aprender inglés, fue la primera vez que sentí que realmente lograba soltarme con el idioma. Su metodología hizo que el aprendizaje fuera mucho más ameno, agradable y posible para mí. Hoy me siento mucho más segura utilizando el inglés en el entorno profesional.\"",
+            author: "Carina Cassano",
+            role: "Alumna de UP TOP English"
+          },
+          {
+            quote: "\"Jack es un profesor excepcional; tiene una dinámica estupenda que hace que las clases sean amenas, divertidas y productivas al mismo tiempo. Tiene mucha paciencia para resolver dudas y siempre busca formas nuevas de hacer el aprendizaje interesante. Ya estuve en otras academias, pero logré mi mejor rendimiento con Jack.\"",
+            author: "Laura Soeiro",
+            role: "Alumna de UP TOP English"
+          },
+          {
+            quote: "\"Durante dos años tuve el privilegio de ser alumno de Jack. Además de las clases regulares, hicimos un trabajo muy enfocado en mi profesión. Soy médico oftalmólogo y afronté uno de los mayores retos de mi carrera: dar una ponencia en inglés en Estados Unidos, en uno de los congresos más importantes de mi especialidad. Nada de eso habría sido posible sin Jack. ¡Si tienes la oportunidad de estudiar en UP TOP English, hazlo!\"",
+            author: "Hugo Tardin Fragoso Borges",
+            role: "Médico Oftalmólogo • Alumno de UP TOP English"
+          },
+          {
+            quote: "\"¡Sentimos una enorme gratitud hacia Jack! Su profesionalidad, su didáctica, su fluidez y el cuidado por sus alumnos son su sello personal. El material didáctico utilizado es de calidad superior. ¡Aprender inglés a distancia con calidad es con UP TOP ENGLISH!\"",
+            author: "Glaucio Soeiro",
+            role: "Alumno de UP TOP English"
+          },
+          {
+            quote: "\"Tuve la oportunidad de recibir clases individuales y personalizadas, lo que me ayudó muchísimo teniendo en cuenta lo que me costaba el inglés. ¡Las clases fueron a mi ritmo y pude adaptarlas perfectamente a mi rutina!\"",
+            author: "Máira Araujo",
+            role: "Alumna de UP TOP English"
+          }
+        ]
       }
     };
 
     /* =========================================================================
-       3. BANCO DAS 30 QUESTÕES (ESTRITAMENTE EM INGLÊS + CODES ENTRY.)
+       3. ESTADO DE IDIOMA E NAVEGAÇÃO
        ========================================================================= */
-    const QUESTIONS = [
-      // SECTION 1: A1 - A2
-      {
-        num: 1, level: "A1", type: "standard",
-        entry: "entry.994284364",
-        text: "1. Mark usually _____ a cup of black coffee before he leaves for work at 7:30 AM.",
-        options: ["drinks", "drink", "is drinking", "drank"]
-      },
-      {
-        num: 2, level: "A1", type: "standard",
-        entry: "entry.1631869271",
-        text: "2. Excuse me, _____ this the boarding gate for the flight to Lisbon?",
-        options: ["is", "are", "do", "does"]
-      },
-      {
-        num: 3, level: "A1", type: "standard",
-        entry: "entry.613868672",
-        text: "3. Mount Fuji is an iconic volcano located _____ Japan.",
-        options: ["in", "on", "at", "to"]
-      },
-      {
-        num: 4, level: "A1", type: "image",
-        media: MEDIA_BASE + "q04.jpeg",
-        entry: "entry.1886603371",
-        text: "4. Look at the picture. Where is the backpack?",
-        options: [
-          "It is under the desk.",
-          "It is on the desk, next to the yellow mug.",
-          "It is behind the laptop screen.",
-          "It is between the notebook and the glasses."
-        ]
-      },
-      {
-        num: 5, level: "A1", type: "standard",
-        entry: "entry.2039429526",
-        text: "5. Last summer, we _____ a small car and drove along the coast of Italy.",
-        options: ["rented", "rent", "renting", "are renting"]
-      },
-      {
-        num: 6, level: "A2", type: "standard",
-        entry: "entry.2097567007",
-        text: "6. For most commuters, taking the subway is usually _____ than driving in heavy traffic.",
-        options: ["faster", "fast", "more fast", "fastest"]
-      },
-      {
-        num: 7, level: "A2", type: "image",
-        media: MEDIA_BASE + "q07.jpeg",
-        entry: "entry.995363657",
-        text: "7. Read the sign at the café entrance. Which sentence is TRUE?",
-        options: [
-          "You can use your laptop at the café on Saturday morning.",
-          "The café is closed on Sundays.",
-          "The café opens at 7:30 AM every day.",
-          "Customers cannot bring laptops on Friday afternoons."
-        ]
-      },
-      {
-        num: 8, level: "A2", type: "standard",
-        entry: "entry.248477392",
-        text: "8. Next month, Sarah and her husband _____ move into their new apartment.",
-        options: ["are going to", "go to", "going to", "goes to"]
-      },
-      {
-        num: 9, level: "A2", type: "standard",
-        entry: "entry.527144782",
-        text: "9. The Sahara is one of the _____ deserts on our planet.",
-        options: ["driest", "dry", "most dry", "drier"]
-      },
-      {
-        num: 10, level: "A2", type: "audio",
-        media: MEDIA_BASE + "q010.mp3",
-        entry: "entry.772158978",
-        text: "10. Listen to Sarah’s voice message. What time is their dinner reservation tonight?",
-        options: ["At 8:30 PM.", "At 7:00 PM.", "At 7:30 PM.", "At 8:00 PM."]
-      },
+    let currentLang = "en";
+    let currentSlide = 0;
+    let isPaused = false;
+    let slideTimer = null;
 
-      // SECTION 2: B1 - B2
-      {
-        num: 11, level: "B1", type: "standard",
-        entry: "entry.2025578652",
-        text: "11. If our connecting flight is delayed, the airline _____ our hotel accommodation automatically.",
-        options: ["will arrange", "arranges", "arranged", "would arrange"]
-      },
-      {
-        num: 12, level: "B1", type: "standard",
-        entry: "entry.2088485968",
-        text: "12. The historic ruins of Pompeii _____ by millions of travelers from around the world every year.",
-        options: ["are visited", "visit", "were visiting", "have visited"]
-      },
-      {
-        num: 13, level: "B1", type: "image",
-        media: MEDIA_BASE + "q13.jpeg",
-        entry: "entry.531797891",
-        text: "13. Look at the picture. What has just happened to the man?",
-        options: [
-          "He missed his flight because the boarding gate has already closed.",
-          "He has just checked in his luggage early.",
-          "His flight to London was canceled due to bad weather.",
-          "He is waiting for his baggage at the arrivals carousel."
-        ]
-      },
-      {
-        num: 14, level: "B1", type: "standard",
-        entry: "entry.1022586059",
-        text: "14. Dr. Miller _____ indigenous cultural traditions in the Andes for over ten years now.",
-        options: ["has been studying", "studies", "is studying", "studied"]
-      },
-      {
-        num: 15, level: "B1", type: "audio",
-        media: MEDIA_BASE + "q15.mp3",
-        entry: "entry.751901928",
-        text: "15. Listen to the conversation. What do they decide to do?",
-        options: [
-          "Postpone their departure until Saturday afternoon.",
-          "Cancel the trip and work all weekend.",
-          "Leave early in the morning before the rain starts.",
-          "Take the bus instead of driving."
-        ]
-      },
-      {
-        num: 16, level: "B2", type: "standard",
-        entry: "entry.1974531469",
-        text: "16. Kyoto, _____ is renowned for its historic wooden temples and gardens, was once the imperial capital.",
-        options: ["which", "that", "where", "who"]
-      },
-      {
-        num: 17, level: "B2", type: "image",
-        media: MEDIA_BASE + "q17.jpeg",
-        entry: "entry.1551748162",
-        text: "17. Look at the scene carefully. Which deduction best explains the situation?",
-        options: [
-          "Someone must have left the window open while it was raining.",
-          "It can't have rained  because the sky is clear now.",
-          "The homeowner should have mopped the floor before opening the curtains.",
-          "The water might leak from the ceiling air conditioner every afternoon."
-        ]
-      },
-      {
-        num: 18, level: "B2", type: "standard",
-        entry: "entry.919922325",
-        text: "18. Make sure you check the airline’s weight limits so you don’t have to pay fees for _____ baggage.",
-        options: ["excess", "spare", "surplus", "leftover"]
-      },
-      {
-        num: 19, level: "B2", type: "image",
-        media: MEDIA_BASE + "q19.jpeg",
-        entry: "entry.956178618",
-        text: "19. Look at the chart showing quarterly online sales. Which statement accurately describes the data?",
-        options: [
-          "After surging in Q2 and leveling off in Q3, sales experienced a sharp drop in Q4.",
-          "Sales rose steadily throughout all four quarters of the year.",
-          "Online revenue hit its peak in Q4 following a slight dip in Q3.",
-          "Sales fluctuated wildly between Q2 and Q3 before recovering at the end of the year."
-        ]
-      },
-      {
-        num: 20, level: "B2", type: "audio",
-        media: MEDIA_BASE + "q20.mp3",
-        entry: "entry.695138599",
-        text: "20. Listen to the team leader speaking. How does she feel about the four-day workweek trial now?",
-        options: [
-          "She was initially skeptical, but now sees clear productivity benefits despite minor scheduling challenges.",
-          "She believes it should be canceled because customer support deadlines are being missed.",
-          "She has always been enthusiastic about it and sees no drawbacks so far.",
-          "She thinks cross-department meetings have improved significantly since the trial began."
-        ]
-      },
-
-      // SECTION 3: C1 - C2
-      {
-        num: 21, level: "C1", type: "standard",
-        entry: "entry.1241907787",
-        text: "21. Seldom _____ such an awe-inspiring view of the northern lights illuminating the Arctic night sky.",
-        options: ["have we witnessed", "we have witnessed", "we witnessed", "had witnessed we"]
-      },
-      {
-        num: 22, level: "C1", type: "standard",
-        entry: "entry.1795769182",
-        text: "22. If she hadn't accepted that research fellowship abroad, she _____ as an environmental consultant today.",
-        options: ["wouldn't be working", "won't work", "wouldn't have worked", "hadn't worked"]
-      },
-      {
-        num: 23, level: "C1", type: "image",
-        media: MEDIA_BASE + "q23.jpeg",
-        entry: "entry.416716929",
-        text: "23. Look at the editorial illustration. Which comment best captures the visual irony depicted in the scene?",
-        options: [
-          "Despite sharing a physical space designed for genuine presence, the group remains absorbed in solitary digital detachment.",
-          "Public parks ought to invest in better digital infrastructure to attract younger demographics.",
-          "Outdoor leisure has gradually replaced virtual entertainment among urban commuters.",
-          "Modern friendships thrive primarily when mediated by shared outdoor activities."
-        ]
-      },
-      {
-        num: 24, level: "C1", type: "standard",
-        entry: "entry.1541450625",
-        text: "24. _____ by towering limestone cliffs on all sides, the secluded bay is accessible only by kayak.",
-        options: ["Flanked", "Having flanked", "To flank", "Flanking"]
-      },
-      {
-        num: 25, level: "C1", type: "audio",
-        media: MEDIA_BASE + "q25.mp3",
-        entry: "entry.2093903010",
-        text: "25. Listen to the exchange. What is the woman implying about Meridian’s proposal?",
-        options: [
-          "The low price may obscure serious operational risks that warrant scrutiny before committing.",
-          "They should approve the contract immediately to take advantage of the 20% discount.",
-          "Meridian has consistently outperformed competitors when handling large-scale data migration.",
-          "A three-year contract is preferable because it guarantees fixed pricing."
-        ]
-      },
-      {
-        num: 26, level: "C2", type: "standard",
-        entry: "entry.340247592",
-        text: "26. Relocating to a foreign city was intimidating at first, but after a few weeks she found her _____ and adapted to the lifestyle.",
-        options: ["feet", "pace", "grounds", "hands"]
-      },
-      {
-        num: 27, level: "C2", type: "image",
-        media: MEDIA_BASE + "q27.jpeg",
-        entry: "entry.505056872",
-        text: "27. Compare and contrast Images A and B. Which commentary most perceptively synthesizes both scenes?",
-        options: [
-          "Both images center on meticulous precision engineering, yet they juxtapose bespoke, tactile craftsmanship forged through individual mastery against automated, scalable efficiency where human expertise shifts from execution to supervision.",
-          "Whereas Image A romanticizes obsolete manual labor devoid of precision, Image B demonstrates that human oversight has become entirely redundant in manufacturing.",
-          "Image A and Image B illustrate identical production methodologies separated solely by aesthetic lighting and workplace ergonomics.",
-          "While Image B prioritizes artisanal uniqueness over output speed, Image A reflects the standardization typical of mass-market consumer goods."
-        ]
-      },
-      {
-        num: 28, level: "C2", type: "standard",
-        entry: "entry.1232048411",
-        text: "28. Urban developers were criticized after new construction projects began to _____ upon protected coastal reserves.",
-        options: ["encroach", "infringe", "breach", "trespass"]
-      },
-      {
-        num: 29, level: "C2", type: "audio",
-        media: MEDIA_BASE + "q29.mp3",
-        entry: "entry.449645238",
-        text: "29. Listen to the academic advising session. What core revision is Professor Reynolds urging the student to make?",
-        options: [
-          "Move beyond an exhaustive summary by critically positioning prior scholarship to justify his own research intervention.",
-          "Expand his bibliography to cover overlooked urban sociology studies from the past three decades.",
-          "Eliminate biased critiques so that rival theoretical frameworks receive impartial treatment.",
-          "Replace his qualitative fieldwork data with a more conventional literature inventory."
-        ]
-      },
-      {
-        num: 30, level: "C2", type: "audio",
-        media: MEDIA_BASE + "q30.mp3",
-        entry: "entry.689068399",
-        text: "30. Listen to the excerpt from a university lecture. According to the speaker, wherein lies the paradox of offering virtually unlimited options?",
-        options: [
-          "Expanding choice beyond a cognitive threshold induces paralysis, prompting individuals to fall back on suboptimal defaults instead of exercising agency.",
-          "Citizens tend to select high-risk alternatives rapidly rather than deliberating over complex trade-offs.",
-          "Policymakers deliberately restrict variety in order to discourage citizens from questioning the status quo.",
-          "Modest levels of variety consistently reduce personal autonomy compared to unrestricted choice architectures."
-        ]
-      }
-    ];
-
-    // Embaralha alternativas por sessão
-    QUESTIONS.forEach(q => {
-      const arr = [...q.options];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      q.shuffledOptions = arr;
-    });
-
-    /* =========================================================================
-       4. ESTADO DO TESTE & CONTROLE DE TELAS
-       ========================================================================= */
-    let currentLang = "pt";
-    let currentIdx = 0;
-    const answers = new Array(30).fill(null);
-    const audioPlays = {};
-    let audioStartedCurrentRun = false;
-    let audioBtnState = "play"; // 'play' | 'pause' | 'resume' | 'replay'
-    let submittedStudentName = "";
-    let quizInProgress = false;
-    let isSubmitted = false;
-
-    const audioEl = document.getElementById("htmlAudioPlayer");
-
-    function openTestWorkspace() {
-      document.getElementById("coverWrapper").classList.add("hidden");
-      document.getElementById("testWorkspace").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => document.getElementById("stuName").focus(), 120);
-    }
-
-    function backToCover() {
-      document.getElementById("testWorkspace").classList.remove("active");
-      document.getElementById("coverWrapper").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function startTest() {
-      const name = document.getElementById("stuName").value.trim();
-      const email = document.getElementById("stuEmail").value.trim();
-      const phone = document.getElementById("stuPhone").value.trim();
-      const err = document.getElementById("introError");
-
-      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone) {
-        err.style.display = "block";
-        return;
-      }
-      err.style.display = "none";
-      quizInProgress = true;
-
-      document.getElementById("screenIntro").classList.remove("active");
-      document.getElementById("screenQuiz").classList.add("active");
-      document.getElementById("progressHeader").style.display = "block";
-
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function stopAudio() {
-      if (!audioEl.paused) {
-        audioEl.pause();
-      }
-      audioStartedCurrentRun = false;
-      audioBtnState = "play";
-      document.getElementById("audioPlayBtn").textContent = I18N[currentLang].audioBtn.play;
-    }
-
-    function renderQuestion() {
-      stopAudio();
-
-      const t = I18N[currentLang];
-      const q = QUESTIONS[currentIdx];
-      const card = document.getElementById("questionCard");
-      const badge = document.getElementById("qTypeBadge");
-      const imgBox = document.getElementById("mediaImageBox");
-      const audBox = document.getElementById("mediaAudioBox");
-
-      card.classList.remove("theme-image", "theme-audio");
-      imgBox.style.display = "none";
-      audBox.style.display = "none";
-
-      if (q.type === "image") {
-        card.classList.add("theme-image");
-        badge.className = "q-badge badge-image";
-        badge.textContent = t.badgeImage;
-        imgBox.style.display = "block";
-        document.getElementById("qImageEl").src = q.media;
-      } else if (q.type === "audio") {
-        card.classList.add("theme-audio");
-        badge.className = "q-badge badge-audio";
-        badge.textContent = t.badgeAudio;
-        audBox.style.display = "block";
-        setupAudioForQuestion(q);
-      } else {
-        badge.className = "q-badge badge-standard";
-        badge.textContent = t.badgeStandard;
-      }
-
-      document.getElementById("qLevelTag").textContent = t.levelTag(q.level);
-      document.getElementById("qPromptText").textContent = q.text;
-
-      const optList = document.getElementById("qOptionsList");
-      optList.innerHTML = "";
-      const letters = ["A", "B", "C", "D"];
-
-      q.shuffledOptions.forEach((optText, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt-btn" + (answers[currentIdx] === optText ? " selected" : "");
-        btn.onclick = () => selectOption(optText);
-        btn.innerHTML = `
-          <span class="opt-letter">${letters[i]}</span>
-          <span>${optText}</span>
-        `;
-        optList.appendChild(btn);
-      });
-
-      document.getElementById("btnPrev").disabled = currentIdx === 0;
-      document.getElementById("btnPrev").textContent = t.btnPrev;
-
-      const nextBtn = document.getElementById("btnNext");
-      if (currentIdx === QUESTIONS.length - 1) {
-        nextBtn.textContent = t.btnFinish;
-        nextBtn.className = "btn btn-yellow";
-      } else {
-        nextBtn.textContent = t.btnNext;
-        nextBtn.className = "btn btn-primary";
-      }
-
-      updateProgressBars();
-    }
-
-    function setupAudioForQuestion(q) {
-      if (audioPlays[q.num] === undefined) {
-        audioPlays[q.num] = 0;
-      }
-      audioEl.src = q.media;
-      audioEl.currentTime = 0;
-      document.getElementById("audioBarFill").style.width = "0%";
-      document.getElementById("audioTimeLabel").textContent = "0:00 / 0:00";
-      updatePlayCounterUI(q.num);
-    }
-
-    function toggleAudio() {
-      const t = I18N[currentLang];
-      const q = QUESTIONS[currentIdx];
-      if (audioEl.paused) {
-        if (!audioStartedCurrentRun) {
-          audioPlays[q.num] = (audioPlays[q.num] || 0) + 1;
-          audioStartedCurrentRun = true;
-          updatePlayCounterUI(q.num);
-        }
-        audioEl.play();
-        audioBtnState = "pause";
-        document.getElementById("audioPlayBtn").textContent = t.audioBtn.pause;
-      } else {
-        audioEl.pause();
-        audioBtnState = "resume";
-        document.getElementById("audioPlayBtn").textContent = t.audioBtn.resume;
-      }
-    }
-
-    audioEl.addEventListener("timeupdate", () => {
-      if (!audioEl.duration) return;
-      const pct = (audioEl.currentTime / audioEl.duration) * 100;
-      document.getElementById("audioBarFill").style.width = pct + "%";
-      document.getElementById("audioTimeLabel").textContent =
-        `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
-    });
-
-    audioEl.addEventListener("loadedmetadata", () => {
-      document.getElementById("audioTimeLabel").textContent =
-        `0:00 / ${formatTime(audioEl.duration)}`;
-    });
-
-    audioEl.addEventListener("ended", () => {
-      audioStartedCurrentRun = false;
-      audioBtnState = "replay";
-      document.getElementById("audioPlayBtn").textContent = I18N[currentLang].audioBtn.replay;
-      document.getElementById("audioBarFill").style.width = "100%";
-    });
-
-    function formatTime(sec) {
-      if (!isFinite(sec)) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? "0" : ""}${s}`;
-    }
-
-    function updatePlayCounterUI(qNum) {
-      const t = I18N[currentLang];
-      const count = audioPlays[qNum] || 0;
-      const lbl = document.getElementById("audioPlayCountLabel");
-      if (count <= 2) {
-        lbl.className = "play-counter-ok";
-        lbl.textContent = count === 2
-          ? t.playsLastFree
-          : t.playsFree(count);
-      } else {
-        const extra = count - 2;
-        const pen = extra * 10;
-        lbl.className = "play-counter-warn";
-        lbl.textContent = t.playsPenalty(count, pen);
-      }
-    }
-
-    function selectOption(optText) {
-      answers[currentIdx] = (answers[currentIdx] === optText) ? null : optText;
-      const btns = document.querySelectorAll("#qOptionsList .opt-btn");
-      btns.forEach(b => {
-        const txt = b.querySelector("span:last-child").textContent;
-        b.classList.toggle("selected", answers[currentIdx] === txt);
-      });
-    }
-
-    function prevQuestion() {
-      if (currentIdx > 0) {
-        currentIdx--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIdx < QUESTIONS.length - 1) {
-        currentIdx++;
-        renderQuestion();
-      } else {
-        submitTest();
-      }
-    }
-
-    function updateProgressBars() {
-      const t = I18N[currentLang];
-      const qPos = currentIdx + 1;
-      const secIdx = Math.floor(currentIdx / 10) + 1;
-
-      document.getElementById("sectionTitle").textContent = t.secNames[secIdx];
-      document.getElementById("questionCounter").textContent = t.questionCounter(qPos);
-
-      for (let s = 1; s <= 3; s++) {
-        const offset = (s - 1) * 10;
-        const stepInSec = Math.min(10, Math.max(0, qPos - offset));
-        const fill = document.getElementById("fillSec" + s);
-        const cnt = document.getElementById("cntSec" + s);
-        const lbl = document.getElementById("lblSec" + s);
-
-        fill.style.width = (stepInSec * 10) + "%";
-        cnt.textContent = `${stepInSec}/10`;
-        lbl.classList.toggle("active-sec", s === secIdx);
-      }
-    }
-
-    function openZoom(src) {
-      document.getElementById("zoomImg").src = src;
-      document.getElementById("zoomModal").classList.add("open");
-    }
-
-    function closeZoom() {
-      document.getElementById("zoomModal").classList.remove("open");
-    }
-
-    function renderDoneScreenTexts() {
-      const t = I18N[currentLang];
-      const doneMsgEl = document.getElementById("uiDoneMsg");
-      doneMsgEl.textContent = "";
-
-      const part1 = document.createTextNode(t.doneMsgParts[0]);
-      const strongName = document.createElement("strong");
-      strongName.textContent = submittedStudentName;
-      const part2 = document.createTextNode(t.doneMsgParts[1]);
-
-      doneMsgEl.appendChild(part1);
-      doneMsgEl.appendChild(strongName);
-      doneMsgEl.appendChild(part2);
-
-      const audioNums = [10, 15, 20, 25, 29, 30];
-      const localizedSummary = audioNums.map(n => {
-        const p = audioPlays[n] || 0;
-        const extra = Math.max(0, p - 2);
-        return t.summaryItem(n, p, extra);
-      });
-      document.getElementById("doneAudioSummary").innerHTML = localizedSummary.join(" &nbsp;•&nbsp; ");
-    }
-
-    function submitTest() {
-      stopAudio();
-
-      const name = document.getElementById("stuName").value.trim();
-      const email = document.getElementById("stuEmail").value.trim();
-      const phone = document.getElementById("stuPhone").value.trim();
-
-      // Payload enviado no formato padrão em inglês para compatibilidade com Google Forms / Sheets
-      const audioNums = [10, 15, 20, 25, 29, 30];
-      const backendSummaryParts = audioNums.map(n => {
-        const p = audioPlays[n] || 0;
-        const extra = Math.max(0, p - 2);
-        return extra > 0 ? `Q${n}: ${p} plays (-${extra * 10}%)` : `Q${n}: ${p} play${p === 1 ? "" : "s"}`;
-      });
-
-      document.getElementById("gf_email").value = email;
-      document.getElementById("gf_name").value = name;
-      document.getElementById("gf_phone").value = `${phone} [Listening: ${backendSummaryParts.join(", ")}]`;
-
-      const container = document.getElementById("gf_answers_container");
-      container.innerHTML = "";
-      QUESTIONS.forEach((q, idx) => {
-        if (answers[idx]) {
-          const inp = document.createElement("input");
-          inp.type = "hidden";
-          inp.name = q.entry;
-          inp.value = answers[idx];
-          container.appendChild(inp);
-        }
-      });
-
-      document.getElementById("gForm").submit();
-
-      submittedStudentName = name;
-      quizInProgress = false;
-      isSubmitted = true;
-
-      document.getElementById("screenQuiz").classList.remove("active");
-      document.getElementById("progressHeader").style.display = "none";
-      document.getElementById("screenDone").classList.add("active");
-
-      renderDoneScreenTexts();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    /* =========================================================================
-       5. IDIOMA GLOBAL, NAVEGAÇÃO E PROTEÇÃO CONTRA SAÍDA ACIDENTAL
-       ========================================================================= */
     function safeGetSavedLang() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -2269,10 +1481,10 @@ teachers: "https://teachershub.uptopenglish.com"
         if (saved === "pt" || saved === "en" || saved === "es") return saved;
       } catch (e) {}
 
-      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "pt").toLowerCase();
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
       if (navLang.startsWith("pt")) return "pt";
       if (navLang.startsWith("es")) return "es";
-      return "pt";
+      return "en";
     }
 
     function safeSaveLang(lang) {
@@ -2314,62 +1526,32 @@ function updateNavigationLinks() {
       currentLang = lang;
       safeSaveLang(lang);
 
-      const t = I18N[lang];
-      document.documentElement.lang = t.html_lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = dict.html_lang;
 
-      // Atualiza textos estáticos (navbar, capa, rodapé, botões finais)
+      // Atualiza textos simples
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (t[key] !== undefined) {
-          el.textContent = t[key];
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
         }
       });
 
+      // Atualiza textos com HTML interno (ex.: negrito)
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Atualiza botões de bandeira ativos
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
       });
 
-      // Atualiza interface do teste ao vivo sem interromper o áudio
-      document.getElementById("uiHeaderTitle").textContent = t.headerTitle;
-      document.getElementById("uiHeaderSub").textContent = t.headerSub;
-      document.getElementById("uiIntroBox").innerHTML = t.introHtml;
-      document.getElementById("uiLblName").textContent = t.lblName;
-      document.getElementById("stuName").placeholder = t.phName;
-      document.getElementById("uiLblEmail").textContent = t.lblEmail;
-      document.getElementById("stuEmail").placeholder = t.phEmail;
-      document.getElementById("uiLblPhone").textContent = t.lblPhone;
-      document.getElementById("stuPhone").placeholder = t.phPhone;
-      document.getElementById("introError").textContent = t.introError;
-      document.getElementById("uiBtnBackCover").textContent = t.btnBackCover;
-      document.getElementById("uiBtnStart").textContent = t.btnStart;
-
-      const q = QUESTIONS[currentIdx];
-      const badge = document.getElementById("qTypeBadge");
-      if (q.type === "image") badge.textContent = t.badgeImage;
-      else if (q.type === "audio") badge.textContent = t.badgeAudio;
-      else badge.textContent = t.badgeStandard;
-
-      document.getElementById("qLevelTag").textContent = t.levelTag(q.level);
-      document.getElementById("uiZoomHint").textContent = t.zoomHint;
-      document.getElementById("uiAudioNotice").innerHTML = t.audioNoticeHtml;
-      document.getElementById("audioPlayBtn").textContent = t.audioBtn[audioBtnState];
-
-      if (q.type === "audio") {
-        updatePlayCounterUI(q.num);
-      }
-
-      document.getElementById("btnPrev").textContent = t.btnPrev;
-      const nextBtn = document.getElementById("btnNext");
-      nextBtn.textContent = (currentIdx === QUESTIONS.length - 1) ? t.btnFinish : t.btnNext;
-
-      updateProgressBars();
-
-      document.getElementById("uiDoneTitle").textContent = t.doneTitle;
-      document.getElementById("uiDoneSummaryTitle").textContent = t.doneSummaryTitle;
-      if (isSubmitted) {
-        renderDoneScreenTexts();
-      }
-
+      updatePauseButtonLabel();
+      renderReviewSlide(currentSlide);
       updateNavigationLinks();
     }
 
@@ -2380,19 +1562,95 @@ function updateNavigationLinks() {
       btn.textContent = isOpen ? "✕" : "☰";
     }
 
-    // Evita perda acidental de progresso ao clicar no menu durante a prova
-    document.querySelectorAll(".site-header a[data-page], .site-footer a[data-page]").forEach(link => {
-      link.addEventListener("click", (e) => {
-        if (quizInProgress && !isSubmitted && link.target !== "_blank") {
-          if (!confirm(I18N[currentLang].leaveConfirm)) {
-            e.preventDefault();
-          }
-        }
-      });
-    });
+    /* =========================================================================
+       4. CARROSSEL DE DEPOIMENTOS
+       ========================================================================= */
+    function buildCarouselDots() {
+      const dotsWrap = document.getElementById("carouselDots");
+      const total = I18N[currentLang].reviews.length;
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot" + (i === currentSlide ? " active" : "");
+        dot.setAttribute("aria-label", "Review " + (i + 1));
+        dot.onclick = () => goToSlide(i);
+        dotsWrap.appendChild(dot);
+      }
+    }
 
+    function renderReviewSlide(index) {
+      const reviews = I18N[currentLang].reviews;
+      if (index >= reviews.length) currentSlide = 0;
+      else if (index < 0) currentSlide = reviews.length - 1;
+      else currentSlide = index;
+
+      const item = reviews[currentSlide];
+      const slideEl = document.getElementById("reviewSlide");
+
+      slideEl.style.animation = "none";
+      void slideEl.offsetWidth;
+      slideEl.style.animation = "fadeEffect 0.45s ease";
+
+      document.getElementById("reviewQuote").textContent = item.quote;
+      document.getElementById("reviewAuthor").textContent = item.author;
+      document.getElementById("reviewRole").textContent = item.role;
+
+      const dots = document.querySelectorAll(".carousel-dot");
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
+    }
+
+    function startSlideTimer() {
+      clearInterval(slideTimer);
+      if (!isPaused) {
+        slideTimer = setInterval(() => {
+          renderReviewSlide(currentSlide + 1);
+        }, 6500);
+      }
+    }
+
+    function manualSlide(step) {
+      renderReviewSlide(currentSlide + step);
+      startSlideTimer();
+    }
+
+    function goToSlide(index) {
+      renderReviewSlide(index);
+      startSlideTimer();
+    }
+
+    function updatePauseButtonLabel() {
+      const btn = document.getElementById("pauseBtn");
+      const dict = I18N[currentLang];
+      btn.textContent = isPaused ? dict.btn_resume : dict.btn_pause;
+    }
+
+    function toggleCarouselPause() {
+      isPaused = !isPaused;
+      updatePauseButtonLabel();
+      if (isPaused) {
+        clearInterval(slideTimer);
+      } else {
+        startSlideTimer();
+      }
+    }
+
+    /* =========================================================================
+       5. INICIALIZAÇÃO
+       ========================================================================= */
     (function init() {
-      setLanguage(safeGetSavedLang());
+      currentLang = safeGetSavedLang();
+      buildCarouselDots();
+      setLanguage(currentLang);
+      startSlideTimer();
+
+      const box = document.getElementById("carouselBox");
+      box.addEventListener("mouseenter", () => {
+        if (!isPaused) clearInterval(slideTimer);
+      });
+      box.addEventListener("mouseleave", () => {
+        if (!isPaused) startSlideTimer();
+      });
     })();
   </script>
 </body>
