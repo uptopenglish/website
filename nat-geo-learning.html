@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nat Geo Learning — UP TOP English</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -395,7 +395,7 @@
       margin-bottom: 0;
     }
 
-    /* ================= SECTION 2: CAROUSEL & SPARK (GOLD) ================= */
+    /* ================= SECTION 2: CAROUSEL, SPARK & VIDEOS (GOLD) ================= */
     .section-showcase {
       background: linear-gradient(180deg, #FCCB45 0%, #FBC02D 100%);
       padding: 72px 24px 64px;
@@ -405,7 +405,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 32px;
-      margin-bottom: 44px;
+      margin-bottom: 32px;
     }
 
     .feature-card {
@@ -541,6 +541,71 @@
       line-height: 1.65;
     }
 
+    /* Video Showcase Grid */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+
+    .video-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--navy);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--navy-dark);
+      overflow: hidden;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      padding: 16px 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--navy-blue);
+      background: rgba(18, 62, 124, 0.08);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+
+    .video-caption h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
     /* Programs CTA + Social Row */
     .programs-social-row {
       max-width: 960px;
@@ -670,13 +735,14 @@
     .site-footer a:hover {
       color: #FFE082;
     }
-    .site-footer a[data-page="teachers"] {
-  color: #7DD3FC;
-}
 
-.site-footer a[data-page="teachers"]:hover {
-  color: #BAE6FD;
-}
+    .site-footer a[data-page="teachers"] {
+      color: #7DD3FC;
+    }
+
+    .site-footer a[data-page="teachers"]:hover {
+      color: #BAE6FD;
+    }
 
     .footer-sep {
       opacity: 0.4;
@@ -727,6 +793,7 @@
       .strip-grid,
       .explore-grid,
       .showcase-grid,
+      .videos-grid,
       .bottom-cta-row {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -868,7 +935,7 @@
     </div>
   </section>
 
-  <!-- ================= SECTION 2: CAROUSEL & SPARK ================= -->
+  <!-- ================= SECTION 2: CAROUSEL, SPARK & VIDEOS ================= -->
   <section class="section-showcase">
     <div class="container">
       <div class="showcase-grid">
@@ -922,6 +989,43 @@
             <p data-i18n="card2_desc">
               Conte com a plataforma online Spark para alavancar o seu aprendizado. Pratique com exercícios interativos, revise o conteúdo e receba feedback imediato.
             </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Videos Row -->
+      <div class="videos-grid">
+        <!-- Left Video: National Geographic Learning What We Do -->
+        <article class="video-card">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/ykPrzm4plH4?rel=0"
+              title="National Geographic Learning: Bringing the World to the Classroom"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-caption">
+            <span class="video-badge" data-i18n="video1_badge">▶ Assista na prática</span>
+            <h4 data-i18n="video1_title">O mundo real dentro da sala de aula</h4>
+          </div>
+        </article>
+
+        <!-- Right Video: The All-in-One Spark Platform -->
+        <article class="video-card">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/9U5NYSEVNEQ?rel=0"
+              title="National Geographic Learning: The All-in-One Spark Platform"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-caption">
+            <span class="video-badge" data-i18n="video2_badge">▶ Tour pela plataforma</span>
+            <h4 data-i18n="video2_title">Conheça a plataforma Spark por dentro</h4>
           </div>
         </article>
       </div>
@@ -1027,6 +1131,10 @@
         card1_desc: "Real texts, images, and videos that capture your attention and show English as it is spoken in everyday life.",
         card2_title: "Spark Online Platform",
         card2_desc: "Count on the Spark online platform to boost your learning. Practice with interactive exercises, review content, and receive instant feedback.",
+        video1_badge: "▶ Watch in action",
+        video1_title: "Bringing the real world into the classroom",
+        video2_badge: "▶ Platform tour",
+        video2_title: "See the Spark platform from the inside",
         cta_programs: "Explore our study programs >>>",
         final_cta_contact: "Request contact >>>",
         final_cta_test: "Take placement test >>>",
@@ -1053,6 +1161,10 @@
         card1_desc: "Textos, imagens e vídeos reais que prendem a atenção e mostram o inglês falado no dia a dia.",
         card2_title: "Plataforma Online Spark",
         card2_desc: "Conte com a plataforma online Spark para alavancar o seu aprendizado. Pratique com exercícios interativos, revise o conteúdo e receba feedback imediato.",
+        video1_badge: "▶ Assista na prática",
+        video1_title: "O mundo real dentro da sala de aula",
+        video2_badge: "▶ Tour pela plataforma",
+        video2_title: "Conheça a plataforma Spark por dentro",
         cta_programs: "Conheça os nossos programas de estudo >>>",
         final_cta_contact: "Solicitar contato >>>",
         final_cta_test: "Fazer teste de nível >>>",
@@ -1079,6 +1191,10 @@
         card1_desc: "Textos, imágenes y vídeos reales que captan tu atención y muestran el inglés hablado en el día a día.",
         card2_title: "Plataforma Online Spark",
         card2_desc: "Cuenta con la plataforma online Spark para impulsar tu aprendizaje. Practica con ejercicios interactivos, repasa el contenido y recibe feedback inmediato.",
+        video1_badge: "▶ Míralo en acción",
+        video1_title: "El mundo real dentro del aula",
+        video2_badge: "▶ Tour por la plataforma",
+        video2_title: "Conoce la plataforma Spark por dentro",
         cta_programs: "Conoce nuestros programas de estudio >>>",
         final_cta_contact: "Solicitar contacto >>>",
         final_cta_test: "Hacer prueba de nivel >>>",
@@ -1113,7 +1229,7 @@
       } catch (e) {}
     }
 
-function updateNavigationLinks() {
+    function updateNavigationLinks() {
       const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
       document.querySelectorAll("[data-page]").forEach(link => {
         const key = link.getAttribute("data-page");
