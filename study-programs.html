@@ -1316,10 +1316,31 @@ function updateNavigationLinks() {
           };
         }
       });
-    }
-        link.href = (path.startsWith("http://") || path.startsWith("https://"))
-          ? path
-          : cleanBase + path;
+   function updateNavigationLinks() {
+      const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
+      document.querySelectorAll("[data-page]").forEach(link => {
+        const key = link.getAttribute("data-page");
+        const path = PAGE_PATHS[key];
+        if (!path || path === "#") return;
+
+        const isExternal = path.startsWith("http://") || path.startsWith("https://");
+        const finalUrl = isExternal ? path : cleanBase + path;
+        link.href = finalUrl;
+
+        if (isExternal) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.removeAttribute("target");
+          link.onclick = function(e) {
+            e.preventDefault();
+            try {
+              window.top.location.href = finalUrl;
+            } catch (err) {
+              window.open(finalUrl, "_blank", "noopener,noreferrer");
+            }
+          };
+        }
       });
     }
 
