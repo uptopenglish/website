@@ -2269,10 +2269,10 @@ teachers: "https://teachershub.uptopenglish.com"
         if (saved === "pt" || saved === "en" || saved === "es") return saved;
       } catch (e) {}
 
-      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "pt").toLowerCase();
       if (navLang.startsWith("pt")) return "pt";
       if (navLang.startsWith("es")) return "es";
-      return "en";
+      return "pt";
     }
 
     function safeSaveLang(lang) {
