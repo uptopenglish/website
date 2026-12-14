@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — UP TOP English</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -524,6 +524,32 @@
       min-height: 86px;
     }
 
+    /* Sync Reminder Notice (Step 0) */
+    .sync-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--yellow-gold);
+      color: #78350F;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .sync-notice-icon {
+      font-size: 1.05rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .sync-notice strong {
+      color: var(--navy-dark);
+    }
+
     /* Availability Schedule Matrix (Step 1: Mon-Fri) */
     .schedule-box {
       background: #F8FAFC;
@@ -776,8 +802,17 @@
     .success-screen p {
       font-size: 1rem;
       color: var(--text-muted);
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto 26px;
+      line-height: 1.65;
+    }
+
+    .success-screen p em {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--navy-blue);
+      font-style: italic;
     }
 
     .success-actions {
@@ -973,13 +1008,14 @@
     .site-footer a:hover {
       color: #FFE082;
     }
-    .site-footer a[data-page="teachers"] {
-  color: #7DD3FC;
-}
 
-.site-footer a[data-page="teachers"]:hover {
-  color: #BAE6FD;
-}
+    .site-footer a[data-page="teachers"] {
+      color: #7DD3FC;
+    }
+
+    .site-footer a[data-page="teachers"]:hover {
+      color: #BAE6FD;
+    }
 
     .footer-sep {
       opacity: 0.4;
@@ -1257,6 +1293,13 @@
                 />
               </div>
             </div>
+
+            <div class="sync-notice" role="note">
+              <span class="sync-notice-icon" aria-hidden="true">ℹ️</span>
+              <span data-i18n-html="contact_sync_notice">
+                <strong>Importante:</strong> Preencha com o <strong>exato mesmo nome, e-mail e telefone</strong> que você usará (ou já usou) no teste de nível para vincularmos o seu perfil automaticamente.
+              </span>
+            </div>
           </div>
 
           <!-- STEP 1 (QUESTION 1 OF 3): SCHEDULE AVAILABILITY (MON-FRI) -->
@@ -1356,16 +1399,17 @@
       <div class="success-screen" id="successScreen">
         <div class="success-icon">✓</div>
         <h2 data-i18n="done_title">Mensagem enviada com sucesso!</h2>
-        <p data-i18n="done_desc">
-          Obrigado pelo contato! Recebemos suas informações e entraremos em contato rapidamente para agendarmos a sua aula experimental e montarmos o seu plano de estudos ideal.
+        <p data-i18n-html="done_desc">
+          Recebemos suas informações! Agora que já sabemos o seu histórico e objetivos, dê o próximo passo e comece a sua avaliação escrita.
+          <em>(Use o exato mesmo nome, e-mail e telefone que você acabou de preencher aqui.)</em>
         </p>
         <div class="success-actions">
-          <a href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer" class="btn-step btn-submit" data-i18n="done_whatsapp">
-            Falar agora pelo WhatsApp →
+          <a data-page="placement" href="#" target="_top" class="btn-step btn-submit" data-i18n="done_test">
+            Fazer teste de nível →
           </a>
-          <button type="button" class="btn-step btn-prev" onclick="resetForm()" data-i18n="done_again">
-            Enviar outra resposta
-          </button>
+          <a href="https://wa.me/5521985727969" target="_blank" rel="noopener noreferrer" class="btn-step btn-prev" data-i18n="done_whatsapp">
+            Falar agora pelo WhatsApp
+          </a>
         </div>
       </div>
     </div>
@@ -1392,8 +1436,8 @@
           <a data-page="programs" href="#" target="_top" class="btn-action btn-white" data-i18n="cta_programs">
             Conheça os nossos programas de estudo &gt;&gt;&gt;
           </a>
-          <a data-page="placement" href="#" target="_top" class="btn-action btn-white" data-i18n="cta_test">
-            Fazer teste de nível &gt;&gt;&gt;
+          <a data-page="about" href="#" target="_top" class="btn-action btn-white" data-i18n="cta_teachers">
+            Conheça os nossos professores &gt;&gt;&gt;
           </a>
         </div>
 
@@ -1523,6 +1567,7 @@
         tag_contact: "Contact Information",
         contact_title: "Let's start with your details",
         contact_helper: "Fill in your contact details below to begin the 3 quick questions about your profile.",
+        contact_sync_notice: "<strong>Important:</strong> Please enter the <strong>exact same name, email, and phone number</strong> you will use (or already used) on the placement test so we can automatically link your profile.",
         lbl_name: "Full Name",
         ph_name: "e.g., Maria Clara Souza",
         lbl_email: "Your Best E-mail",
@@ -1563,11 +1608,11 @@
         err_required: "Please fill in this field before continuing.",
         err_missing_step: "Please complete all 3 questions before submitting.",
         done_title: "Message sent successfully!",
-        done_desc: "Thank you for reaching out! We have received your information and will contact you shortly to schedule your trial class and design your study plan.",
-        done_whatsapp: "Chat on WhatsApp now →",
-        done_again: "Send another response",
+        done_desc: "We've received your details! Now that we know your background and goals, take the next step and start your written assessment. <em>(Please use the exact same name, email, and phone number you just entered here.)</em>",
+        done_test: "Start Placement Test →",
+        done_whatsapp: "Chat on WhatsApp now",
         cta_programs: "Explore our study programs >>>",
-        cta_test: "Take placement test >>>",
+        cta_teachers: "Meet our teachers >>>",
         talk_title: "Let's talk?",
         talk_desc: "Your journey to fluency starts with a conversation. Fill out the form above with your contact details, current English level, and goals. I will review your profile and get in touch promptly to schedule a trial class and design your ideal study plan.",
         work_title: "Want to work with us?",
@@ -1595,6 +1640,7 @@
         tag_contact: "Dados de Contato",
         contact_title: "Vamos começar pelos seus dados",
         contact_helper: "Preencha suas informações abaixo para iniciarmos as 3 perguntas rápidas sobre o seu perfil.",
+        contact_sync_notice: "<strong>Importante:</strong> Preencha com o <strong>exato mesmo nome, e-mail e telefone</strong> que você usará (ou já usou) no teste de nível para vincularmos o seu perfil automaticamente.",
         lbl_name: "Nome Completo",
         ph_name: "Ex: Maria Clara Souza",
         lbl_email: "Seu Melhor E-mail",
@@ -1635,11 +1681,11 @@
         err_required: "Por favor, preencha este campo antes de continuar.",
         err_missing_step: "Por favor, responda todas as 3 perguntas antes de enviar.",
         done_title: "Mensagem enviada com sucesso!",
-        done_desc: "Obrigado pelo contato! Recebemos suas informações e entraremos em contato rapidamente para agendarmos a sua aula experimental e montarmos o seu plano de estudos ideal.",
-        done_whatsapp: "Falar agora pelo WhatsApp →",
-        done_again: "Enviar outra resposta",
+        done_desc: "Recebemos suas informações! Agora que já sabemos o seu histórico e objetivos, dê o próximo passo e comece a sua avaliação escrita. <em>(Use o exato mesmo nome, e-mail e telefone que você acabou de preencher aqui.)</em>",
+        done_test: "Fazer teste de nível →",
+        done_whatsapp: "Falar agora pelo WhatsApp",
         cta_programs: "Conheça os nossos programas de estudo >>>",
-        cta_test: "Fazer teste de nível >>>",
+        cta_teachers: "Conheça os nossos professores >>>",
         talk_title: "Vamos conversar?",
         talk_desc: "A sua jornada rumo à fluência começa com um bate-papo. Preencha o formulário acima com os seus dados, o seu nível atual de inglês e os seus objetivos. Vou analisar o seu perfil e entrar em contato rapidamente para marcarmos uma aula experimental e desenharmos o seu plano de estudos ideal.",
         work_title: "Quer trabalhar conosco?",
@@ -1667,6 +1713,7 @@
         tag_contact: "Datos de Contacto",
         contact_title: "Empecemos con tus datos",
         contact_helper: "Completa tus datos de contacto abajo para comenzar las 3 preguntas rápidas sobre tu perfil.",
+        contact_sync_notice: "<strong>Importante:</strong> Ingresa el <strong>mismo nombre, correo electrónico y teléfono exactos</strong> que usarás (o ya usaste) en la prueba de nivel para vincular tu perfil automáticamente.",
         lbl_name: "Nombre Completo",
         ph_name: "Ej.: Maria Clara Souza",
         lbl_email: "Tu Mejor Correo Electrónico",
@@ -1707,11 +1754,11 @@
         err_required: "Por favor, completa este campo antes de continuar.",
         err_missing_step: "Por favor, responde las 3 preguntas antes de enviar.",
         done_title: "¡Mensaje enviado con éxito!",
-        done_desc: "¡Gracias por escribirnos! Hemos recibido tus datos y nos pondremos en contacto muy pronto para agendar tu clase de prueba y diseñar tu plan de estudios ideal.",
-        done_whatsapp: "Hablar ahora por WhatsApp →",
-        done_again: "Enviar otra respuesta",
+        done_desc: "¡Hemos recibido tus datos! Ahora que ya conocemos tu historial y objetivos, da el siguiente paso y comienza tu evaluación escrita. <em>(Usa el mismo nombre, correo electrónico y teléfono exactos que acabas de ingresar aquí.)</em>",
+        done_test: "Hacer prueba de nivel →",
+        done_whatsapp: "Hablar ahora por WhatsApp",
         cta_programs: "Conoce nuestros programas de estudio >>>",
-        cta_test: "Hacer prueba de nivel >>>",
+        cta_teachers: "Conoce a nuestros profesores >>>",
         talk_title: "¿Hablamos?",
         talk_desc: "Tu camino hacia la fluidez comienza con una conversación. Completa el formulario anterior con tus datos, tu nivel actual de inglés y tus objetivos. Analizaré tu perfil y me pondré en contacto rápidamente para programar una clase de prueba y diseñar tu plan de estudios ideal.",
         work_title: "¿Quieres trabajar con nosotros?",
@@ -2015,23 +2062,6 @@
       document.getElementById("successScreen").classList.add("active");
     }
 
-    function resetForm() {
-      document.getElementById("field_name").value = "";
-      document.getElementById("field_email").value = "";
-      document.getElementById("field_phone").value = "";
-      document.getElementById("field_availability_notes").value = "";
-      document.getElementById("field_history").value = "";
-      document.getElementById("field_goals").value = "";
-      document.querySelectorAll('#scheduleGrid input[type="checkbox"]').forEach(cb => {
-        cb.checked = false;
-      });
-
-      currentStep = 0;
-      document.getElementById("successScreen").classList.remove("active");
-      document.getElementById("wizardBody").style.display = "flex";
-      updateStepUI(true);
-    }
-
     /* =========================================================================
        5. IDIOMA E NAVEGAÇÃO GLOBAL
        ========================================================================= */
@@ -2059,7 +2089,7 @@
       } catch (e) {}
     }
 
-function updateNavigationLinks() {
+    function updateNavigationLinks() {
       const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
       document.querySelectorAll("[data-page]").forEach(link => {
         const key = link.getAttribute("data-page");
@@ -2099,6 +2129,13 @@ function updateNavigationLinks() {
         const key = el.getAttribute("data-i18n");
         if (dict[key] !== undefined) {
           el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
         }
       });
 
