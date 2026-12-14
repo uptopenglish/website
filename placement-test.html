@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Placement Test — UP TOP English</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -562,9 +562,24 @@
       border-left: 4px solid var(--navy);
       padding: 15px 18px;
       border-radius: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
       font-size: 13.8px;
       color: var(--text-main);
+    }
+
+    .sync-note-box {
+      background: var(--yellow-bg);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--yellow-gold);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
     }
 
     .form-grid {
@@ -870,6 +885,7 @@
       align-items: center;
       margin-top: 20px;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -921,6 +937,60 @@
       font-weight: 700;
       margin-top: 12px;
       display: none;
+    }
+
+    /* Early Finish Confirmation Screen */
+    .confirm-box {
+      text-align: center;
+      padding: 14px 8px 6px;
+    }
+
+    .confirm-badge-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: #FEF3C7;
+      border: 2px solid var(--yellow-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+
+    .confirm-box h2 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .confirm-msg {
+      color: var(--text-main);
+      font-size: 14.8px;
+      max-width: 540px;
+      margin: 0 auto 16px;
+      line-height: 1.6;
+    }
+
+    .confirm-status-pill {
+      display: inline-block;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     /* Lightbox Modal for Images */
@@ -1041,13 +1111,14 @@
     .site-footer a:hover {
       color: #FFE082;
     }
-    .site-footer a[data-page="teachers"] {
-  color: #7DD3FC;
-}
 
-.site-footer a[data-page="teachers"]:hover {
-  color: #BAE6FD;
-}
+    .site-footer a[data-page="teachers"] {
+      color: #7DD3FC;
+    }
+
+    .site-footer a[data-page="teachers"]:hover {
+      color: #BAE6FD;
+    }
 
     .footer-sep {
       opacity: 0.4;
@@ -1097,6 +1168,24 @@
 
       .cover-card {
         padding: 28px 22px 26px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-footer-quiz #btnPrev {
+        order: 1;
+      }
+      .nav-footer-quiz #btnNext {
+        order: 2;
+      }
+      .nav-footer-quiz #btnFinishEarly {
+        order: 3;
+        flex: 1 0 100%;
+        text-align: center;
+      }
+
+      .confirm-actions .btn {
+        width: 100%;
       }
     }
 
@@ -1298,6 +1387,11 @@
         <div class="screen active" id="screenIntro">
           <div class="intro-box" id="uiIntroBox"></div>
 
+          <div class="sync-note-box">
+            <span>📌</span>
+            <span id="uiSyncNote"></span>
+          </div>
+
           <div class="form-grid">
             <div class="input-group">
               <label for="stuName" id="uiLblName">Nome completo *</label>
@@ -1347,7 +1441,7 @@
                   <div class="audio-bar-bg"><div class="audio-bar-fill" id="audioBarFill"></div></div>
                   <div class="audio-status-line">
                     <span id="audioTimeLabel" style="color:var(--text-muted);">0:00 / 0:00</span>
-                    <span id="audioPlayCountLabel" class="play-counter-ok">Reproduções: 0 / 2 (Grátis)</span>
+                    <span id="audioPlayCountLabel" class="play-counter-ok">Reproduções: 0 / 2 (Sem penalidade)</span>
                   </div>
                 </div>
               </div>
@@ -1359,9 +1453,25 @@
             <div class="options-list notranslate" id="qOptionsList" translate="no"></div>
           </div>
 
-          <div class="nav-footer">
+          <div class="nav-footer nav-footer-quiz">
             <button type="button" class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()">← Anterior</button>
+            <button type="button" class="btn btn-yellow" id="btnFinishEarly" onclick="openConfirmFinish()">Finalizar teste agora</button>
             <button type="button" class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Próxima →</button>
+          </div>
+        </div>
+
+        <!-- SCREEN 2.5: CONFIRM EARLY FINISH -->
+        <div class="screen" id="screenConfirm">
+          <div class="confirm-box">
+            <div class="confirm-badge-icon">📋</div>
+            <h2 id="uiConfirmTitle">Deseja finalizar o teste agora?</h2>
+            <p class="confirm-msg" id="uiConfirmMsg"></p>
+            <div class="confirm-status-pill" id="uiConfirmHint"></div>
+
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-primary" id="btnBackToQuiz" onclick="returnToQuiz()">← Voltar e continuar respondendo</button>
+              <button type="button" class="btn btn-yellow" id="btnConfirmSubmit" onclick="submitTest()">Confirmar e enviar teste ✓</button>
+            </div>
           </div>
         </div>
 
@@ -1483,6 +1593,7 @@
         },
         questionCounter: (q) => `Question ${q} of 30`,
         introHtml: `<strong>Welcome to UP TOP English!</strong><br>This assessment has <strong>30 questions</strong> divided into three progressive stages (A1–A2, B1–B2, and C1–C2), covering grammar, visual interpretation, and listening comprehension. If you are unsure about a question, you may leave it blank and move on.`,
+        syncNoteHtml: `<strong>Note:</strong> If you have already filled out (or plan to fill out) our contact form, please enter the <strong>exact same name, e-mail, and phone number</strong> below so we can automatically link your profile.`,
         lblName: "Full name *",
         phName: "e.g., Maria Clara Souza",
         lblEmail: "E-mail *",
@@ -1497,19 +1608,25 @@
         badgeAudio: "🎧 Listening Comprehension Question",
         levelTag: (lvl) => `Level ${lvl}`,
         zoomHint: "🔍 Tap or click image to zoom",
-        audioNoticeHtml: `Up to <strong>2 free plays</strong> with no penalty; <strong>-10%</strong> from this question's score per extra play.`,
+        audioNoticeHtml: `Up to <strong>2 plays with no penalty</strong>; <strong>-10%</strong> on this question's score for each extra play.`,
         audioBtn: {
           play: "▶ Play Audio",
           pause: "⏸ Pause",
           resume: "▶ Resume",
           replay: "↻ Replay Audio"
         },
-        playsFree: (c) => `Plays: ${c} / 2 (Free)`,
-        playsLastFree: "Plays: 2 / 2 (Last free play)",
-        playsPenalty: (c, pen) => `Plays: ${c} (-${pen}% score penalty)`,
+        playsFree: (c) => `Plays: ${c} / 2 (No penalty)`,
+        playsLastFree: "Plays: 2 / 2 (No-penalty limit)",
+        playsPenalty: (c, pen) => `Plays: ${c} (-${pen}% applied)`,
         btnPrev: "← Previous",
+        btnFinishEarly: "Finish test now",
         btnNext: "Next →",
         btnFinish: "Finish & Submit Test ✓",
+        confirmTitle: "Do you want to finish the test now?",
+        confirmMsg: (answered, total) => `You have answered <strong>${answered} of ${total}</strong> questions. If you submit now, the remaining questions will be left blank. If you clicked by mistake, you can go back and continue where you left off.`,
+        confirmHint: (qNum) => `You were on Question ${qNum} of 30. All your answers remain saved.`,
+        btnBackToQuiz: "← Go back and continue",
+        btnConfirmSubmit: "Confirm and submit test ✓",
         leaveConfirm: "Your placement test is in progress. If you leave this page now, your answers will not be submitted. Leave anyway?",
         doneTitle: "Placement Test Submitted!",
         doneMsgParts: ["Thank you, ", "! Your written and listening responses have been recorded for your UP TOP teacher."],
@@ -1553,6 +1670,7 @@
         },
         questionCounter: (q) => `Questão ${q} de 30`,
         introHtml: `<strong>Bem-vindo(a) à UP TOP English!</strong><br>Esta avaliação possui <strong>30 questões</strong> divididas em três etapas progressivas (A1–A2, B1–B2 e C1–C2), abrangendo gramática, interpretação visual e compreensão auditiva. Se não tiver certeza sobre alguma questão, você pode deixá-la em branco e avançar.`,
+        syncNoteHtml: `<strong>Atenção:</strong> Se você já preencheu (ou ainda vai preencher) o formulário de contato, informe abaixo o <strong>exato mesmo nome, e-mail e telefone</strong> para vincularmos o seu perfil automaticamente.`,
         lblName: "Nome completo *",
         phName: "Ex: Maria Clara Souza",
         lblEmail: "E-mail *",
@@ -1567,19 +1685,25 @@
         badgeAudio: "🎧 Questão de Compreensão Auditiva",
         levelTag: (lvl) => `Nível ${lvl}`,
         zoomHint: "🔍 Toque ou clique na imagem para ampliar",
-        audioNoticeHtml: `Até <strong>2 reproduções gratuitas</strong> sem penalidade; <strong>-10%</strong> na pontuação desta questão por reprodução extra.`,
+        audioNoticeHtml: `Até <strong>2 reproduções sem penalidade</strong>; <strong>-10%</strong> na pontuação desta questão por reprodução extra.`,
         audioBtn: {
           play: "▶ Ouvir Áudio",
           pause: "⏸ Pausar",
           resume: "▶ Continuar",
           replay: "↻ Ouvir Novamente"
         },
-        playsFree: (c) => `Reproduções: ${c} / 2 (Grátis)`,
-        playsLastFree: "Reproduções: 2 / 2 (Última gratuita)",
-        playsPenalty: (c, pen) => `Reproduções: ${c} (-${pen}% de penalidade)`,
+        playsFree: (c) => `Reproduções: ${c} / 2 (Sem penalidade)`,
+        playsLastFree: "Reproduções: 2 / 2 (Limite sem penalidade)",
+        playsPenalty: (c, pen) => `Reproduções: ${c} (-${pen}% aplicado)`,
         btnPrev: "← Anterior",
+        btnFinishEarly: "Finalizar teste agora",
         btnNext: "Próxima →",
         btnFinish: "Finalizar e Enviar Teste ✓",
+        confirmTitle: "Deseja finalizar o teste agora?",
+        confirmMsg: (answered, total) => `Você respondeu <strong>${answered} de ${total}</strong> questões. Se confirmar agora, as questões restantes ficarão em branco. Caso tenha clicado por engano, você pode voltar e continuar de onde parou.`,
+        confirmHint: (qNum) => `Você estava na Questão ${qNum} de 30. Todas as suas respostas continuam salvas.`,
+        btnBackToQuiz: "← Voltar e continuar respondendo",
+        btnConfirmSubmit: "Confirmar e enviar teste ✓",
         leaveConfirm: "Seu teste de nível está em andamento. Se sair desta página agora, suas respostas não serão enviadas. Deseja sair mesmo assim?",
         doneTitle: "Teste de Nivelamento Enviado!",
         doneMsgParts: ["Obrigado(a), ", "! Suas respostas escritas e auditivas foram registradas para o seu professor da UP TOP."],
@@ -1623,6 +1747,7 @@
         },
         questionCounter: (q) => `Pregunta ${q} de 30`,
         introHtml: `<strong>¡Bienvenido/a a UP TOP English!</strong><br>Esta evaluación consta de <strong>30 preguntas</strong> divididas en tres etapas progresivas (A1–A2, B1–B2 y C1–C2), que abarcan gramática, interpretación visual y comprensión auditiva. Si tienes dudas en alguna pregunta, puedes dejarla en blanco y avanzar.`,
+        syncNoteHtml: `<strong>Atención:</strong> Si ya completaste (o vas a completar) el formulario de contacto, ingresa abajo el <strong>mismo nombre, correo electrónico y teléfono exactos</strong> para vincular tu perfil automáticamente.`,
         lblName: "Nombre y apellidos *",
         phName: "Ej.: María Clara García",
         lblEmail: "Correo electrónico *",
@@ -1637,19 +1762,25 @@
         badgeAudio: "🎧 Pregunta de Comprensión Auditiva",
         levelTag: (lvl) => `Nivel ${lvl}`,
         zoomHint: "🔍 Toca o haz clic en la imagen para ampliar",
-        audioNoticeHtml: `Hasta <strong>2 reproducciones gratuitas</strong> sin penalización; <strong>-10%</strong> en la puntuación de esta pregunta por cada reproducción extra.`,
+        audioNoticeHtml: `Hasta <strong>2 reproducciones sin penalización</strong>; <strong>-10%</strong> en la puntuación de esta pregunta por reproducción extra.`,
         audioBtn: {
           play: "▶ Escuchar Audio",
           pause: "⏸ Pausar",
           resume: "▶ Reanudar",
           replay: "↻ Volver a Escuchar"
         },
-        playsFree: (c) => `Reproducciones: ${c} / 2 (Gratis)`,
-        playsLastFree: "Reproducciones: 2 / 2 (Última gratuita)",
-        playsPenalty: (c, pen) => `Reproducciones: ${c} (-${pen}% de penalización)`,
+        playsFree: (c) => `Reproducciones: ${c} / 2 (Sin penalización)`,
+        playsLastFree: "Reproducciones: 2 / 2 (Límite sin penalización)",
+        playsPenalty: (c, pen) => `Reproducciones: ${c} (-${pen}% aplicado)`,
         btnPrev: "← Anterior",
+        btnFinishEarly: "Finalizar prueba ahora",
         btnNext: "Siguiente →",
         btnFinish: "Finalizar y Enviar Prueba ✓",
+        confirmTitle: "¿Deseas finalizar la prueba ahora?",
+        confirmMsg: (answered, total) => `Has respondido <strong>${answered} de ${total}</strong> preguntas. Si envías ahora, las preguntas restantes quedarán en blanco. Si hiciste clic por error, puedes volver y continuar donde lo dejaste.`,
+        confirmHint: (qNum) => `Estabas en la Pregunta ${qNum} de 30. Todas tus respuestas siguen guardadas.`,
+        btnBackToQuiz: "← Volver y continuar respondiendo",
+        btnConfirmSubmit: "Confirmar y enviar prueba ✓",
         leaveConfirm: "Tu prueba de nivel está en curso. Si sales de esta página ahora, tus respuestas no se enviarán. ¿Salir de todos modos?",
         doneTitle: "¡Prueba de Nivel Enviada!",
         doneMsgParts: ["¡Gracias, ", "! Tus respuestas escritas y auditivas se han registrado para tu profesor de UP TOP."],
@@ -1947,6 +2078,7 @@
     let audioBtnState = "play"; // 'play' | 'pause' | 'resume' | 'replay'
     let submittedStudentName = "";
     let quizInProgress = false;
+    let isConfirmingFinish = false;
     let isSubmitted = false;
 
     const audioEl = document.getElementById("htmlAudioPlayer");
@@ -2047,11 +2179,16 @@
       document.getElementById("btnPrev").disabled = currentIdx === 0;
       document.getElementById("btnPrev").textContent = t.btnPrev;
 
+      const earlyBtn = document.getElementById("btnFinishEarly");
       const nextBtn = document.getElementById("btnNext");
+
       if (currentIdx === QUESTIONS.length - 1) {
+        earlyBtn.style.display = "none";
         nextBtn.textContent = t.btnFinish;
         nextBtn.className = "btn btn-yellow";
       } else {
+        earlyBtn.style.display = "inline-block";
+        earlyBtn.textContent = t.btnFinishEarly;
         nextBtn.textContent = t.btnNext;
         nextBtn.className = "btn btn-primary";
       }
@@ -2158,6 +2295,43 @@
       }
     }
 
+    /* Tela intermediária de confirmação para finalização antecipada */
+    function renderConfirmScreenTexts() {
+      const t = I18N[currentLang];
+      const answeredCount = answers.filter(a => a !== null).length;
+
+      document.getElementById("uiConfirmTitle").textContent = t.confirmTitle;
+      document.getElementById("uiConfirmMsg").innerHTML = t.confirmMsg(answeredCount, QUESTIONS.length);
+      document.getElementById("uiConfirmHint").textContent = t.confirmHint(currentIdx + 1);
+      document.getElementById("btnBackToQuiz").textContent = t.btnBackToQuiz;
+      document.getElementById("btnConfirmSubmit").textContent = t.btnConfirmSubmit;
+    }
+
+    function openConfirmFinish() {
+      // Apenas pausa o áudio sem perder a reprodução atual caso o aluno volte
+      if (!audioEl.paused) {
+        audioEl.pause();
+        audioBtnState = "resume";
+        document.getElementById("audioPlayBtn").textContent = I18N[currentLang].audioBtn.resume;
+      }
+
+      isConfirmingFinish = true;
+      renderConfirmScreenTexts();
+
+      document.getElementById("screenQuiz").classList.remove("active");
+      document.getElementById("progressHeader").style.display = "none";
+      document.getElementById("screenConfirm").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function returnToQuiz() {
+      isConfirmingFinish = false;
+      document.getElementById("screenConfirm").classList.remove("active");
+      document.getElementById("progressHeader").style.display = "block";
+      document.getElementById("screenQuiz").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function updateProgressBars() {
       const t = I18N[currentLang];
       const qPos = currentIdx + 1;
@@ -2246,9 +2420,11 @@
 
       submittedStudentName = name;
       quizInProgress = false;
+      isConfirmingFinish = false;
       isSubmitted = true;
 
       document.getElementById("screenQuiz").classList.remove("active");
+      document.getElementById("screenConfirm").classList.remove("active");
       document.getElementById("progressHeader").style.display = "none";
       document.getElementById("screenDone").classList.add("active");
 
@@ -2283,7 +2459,7 @@
       } catch (e) {}
     }
 
-function updateNavigationLinks() {
+    function updateNavigationLinks() {
       const cleanBase = BASE_SITE_URL.replace(/\/+$/, "");
       document.querySelectorAll("[data-page]").forEach(link => {
         const key = link.getAttribute("data-page");
@@ -2301,6 +2477,11 @@ function updateNavigationLinks() {
           link.removeAttribute("target");
           link.onclick = function(e) {
             e.preventDefault();
+            if (quizInProgress && !isSubmitted) {
+              if (!confirm(I18N[currentLang].leaveConfirm)) {
+                return;
+              }
+            }
             try {
               window.top.location.href = finalUrl;
             } catch (err) {
@@ -2335,6 +2516,7 @@ function updateNavigationLinks() {
       document.getElementById("uiHeaderTitle").textContent = t.headerTitle;
       document.getElementById("uiHeaderSub").textContent = t.headerSub;
       document.getElementById("uiIntroBox").innerHTML = t.introHtml;
+      document.getElementById("uiSyncNote").innerHTML = t.syncNoteHtml;
       document.getElementById("uiLblName").textContent = t.lblName;
       document.getElementById("stuName").placeholder = t.phName;
       document.getElementById("uiLblEmail").textContent = t.lblEmail;
@@ -2361,10 +2543,15 @@ function updateNavigationLinks() {
       }
 
       document.getElementById("btnPrev").textContent = t.btnPrev;
+      document.getElementById("btnFinishEarly").textContent = t.btnFinishEarly;
       const nextBtn = document.getElementById("btnNext");
       nextBtn.textContent = (currentIdx === QUESTIONS.length - 1) ? t.btnFinish : t.btnNext;
 
       updateProgressBars();
+
+      if (isConfirmingFinish) {
+        renderConfirmScreenTexts();
+      }
 
       document.getElementById("uiDoneTitle").textContent = t.doneTitle;
       document.getElementById("uiDoneSummaryTitle").textContent = t.doneSummaryTitle;
@@ -2381,17 +2568,6 @@ function updateNavigationLinks() {
       const isOpen = nav.classList.toggle("open");
       btn.textContent = isOpen ? "✕" : "☰";
     }
-
-    // Evita perda acidental de progresso ao clicar no menu durante a prova
-    document.querySelectorAll(".site-header a[data-page], .site-footer a[data-page]").forEach(link => {
-      link.addEventListener("click", (e) => {
-        if (quizInProgress && !isSubmitted && link.target !== "_blank") {
-          if (!confirm(I18N[currentLang].leaveConfirm)) {
-            e.preventDefault();
-          }
-        }
-      });
-    });
 
     (function init() {
       setLanguage(safeGetSavedLang());
