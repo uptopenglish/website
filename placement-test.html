@@ -2099,7 +2099,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-   function hasInvalidEmailChar(email) {
+    function hasInvalidEmailChar(email) {
       return /[^a-zA-Z0-9._%+\-@]/.test(email);
     }
 
@@ -2110,6 +2110,7 @@
       const err = document.getElementById("introError");
 
       if (email && hasInvalidEmailChar(email)) {
+        err.dataset.errKey = "emailInvalidChar";
         err.textContent = I18N[currentLang].emailInvalidChar;
         err.style.display = "block";
         document.getElementById("stuEmail").focus();
@@ -2117,21 +2118,12 @@
       }
 
       if (!name || !email || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email) || !phone) {
+        err.dataset.errKey = "introError";
         err.textContent = I18N[currentLang].introError;
         err.style.display = "block";
         return;
       }
 
-      err.style.display = "none";
-      quizInProgress = true;
-
-      document.getElementById("screenIntro").classList.remove("active");
-      document.getElementById("screenQuiz").classList.add("active");
-      document.getElementById("progressHeader").style.display = "block";
-
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
       err.style.display = "none";
       quizInProgress = true;
 
@@ -2549,7 +2541,12 @@
       document.getElementById("stuEmail").placeholder = t.phEmail;
       document.getElementById("uiLblPhone").textContent = t.lblPhone;
       document.getElementById("stuPhone").placeholder = t.phPhone;
-      document.getElementById("introError").textContent = t.introError;
+
+      const errEl = document.getElementById("introError");
+      errEl.textContent = errEl.dataset.errKey === "emailInvalidChar"
+        ? t.emailInvalidChar
+        : t.introError;
+
       document.getElementById("uiBtnBackCover").textContent = t.btnBackCover;
       document.getElementById("uiBtnStart").textContent = t.btnStart;
 
@@ -2598,13 +2595,14 @@
     document.getElementById("stuEmail").addEventListener("input", function () {
       const err = document.getElementById("introError");
       if (hasInvalidEmailChar(this.value.trim())) {
+        err.dataset.errKey = "emailInvalidChar";
         err.textContent = I18N[currentLang].emailInvalidChar;
         err.style.display = "block";
-      } else if (err.textContent === I18N[currentLang].emailInvalidChar) {
+      } else if (err.dataset.errKey === "emailInvalidChar") {
         err.style.display = "none";
       }
     });
-    
+
     (function init() {
       setLanguage(safeGetSavedLang());
     })();
