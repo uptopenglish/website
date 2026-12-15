@@ -2099,16 +2099,39 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+   function hasInvalidEmailChar(email) {
+      return /[^a-zA-Z0-9._%+\-@]/.test(email);
+    }
+
     function startTest() {
       const name = document.getElementById("stuName").value.trim();
       const email = document.getElementById("stuEmail").value.trim();
       const phone = document.getElementById("stuPhone").value.trim();
       const err = document.getElementById("introError");
 
-      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone) {
+      if (email && hasInvalidEmailChar(email)) {
+        err.textContent = I18N[currentLang].emailInvalidChar;
+        err.style.display = "block";
+        document.getElementById("stuEmail").focus();
+        return;
+      }
+
+      if (!name || !email || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email) || !phone) {
+        err.textContent = I18N[currentLang].introError;
         err.style.display = "block";
         return;
       }
+
+      err.style.display = "none";
+      quizInProgress = true;
+
+      document.getElementById("screenIntro").classList.remove("active");
+      document.getElementById("screenQuiz").classList.add("active");
+      document.getElementById("progressHeader").style.display = "block";
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
       err.style.display = "none";
       quizInProgress = true;
 
@@ -2572,6 +2595,16 @@
       btn.textContent = isOpen ? "✕" : "☰";
     }
 
+    document.getElementById("stuEmail").addEventListener("input", function () {
+      const err = document.getElementById("introError");
+      if (hasInvalidEmailChar(this.value.trim())) {
+        err.textContent = I18N[currentLang].emailInvalidChar;
+        err.style.display = "block";
+      } else if (err.textContent === I18N[currentLang].emailInvalidChar) {
+        err.style.display = "none";
+      }
+    });
+    
     (function init() {
       setLanguage(safeGetSavedLang());
     })();
