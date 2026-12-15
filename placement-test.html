@@ -2403,14 +2403,13 @@
       document.getElementById("doneAudioSummary").innerHTML = localizedSummary.join(" &nbsp;•&nbsp; ");
     }
 
-    function submitTest() {
+function submitTest() {
       stopAudio();
 
       const name = document.getElementById("stuName").value.trim();
       const email = document.getElementById("stuEmail").value.trim();
       const phone = document.getElementById("stuPhone").value.trim();
 
-      // Payload enviado no formato padrão em inglês para compatibilidade com Google Forms / Sheets
       const audioNums = [10, 15, 20, 25, 29, 30];
       const backendSummaryParts = audioNums.map(n => {
         const p = audioPlays[n] || 0;
@@ -2418,23 +2417,46 @@
         return extra > 0 ? `Q${n}: ${p} plays (-${extra * 10}%)` : `Q${n}: ${p} play${p === 1 ? "" : "s"}`;
       });
 
-      document.getElementById("gf_email").value = email;
-      document.getElementById("gf_name").value = name;
-      document.getElementById("gf_phone").value = `${phone} [Listening: ${backendSummaryParts.join(", ")}]`;
+      const formAction = document.getElementById("gForm").action;
+      const params = new URLSearchParams();
+      params.append("emailAddress", email);
+      params.append("entry.245887037", name);
+      params.append("entry.782194799", `${phone} [Listening: ${backendSummaryParts.join(", ")}]`);
 
-      const container = document.getElementById("gf_answers_container");
-      container.innerHTML = "";
       QUESTIONS.forEach((q, idx) => {
         if (answers[idx]) {
-          const inp = document.createElement("input");
-          inp.type = "hidden";
-          inp.name = q.entry;
-          inp.value = answers[idx];
-          container.appendChild(inp);
+          params.append(q.entry, answers[idx]);
         }
       });
 
-      document.getElementById("gForm").submit();
+      fetch(formAction, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        },
+        body: params.toString()
+      }).catch(() => {
+        // Fallback to hidden form submit if fetch is unavailable or blocked
+        document.getElementById("gf_email").value = email;
+        document.getElementById("gf_name").value = name;
+        document.getElementById("gf_phone").value = `${phone} [Listening: ${backendSummaryParts.join(", ")}]`;
+
+        const container = document.getElementById("gf_answers_container");
+        container.innerHTML = "";
+        QUESTIONS.forEach((q, idx) => {
+          if (answers[idx]) {
+            const inp = document.createElement("input");
+            inp.type = "hidden";
+            inp.name = q.entry;
+            inp.value = answers[idx];
+            container.appendChild(inp);
+          }
+        });
+
+        document.getElementById("gForm").submit();
+      });
 
       submittedStudentName = name;
       quizInProgress = false;
